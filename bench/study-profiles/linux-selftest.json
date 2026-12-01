@@ -1,0 +1,61 @@
+{
+  "name": "linux-selftest",
+  "budgetHours": 0.75,
+  "preflight": {
+    "maxLoad1": 4.0,
+    "maxLoad5": 4.0,
+    "settleMinutes": 1,
+    "maxStealPercent": 100,
+    "minFreeDiskGiB": 3,
+    "failClosed": true,
+    "stableProbes": 1
+  },
+  "housekeepingCpus": "0,1,4,5,12,13",
+  "monitorCpus": {
+    "server": "2-3",
+    "loadgen": "6-11"
+  },
+  "stages": [
+    {
+      "kind": "images",
+      "name": "images",
+      "plan": "bench/plans/amd/selftest.json",
+      "timeoutMinutes": 30
+    },
+    {
+      "kind": "harness",
+      "name": "docker",
+      "plan": "bench/plans/amd/selftest.json",
+      "out": "docker",
+      "timeoutMinutes": 15,
+      "retries": 1,
+      "required": true
+    },
+    {
+      "kind": "supplement",
+      "name": "supplement",
+      "specs": [
+        {
+          "env": "docker",
+          "out": "docker",
+          "base": "bench/plans/amd/selftest.json",
+          "cvLimit": 0.01,
+          "baseRepetitions": 2
+        }
+      ]
+    },
+    {
+      "kind": "diagnostics",
+      "name": "diagnostics",
+      "config": "bench/plans/amd/diagnostics-selftest.json",
+      "timeoutMinutes": 10
+    },
+    {
+      "kind": "report",
+      "name": "report",
+      "dirs": [
+        "docker"
+      ]
+    }
+  ]
+}

@@ -20,6 +20,8 @@ interface LatencyMs {
 interface RunRecord {
   target: { id: string; backend: string; runtime: string; env: string; framework: string; runtimeVersion: string };
   run: { key: string; scenario: string; model: string; connections: number; warmup: number; duration: number; repetition: number; resolvedRate: number | null };
+  /** Linux only (absent in macOS records). */
+  hostCpu?: Record<string, { busyPercent: number; stealPercent: number; iowaitPercent: number } | null> | null;
   server: {
     idle: { rssBytes: number };
     post: { rssBytes: number };
@@ -95,6 +97,12 @@ export function settleSecond(counts: readonly number[], tolerance = 0.03): numbe
 const fmt = (value: number, digits = 0): string => (Number.isFinite(value) ? value.toFixed(digits) : '—');
 const thousands = (value: number): string => (Number.isFinite(value) ? Math.round(value).toLocaleString('en-US') : '—');
 
+/** Max of the values, ignoring -1 placeholders (field absent); null when no value was recorded. */
+function maxOrNull(values: number[]): number | null {
+  const present = values.filter((value) => value >= 0);
+  return present.length === 0 ? null : Math.max(...present);
+}
+
 export function buildSummary(outDir: string): void {
   const records = walk(join(outDir, 'runs'), (name) => name.endsWith('.json')).map(
     (path) => JSON.parse(readFileSync(path, 'utf8')) as RunRecord,
@@ -131,6 +139,9 @@ export function buildSummary(outDir: string): void {
       cpuPerRequestUs: median(reps.map((rep) => rep.server.cpu.perRequestUs)),
       cpuPerRequestCvPercent: cv(reps.map((rep) => rep.server.cpu.perRequestUs)),
       serverCores: median(reps.map((rep) => rep.server.cpu.utilizationCores)),
+      /** Linux only: worst steal share of the server / generator vCPUs and busy share of the remaining vCPUs. */
+      hostStealMaxPercent: maxOrNull(reps.map((rep) => Math.max(rep.hostCpu?.server?.stealPercent ?? -1, rep.hostCpu?.loadgen?.stealPercent ?? -1))),
+      hostOtherBusyMaxPercent: maxOrNull(reps.map((rep) => rep.hostCpu?.other?.busyPercent ?? -1)),
       rssIdleMiB: median(reps.map((rep) => rep.server.idle.rssBytes)) / MiB,
       rssPeakMiB: Math.max(...reps.map((rep) => Math.max(rep.server.peakRssBytes, rep.server.kernelPeakRssBytes ?? 0))) / MiB,
       rssPostMiB: median(reps.map((rep) => rep.server.post.rssBytes)) / MiB,
@@ -246,6 +257,9 @@ export function buildSummary(outDir: string): void {
     if (Math.abs(row.driftWorstPercent) > 5 && row.warmupSeries === undefined) flags.push(`${where}: in-run drift ${fmt(row.driftWorstPercent, 1)}% — warm-up may be insufficient`);
     if (row.startedVsCompletedPercent > 0.5) flags.push(`${where}: started vs completed throughput differ by ${fmt(row.startedVsCompletedPercent, 2)}%`);
     if (row.unfinished > 0) flags.push(`${where}: ${row.unfinished} requests abandoned (overload)`);
+    // Runs above 3 % steal are never recorded (re-measured by the harness); 1–3 % is kept but reported.
+    if ((row.hostStealMaxPercent ?? 0) > 1) flags.push(`${where}: CPU steal up to ${fmt(row.hostStealMaxPercent ?? 0, 1)}% on benchmark vCPUs — mild hypervisor interference (below the 3 % invalidity limit)`);
+    if ((row.hostOtherBusyMaxPercent ?? 0) > 25) flags.push(`${where}: non-benchmark vCPUs ${fmt(row.hostOtherBusyMaxPercent ?? 0, 0)}% busy — background activity in the guest`);
   }
   md.push('', '## Validity flags', '', ...(flags.length === 0 ? ['None.'] : flags.map((flag) => `- ${flag}`)));
 

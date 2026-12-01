@@ -1,0 +1,144 @@
+{
+  "name": "amd-ryzen-7-h255-kvm",
+  "description": "Night study on the GMKtec AMD Ryzen 7 H 255 (Proxmox VE KVM guest, 14 vCPU without visible SMT, 32 GiB). Main comparable matrix first (32 Docker + 21 native targets), then supplementary repetitions, load curves and diagnostics while budget allows.",
+  "budgetHours": 12,
+  "preflight": {
+    "maxLoad1": 1.0,
+    "maxLoad5": 1.5,
+    "settleMinutes": 30,
+    "maxStealPercent": 0.5,
+    "minFreeDiskGiB": 8,
+    "minMemAvailableGiB": 16,
+    "stableProbes": 3,
+    "failClosed": true
+  },
+  "housekeepingCpus": "0,1,4,5,12,13",
+  "monitorCpus": {
+    "server": "2-3",
+    "loadgen": "6-11"
+  },
+  "stages": [
+    {
+      "kind": "images",
+      "name": "images",
+      "plan": "bench/plans/amd/full-docker.json",
+      "timeoutMinutes": 60
+    },
+    {
+      "kind": "harness",
+      "name": "ready-check",
+      "plan": "bench/plans/amd/ready-check.json",
+      "out": "ready-check",
+      "timeoutMinutes": 30,
+      "retries": 1,
+      "required": true
+    },
+    {
+      "kind": "harness",
+      "name": "calibration",
+      "plan": "bench/plans/amd/calibration.json",
+      "out": "calibration",
+      "timeoutMinutes": 15,
+      "retries": 1
+    },
+    {
+      "kind": "harness",
+      "name": "sentinel-start",
+      "plan": "bench/plans/amd/sentinel-start.json",
+      "out": "sentinel",
+      "timeoutMinutes": 10,
+      "retries": 1
+    },
+    {
+      "kind": "harness",
+      "name": "docker",
+      "plan": "bench/plans/amd/full-docker.json",
+      "out": "docker",
+      "timeoutMinutes": 500
+    },
+    {
+      "kind": "harness",
+      "name": "sentinel-mid",
+      "plan": "bench/plans/amd/sentinel-mid.json",
+      "out": "sentinel",
+      "timeoutMinutes": 10,
+      "retries": 1
+    },
+    {
+      "kind": "harness",
+      "name": "native",
+      "plan": "bench/plans/amd/full-native.json",
+      "out": "native",
+      "timeoutMinutes": 190
+    },
+    {
+      "kind": "supplement",
+      "name": "supplement",
+      "minBudgetMinutes": 60,
+      "specs": [
+        {
+          "env": "docker",
+          "out": "docker",
+          "base": "bench/plans/amd/full-docker.json",
+          "cvLimit": 5,
+          "baseRepetitions": 5
+        },
+        {
+          "env": "native",
+          "out": "native",
+          "base": "bench/plans/amd/full-native.json",
+          "cvLimit": 3,
+          "baseRepetitions": 3
+        }
+      ]
+    },
+    {
+      "kind": "harness",
+      "name": "load-curves",
+      "plan": "bench/plans/amd/load-curves.json",
+      "out": "curves",
+      "timeoutMinutes": 40,
+      "retries": 1,
+      "minBudgetMinutes": 55
+    },
+    {
+      "kind": "diagnostics",
+      "name": "diagnostics",
+      "config": "bench/plans/amd/diagnostics.json",
+      "timeoutMinutes": 40,
+      "minBudgetMinutes": 35
+    },
+    {
+      "kind": "harness",
+      "name": "sentinel-end",
+      "plan": "bench/plans/amd/sentinel-end.json",
+      "out": "sentinel",
+      "timeoutMinutes": 10,
+      "retries": 1,
+      "minBudgetMinutes": 12
+    },
+    {
+      "kind": "static",
+      "name": "static",
+      "out": "docker"
+    },
+    {
+      "kind": "report",
+      "name": "report",
+      "dirs": [
+        "docker",
+        "native",
+        "ready-check",
+        "calibration",
+        "sentinel",
+        "curves"
+      ]
+    }
+  ],
+  "interference": {
+    "quietStealPercent": 1,
+    "quietTimeoutSeconds": 300,
+    "maxRunStealPercent": 3,
+    "remeasure": 2
+  }
+}

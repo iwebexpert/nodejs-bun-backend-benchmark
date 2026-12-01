@@ -54,7 +54,7 @@ Every request in the pool has an expected status; any other status or transport 
 Full-study defaults validated by the pilot (`bench/plans/full-docker.json`, ≈ 10.5 min per target):
 closed `mixed` with 30 s warm-up × 3 repetitions, the warm-up recorded per second so that convergence
 is verified for *every* target (last 5 s of warm-up vs. the measurement window; the separate
-90-second `warmup-check` run of the pilot and the Ryzen templates is optional); per-class scenarios
+90-second `warmup-check` run of the pilot is optional); per-class scenarios
 with 20 s warm-up; open model at a fixed 5 000 req/s (equal load for every target, the cleanest
 CPU-cost comparison) and at 70 % of each target's own maximum (behaviour near saturation; 85 % proved
 too sensitive to be reproducible), 2 repetitions each.
@@ -150,6 +150,9 @@ not part of this repository; the findings that shaped the method are:
   configuration (above and in §8) were also found in the pilot.
 
 ## 8. Known limitations
+
+Platform-specific differences of the second study (AMD Ryzen 7 H 255 in a Proxmox KVM guest) and its
+hypotheses are documented in [amd-study-plan.md](amd-study-plan.md).
 
 - One process per server (no clustering), by design of this study.
 - Shared business logic and validation: the study isolates the cost of the HTTP layer, routing,

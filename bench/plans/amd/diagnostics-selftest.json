@@ -1,0 +1,49 @@
+{
+  "name": "selftest-diagnostics",
+  "cpus": {
+    "server": "2-3",
+    "loadgen": "6-11"
+  },
+  "memory": "1g",
+  "loadgen": {
+    "workers": 4,
+    "connections": 64
+  },
+  "experiments": [
+    {
+      "id": "heap-config",
+      "kind": "heap-config",
+      "question": "self-test"
+    },
+    {
+      "id": "cpuprof-orders-write-hono@node24-native",
+      "kind": "cpu-prof",
+      "target": "hono@node24-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 2,
+      "duration": 5,
+      "question": "self-test"
+    },
+    {
+      "id": "cpuprof-orders-write-h3@bun-native",
+      "kind": "cpu-prof",
+      "target": "h3@bun-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 2,
+      "duration": 5,
+      "question": "self-test"
+    },
+    {
+      "id": "gc-mixed70-express@node24-docker",
+      "kind": "trace-gc",
+      "target": "express@node24-docker",
+      "scenario": "mixed",
+      "rateFraction": 0.5,
+      "warmup": 2,
+      "duration": 5,
+      "question": "self-test (baseline from the self-test docker stage)"
+    }
+  ]
+}

@@ -112,7 +112,14 @@ export function expandTargets(selector: string): TargetRef[] {
   if (selector === 'native-study') {
     return entries.flatMap(([backend, spec]) => spec.native.map((runtime) => ({ backend, runtime, env: 'native' as const })));
   }
-  throw new Error(`unknown target selector "${selector}" (use all-docker | native-study or an explicit list)`);
+  if (selector === 'native-all') {
+    // Linux hosts: every Docker-supported backend × runtime that may run natively (Node.js 26 is Docker-only
+    // by policy) — 21 targets. macOS uses the reduced `native-study` set because of its loopback ceiling.
+    return entries.flatMap(([backend, spec]) =>
+      spec.docker.filter((runtime) => RUNTIMES[runtime].nativeCommand !== null).map((runtime) => ({ backend, runtime, env: 'native' as const })),
+    );
+  }
+  throw new Error(`unknown target selector "${selector}" (use all-docker | native-study | native-all or an explicit list)`);
 }
 
 export interface TargetRef {
@@ -142,7 +149,7 @@ export interface ScenarioRun {
 export interface PlanFile {
   name: string;
   description: string;
-  /** Explicit targets and/or selectors expanded from BACKENDS ("all-docker", "native-study"). */
+  /** Explicit targets and/or selectors expanded from BACKENDS ("all-docker", "native-study", "native-all"). */
   targets: (TargetRef | string)[];
   contractTests: boolean;
   coldStarts: number;
@@ -153,6 +160,11 @@ export interface PlanFile {
   /** Linux hosts only: taskset CPU lists for native server and load generator (ignored on macOS). */
   native?: { serverCpus?: string; loadgenCpus?: string };
   runs: ScenarioRun[];
+  /**
+   * Relative rates whose closed baseline was measured by another plan: directory (relative to --out) whose
+   * runs/<target>/<rateBase>/rep-*.json provide the baseline (e.g. "../docker" for load curves).
+   */
+  rateBaseDir?: string;
   /** Supplementary runs: repetition numbers start after this offset (e.g. 3 → rep-4, rep-5). */
   repetitionOffset?: number;
   /** Randomise target order inside each repetition round (seeded) to spread drift across targets. */
@@ -182,7 +194,7 @@ export function loadPlan(path: string): Plan {
     if (keys.has(run.key)) throw new Error(`plan: duplicate run key ${run.key}`);
     keys.add(run.key);
     if (run.model === 'open' && run.rate === undefined) throw new Error(`plan: open run ${run.key} needs a rate`);
-    if (run.rate?.endsWith('%') && !plan.runs.some((other) => other.key === run.rateBase && other.model === 'closed')) {
+    if (run.rate?.endsWith('%') && plan.rateBaseDir === undefined && !plan.runs.some((other) => other.key === run.rateBase && other.model === 'closed')) {
       throw new Error(`plan: ${run.key} has a relative rate but no closed rateBase`);
     }
   }

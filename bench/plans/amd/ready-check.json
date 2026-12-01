@@ -1,0 +1,80 @@
+{
+  "name": "amd-ready-check",
+  "description": "Night gate before the main series: end-to-end pipeline (contract, equivalence, cold start, closed and open model) on one target per runtime/environment, including targets that are native for the first time (Elysia, h3, ultimate-express on Linux).",
+  "targets": [
+    {
+      "backend": "express",
+      "runtime": "node24",
+      "env": "docker"
+    },
+    {
+      "backend": "uwebsockets",
+      "runtime": "node26",
+      "env": "docker"
+    },
+    {
+      "backend": "bun-serve",
+      "runtime": "bun",
+      "env": "docker"
+    },
+    {
+      "backend": "elysia",
+      "runtime": "node24",
+      "env": "native"
+    },
+    {
+      "backend": "ultimate-express",
+      "runtime": "node24",
+      "env": "native"
+    },
+    {
+      "backend": "h3",
+      "runtime": "bun",
+      "env": "native"
+    },
+    {
+      "backend": "nestjs-node",
+      "runtime": "bun",
+      "env": "native"
+    }
+  ],
+  "contractTests": true,
+  "coldStarts": 1,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261215,
+  "runs": [
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 3,
+      "duration": 5,
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-open-5k",
+      "scenario": "mixed",
+      "model": "open",
+      "connections": 64,
+      "warmup": 3,
+      "duration": 5,
+      "rate": "5000",
+      "repetitions": 1
+    }
+  ]
+}

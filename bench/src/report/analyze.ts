@@ -14,6 +14,19 @@ import { parseArgs } from 'node:util';
 const { values } = parseArgs({ options: { study: { type: 'string' } } });
 if (values.study === undefined) throw new Error('usage: analyze.ts --study results/<id>');
 const study = resolve(values.study);
+/** Native environment of this study: macOS (M4 Max study) or Linux (AMD study), from the recorded environment. */
+const NATIVE_IS_LINUX = (() => {
+  for (const dir of ['native', 'docker']) {
+    try {
+      const env = JSON.parse(readFileSync(join(study, dir, 'environment.json'), 'utf8')) as { host?: { os?: string } };
+      if (env.host?.os !== undefined) return env.host.os.startsWith('Linux');
+    } catch {
+      // not present
+    }
+  }
+  return false;
+})();
+const NATIVE_LABEL = NATIVE_IS_LINUX ? 'Native Linux' : 'Native macOS';
 const outDir = join(study, 'analysis');
 mkdirSync(join(outDir, 'charts'), { recursive: true });
 
@@ -227,7 +240,7 @@ const present = (summary: Summary | null, runtimes: string[]) =>
 
 function throughputSection(summary: Summary | null, env: string, runtimes: string[]): void {
   if (summary === null) return;
-  md.push(`### ${env === 'docker' ? 'Docker' : 'Native macOS'} — mixed, closed model, 64 connections: throughput`, '');
+  md.push(`### ${env === 'docker' ? 'Docker' : NATIVE_LABEL} — mixed, closed model, 64 connections: throughput`, '');
   md.push('Median across repetitions (req/s); CV between repetitions in parentheses. ≥ — lower bound (generator or server not saturated), ✗ — invalid, ~ — in-run drift > 5 %.', '');
   table(
     ['Implementation', ...runtimes.map((runtime) => RUNTIME_LABEL[runtime] ?? runtime)],
@@ -244,7 +257,7 @@ function throughputSection(summary: Summary | null, env: string, runtimes: strin
 function overheadSection(summary: Summary | null, env: string, runtimes: string[]): Record<string, unknown> {
   if (summary === null) return {};
   const result: Record<string, unknown> = {};
-  md.push(`### ${env === 'docker' ? 'Docker' : 'Native macOS'} — framework overhead relative to the baseline of the same runtime (mixed)`, '');
+  md.push(`### ${env === 'docker' ? 'Docker' : NATIVE_LABEL} — framework overhead relative to the baseline of the same runtime (mixed)`, '');
   md.push('Throughput relative to node:http on the same runtime (for Bun also relative to Bun.serve). ΔCPU — difference in server CPU µs per request at a fixed 5,000 req/s.', '');
   const rows: string[][] = [];
   for (const backend of present(summary, runtimes)) {
@@ -341,7 +354,7 @@ function latencySection(summary: Summary | null, env: string, runtimes: string[]
     ['mixed-open-70pct', '70 % of the own maximum'],
   ] as const) {
     if (!summary.rows.some((row) => row.runKey === key)) continue;
-    md.push(`### ${env === 'docker' ? 'Docker' : 'Native macOS'} — open model, ${title}`, '');
+    md.push(`### ${env === 'docker' ? 'Docker' : NATIVE_LABEL} — open model, ${title}`, '');
     md.push('Latency from the intended send time (coordinated-omission corrected), ms; CPU — server CPU µs per request; cores — mean server utilisation.', '');
     const rows: string[][] = [];
     for (const backend of present(summary, runtimes)) {
@@ -363,7 +376,7 @@ function latencySection(summary: Summary | null, env: string, runtimes: string[]
 
 function memorySection(summary: Summary | null, env: string, runtimes: string[]): void {
   if (summary === null) return;
-  md.push(`### ${env === 'docker' ? 'Docker' : 'Native macOS'} — memory and cold start`, '');
+  md.push(`### ${env === 'docker' ? 'Docker' : NATIVE_LABEL} — memory and cold start`, '');
   md.push('Idle RSS — median of the cold starts; peak — maximum over all mixed repetitions (closed model); post — 3 s after the load. Cold start — from process/container start to the first 200 response, and to `listen` inside the process.', '');
   const rows: string[][] = [];
   for (const backend of present(summary, runtimes)) {
@@ -430,7 +443,7 @@ function warmupSection(env: string, warmupSeconds: number): Record<string, unkno
   const worst = Object.entries(result)
     .map(([target, entry]) => ({ target, warm: Math.max(...entry.lastWarmupVsWindow.map(Math.abs)), drift: Math.max(...entry.firstVsLast.map(Math.abs)) }))
     .sort((a, b) => b.warm - a.warm);
-  md.push(`### ${env === 'docker' ? 'Docker' : 'Native macOS'} — warm-up convergence (${warmupSeconds} s) from per-second mixed series`, '');
+  md.push(`### ${env === 'docker' ? 'Docker' : NATIVE_LABEL} — warm-up convergence (${warmupSeconds} s) from per-second mixed series`, '');
   md.push(`Last 5 s of the warm-up vs. the mean of the measurement window, and first vs. last 5 s of the window (maximum |%| over repetitions). Configurations whose last warm-up seconds differ from the window by more than 3 %: ${worst.filter((item) => item.warm > 3).map((item) => `${item.target} (${fmt(item.warm)} %)`).join(', ') || 'none'}.`, '');
   table(
     ['Configuration', 'end of warm-up vs. window, max |%|', 'window start vs. end, max |%|'],
@@ -466,7 +479,7 @@ function nestSection(summary: Summary | null): void {
 function dockerVsNative(): void {
   if (docker === null || native === null) return;
   md.push('### Docker and native on the same machine (indicative; environments are not compared directly)', '');
-  md.push('Native macOS is bounded by the OS loopback path (≈ 47k req/s for a trivial server); Docker is Linux in a VM with pinned vCPUs. The ratio shows the effect of the environment, not of the framework.', '');
+  md.push(NATIVE_IS_LINUX ? 'Native Linux and Docker run in the same Linux system on the same vCPUs: the ratio reflects the container environment (veth/bridge network path, memory limit, cgroup accounting, generator placement), not the framework.' : 'Native macOS is bounded by the OS loopback path (≈ 47k req/s for a trivial server); Docker is Linux in a VM with pinned vCPUs. The ratio shows the effect of the environment, not of the framework.', '');
   const rows: string[][] = [];
   for (const backend of present(native, NATIVE_RUNTIMES)) {
     for (const runtime of NATIVE_RUNTIMES) {
@@ -598,8 +611,8 @@ function charts(): void {
   }
   if (native !== null) {
     barChart({
-      file: 'native-mixed-throughput.svg', title: 'Throughput, mixed workload (Native macOS)',
-      subtitle: 'secondary environment: the macOS loopback path caps ≈ 47k req/s; mixed, 64 connections, median of 3 repetitions', unit: 'requests/s',
+      file: 'native-mixed-throughput.svg', title: `Throughput, mixed workload (${NATIVE_LABEL})`,
+      subtitle: NATIVE_IS_LINUX ? 'native Linux processes on the same vCPUs as Docker; mixed, 64 connections, median of repetitions' : 'secondary environment: the macOS loopback path caps ≈ 47k req/s; mixed, 64 connections, median of 3 repetitions', unit: 'requests/s',
       series: NATIVE_RUNTIMES, categories: present(native, NATIVE_RUNTIMES), digits: 0,
       value: (category, series) => {
         const row = find(native, 'mixed-closed-c64', category, series);
@@ -625,7 +638,7 @@ latencySection(docker, 'docker', DOCKER_RUNTIMES);
 analysis['errorPath'] = errorPathSection(docker);
 memorySection(docker, 'docker', DOCKER_RUNTIMES);
 analysis['warmupDocker'] = warmupSection('docker', 30);
-md.push('## Native macOS (secondary environment)', '');
+md.push(NATIVE_IS_LINUX ? '## Native Linux' : '## Native macOS (secondary environment)', '');
 throughputSection(native, 'native', NATIVE_RUNTIMES);
 analysis['overheadNative'] = overheadSection(native, 'native', NATIVE_RUNTIMES);
 latencySection(native, 'native', NATIVE_RUNTIMES);

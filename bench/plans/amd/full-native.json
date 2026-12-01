@@ -1,11 +1,11 @@
 {
-  "name": "ryzen-full-native",
-  "description": "TEMPLATE for AMD Ryzen 7 H 255 (8 cores / 16 threads) on Linux. Verify the topology with `lscpu -e=CPU,CORE` and adjust: the server gets two physical cores (their SMT siblings stay idle), the load generator four physical cores (8 threads), the OS and harness keep core 0-1. Secondary 'developer workstation' study on the host OS (Express, Hono and the three NestJS adapters on Node.js 24 and Bun). On macOS the loopback path caps a single-process server at ≈ 47k req/s, so light-endpoint scenarios are excluded. ≈ 6 min per target.",
+  "name": "amd-full-native",
+  "description": "Native Linux processes on the same VM (no container, no network namespace, no memory limit): all 21 backend \u00d7 runtime targets that may run natively (Node.js 24, Bun; Node.js 26 is Docker-only by policy). Server pinned to vCPUs 2-3 and the generator to 6-11 with taskset \u2014 the same vCPUs as the Docker series, so Docker vs native isolates container networking and the memory limit. Identical window lengths as Docker for a direct comparison; health and orders-write expose the network-path and body-handling costs.",
   "targets": [
-    "native-study"
+    "native-all"
   ],
   "contractTests": true,
-  "coldStarts": 10,
+  "coldStarts": 5,
   "idleSettleSeconds": 2,
   "postLoadSettleSeconds": 3,
   "loadgen": {
@@ -14,18 +14,22 @@
   },
   "docker": {
     "serverCpus": "2-3",
-    "loadgenCpus": "4-7,12-15",
+    "loadgenCpus": "6-11",
     "serverMemory": "1g"
   },
-  "shuffleSeed": 20261202,
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261212,
   "runs": [
     {
       "key": "mixed-closed-c64",
       "scenario": "mixed",
       "model": "closed",
       "connections": 64,
-      "warmup": 20,
-      "duration": 25,
+      "warmup": 30,
+      "duration": 30,
       "repetitions": 3
     },
     {
@@ -33,8 +37,8 @@
       "scenario": "health",
       "model": "closed",
       "connections": 64,
-      "warmup": 15,
-      "duration": 20,
+      "warmup": 20,
+      "duration": 15,
       "repetitions": 1
     },
     {
@@ -42,7 +46,7 @@
       "scenario": "orders-write",
       "model": "closed",
       "connections": 64,
-      "warmup": 15,
+      "warmup": 20,
       "duration": 15,
       "repetitions": 1
     },
@@ -51,14 +55,10 @@
       "scenario": "mixed",
       "model": "open",
       "connections": 64,
-      "warmup": 10,
+      "warmup": 15,
       "duration": 30,
       "rate": "5000",
       "repetitions": 2
     }
-  ],
-  "native": {
-    "serverCpus": "2-3",
-    "loadgenCpus": "4-7,12-15"
-  }
+  ]
 }

@@ -9,7 +9,7 @@
  * Every load run uses a fresh server process/container, samples server CPU and RSS exactly at the
  * load generator's phase markers, and stores one raw JSON record per run.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer as createNetServer } from 'node:net';
 import { dirname, join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -31,6 +31,7 @@ import {
   type TargetRef,
 } from './config.ts';
 import { captureEnvironment } from './environment.ts';
+import { readCpuTimes, summarizeHostCpu, type CpuTimes } from './hostcpu.ts';
 import { runLoadgen, type LoadgenResult, type Phase } from './loadgen-runner.ts';
 import { cleanEnv, median, run, sleep } from './proc.ts';
 import { cleanupOwnedResources, ensureDockerNetwork, startServer, type ResourceSample } from './servers.ts';
@@ -41,6 +42,10 @@ const { values } = parseArgs({
     out: { type: 'string' },
     only: { type: 'string' },
     'skip-build': { type: 'boolean', default: false },
+    /** Build TypeScript and all Docker images of the plan, write <out>/images.lock.json and exit. */
+    'build-only': { type: 'boolean', default: false },
+    /** With --skip-build: refuse to measure unless every image still has the ID recorded in this lock file. */
+    'image-lock': { type: 'string' },
     'dry-run': { type: 'boolean', default: false },
     /** Continue an interrupted run in the same --out directory: completed steps are kept and skipped. */
     resume: { type: 'boolean', default: false },
@@ -59,7 +64,7 @@ const startedAt = Date.now();
 const progress = {
   plan: plan.name,
   planFile: values.plan,
-  status: 'running' as 'running' | 'completed' | 'interrupted' | 'failed',
+  status: 'running' as 'running' | 'completed' | 'interrupted' | 'failed' | 'interference',
   startedAt: new Date(startedAt).toISOString(),
   updatedAt: new Date(startedAt).toISOString(),
   outDir: relative(ROOT, outDir),
@@ -68,6 +73,8 @@ const progress = {
   runsMeasured: 0,
   runsResumed: 0,
   runsFailed: [] as { target: string; key: string; repetition: number; error: string }[],
+  /** Measurements discarded because of hypervisor steal (re-measured; records under disturbed/). */
+  runsDisturbed: 0,
   excludedTargets: [] as { target: string; reason: string }[],
   current: null as string | null,
   lastCheckpoint: null as string | null,
@@ -124,7 +131,10 @@ async function preflight(): Promise<void> {
       throw new Error(`${targetId(target)}: native ${command} is ${version}, plan requires ${runtime.version}`);
     }
   }
-  if (values['skip-build']) return;
+  if (values['skip-build']) {
+    if (values['image-lock'] !== undefined) await verifyImageLock(values['image-lock']);
+    return;
+  }
 
   log('build: TypeScript (tsc -b)');
   const dirs = [...new Set(targets.map((target) => BACKENDS[target.backend]?.dir as string))];
@@ -140,7 +150,7 @@ async function preflight(): Promise<void> {
     built.add(image);
     log(`build: ${image}`);
     await run('docker', [
-      'build', '-q', '-f', 'docker/backend.Dockerfile', '--build-arg', `BACKEND=${BACKENDS[target.backend]?.dir}`,
+      'build', '-q', ...DOCKER_BUILD_FLAGS, '-f', 'docker/backend.Dockerfile', '--build-arg', `BACKEND=${BACKENDS[target.backend]?.dir}`,
       '--build-arg', `ENTRY=${BACKENDS[target.backend]?.entry}`,
       '--target', RUNTIMES[target.runtime].dockerTarget, '-t', image, '.',
     ], { cwd: ROOT });
@@ -150,7 +160,65 @@ async function preflight(): Promise<void> {
     if (version !== runtime.version) throw new Error(`${image}: runtime ${version}, plan requires ${runtime.version}`);
   }
   log(`build: ${LOADGEN_IMAGE}`);
-  await run('docker', ['build', '-q', '-f', 'docker/loadgen.Dockerfile', '-t', LOADGEN_IMAGE, '.'], { cwd: ROOT });
+  await run('docker', ['build', '-q', ...DOCKER_BUILD_FLAGS, '-f', 'docker/loadgen.Dockerfile', '-t', LOADGEN_IMAGE, '.'], { cwd: ROOT });
+}
+
+/**
+ * Reproducible image IDs. With the containerd image store (Docker Desktop, Docker Engine 29) BuildKit
+ * attaches provenance/SBOM attestations that carry a build timestamp, so every rebuild — even a fully
+ * cached one — produced a new image ID (observed between the stages of the 2026-12-01-m4max study).
+ * Attestations are disabled and base images are pinned by digest (docker/base-images.json).
+ */
+const DOCKER_BUILD_FLAGS: string[] = (() => {
+  const flags = ['--provenance=false', '--sbom=false'];
+  const file = join(ROOT, 'docker/base-images.json');
+  if (existsSync(file)) {
+    const pins = JSON.parse(readFileSync(file, 'utf8')) as Record<string, string>;
+    for (const name of ['NODE24_IMAGE', 'NODE26_IMAGE', 'BUN_IMAGE']) {
+      if (pins[name] !== undefined) flags.push('--build-arg', `${name}=${pins[name]}`);
+    }
+  }
+  return flags;
+})();
+
+interface ImageLock {
+  createdAt: string;
+  baseImages: Record<string, string>;
+  images: Record<string, { id: string; runtime: string }>;
+}
+
+async function imageId(image: string): Promise<string> {
+  return (await run('docker', ['image', 'inspect', '-f', '{{.Id}}', image])).trim();
+}
+
+async function writeImageLock(): Promise<void> {
+  const lock: ImageLock = {
+    createdAt: new Date().toISOString(),
+    baseImages: existsSync(join(ROOT, 'docker/base-images.json'))
+      ? (JSON.parse(readFileSync(join(ROOT, 'docker/base-images.json'), 'utf8')) as Record<string, string>)
+      : {},
+    images: {},
+  };
+  const images = [...new Set(targets.filter((target) => target.env === 'docker').map((target) => serverImage(target.backend, target.runtime)))];
+  for (const image of [...images, LOADGEN_IMAGE]) {
+    const bun = image.endsWith(':bun');
+    const runtime = (await run('docker', ['run', '--rm', '--entrypoint', bun ? 'bun' : 'node', image, bun ? '--revision' : '--version'])).trim();
+    lock.images[image] = { id: await imageId(image), runtime };
+  }
+  writeJson(join(outDir, 'images.lock.json'), lock);
+  log(`build-only: ${Object.keys(lock.images).length} images locked in ${relative(ROOT, join(outDir, 'images.lock.json'))}`);
+}
+
+async function verifyImageLock(path: string): Promise<void> {
+  const lock = JSON.parse(readFileSync(join(ROOT, path), 'utf8')) as ImageLock;
+  const needed = [...new Set(targets.filter((target) => target.env === 'docker').map((target) => serverImage(target.backend, target.runtime)))];
+  if (needed.length > 0) needed.push(LOADGEN_IMAGE);
+  for (const image of needed) {
+    const expected = lock.images[image]?.id;
+    const actual = await imageId(image).catch(() => 'missing');
+    if (expected !== actual) throw new Error(`image ${image} is ${actual}, lock ${path} expects ${expected ?? 'no entry'}`);
+  }
+  log(`images verified against ${path} (${needed.length})`);
 }
 
 /* ------------------------------------------------------------------ contract & cold start */
@@ -201,6 +269,7 @@ async function equivalenceCheck(target: TargetRef): Promise<void> {
 }
 
 async function coldStarts(target: TargetRef): Promise<void> {
+  if (plan.coldStarts === 0) return; // plans without cold starts (sentinels, curves, supplements): no empty record
   const id = targetId(target);
   const samples: { startupWallMs: number; inProcessStartupMs: number | null; idleRssBytes: number; idleCpuSeconds: number }[] = [];
   for (let attempt = 0; attempt < plan.coldStarts; attempt++) {
@@ -228,10 +297,57 @@ async function coldStarts(target: TargetRef): Promise<void> {
 
 const closedThroughput = new Map<string, number[]>();
 
+/**
+ * Hypervisor interference policy (Linux guests; no-op on macOS where /proc/stat is absent). Overridable through
+ * the environment (the orchestrator passes its profile values):
+ * - quiet gate: before each run the guest-wide steal over the idle-settle window must be <= NBB_QUIET_STEAL_PERCENT,
+ *   otherwise the harness waits (5 s probes) up to NBB_QUIET_TIMEOUT_SECONDS, then aborts with exit code 75;
+ * - invalidity: a run whose server or generator vCPUs saw steal > NBB_MAX_RUN_STEAL_PERCENT is not recorded as a
+ *   result (kept under disturbed/ for transparency) and is re-measured up to NBB_REMEASURE times; if it stays
+ *   disturbed, the harness aborts with exit code 75 so that the orchestrator pauses until the host is quiet.
+ */
+const INTERFERENCE = {
+  quietStealPercent: Number(process.env['NBB_QUIET_STEAL_PERCENT'] ?? 1),
+  quietTimeoutSeconds: Number(process.env['NBB_QUIET_TIMEOUT_SECONDS'] ?? 300),
+  maxRunStealPercent: Number(process.env['NBB_MAX_RUN_STEAL_PERCENT'] ?? 3),
+  remeasure: Number(process.env['NBB_REMEASURE'] ?? 2),
+};
+export const EXIT_INTERFERENCE = 75;
+class InterferenceError extends Error {}
+class DisturbedRunError extends Error {}
+
+async function waitForQuiet(start: CpuTimes | null): Promise<void> {
+  if (start === null) return;
+  const steal = (from: CpuTimes | null): number => summarizeHostCpu(from, readCpuTimes(), undefined, undefined)?.['all']?.stealPercent ?? 0;
+  let current = steal(start);
+  if (current <= INTERFERENCE.quietStealPercent) return;
+  const deadline = Date.now() + INTERFERENCE.quietTimeoutSeconds * 1_000;
+  log(`host not quiet (steal ${current.toFixed(2)}% > ${INTERFERENCE.quietStealPercent}%): waiting up to ${INTERFERENCE.quietTimeoutSeconds} s`);
+  while (Date.now() < deadline) {
+    const probe = readCpuTimes();
+    await sleep(5_000);
+    current = steal(probe);
+    if (current <= INTERFERENCE.quietStealPercent) {
+      log(`host quiet again (steal ${current.toFixed(2)}%)`);
+      return;
+    }
+  }
+  throw new InterferenceError(`steal stayed above ${INTERFERENCE.quietStealPercent}% for ${INTERFERENCE.quietTimeoutSeconds} s (last ${current.toFixed(2)}%)`);
+}
+
 function resolveRate(target: TargetRef, spec: ScenarioRun): number | null {
   if (spec.model === 'closed' || spec.rate === undefined) return null;
   if (!spec.rate.endsWith('%')) return Number(spec.rate);
-  const base = closedThroughput.get(`${targetId(target)}|${spec.rateBase}`);
+  let base = closedThroughput.get(`${targetId(target)}|${spec.rateBase}`);
+  if ((base === undefined || base.length === 0) && plan.rateBaseDir !== undefined) {
+    // Baseline from another plan's results (e.g. the main series), read from its run records.
+    const dir = join(outDir, plan.rateBaseDir, 'runs', targetId(target), spec.rateBase ?? '');
+    base = existsSync(dir)
+      ? readdirSync(dir)
+          .filter((file) => /^rep-\d+\.json$/.test(file))
+          .map((file) => (JSON.parse(readFileSync(join(dir, file), 'utf8')) as { loadgen: LoadgenResult }).loadgen.totals.throughput)
+      : [];
+  }
   if (base === undefined || base.length === 0) throw new Error(`no closed baseline ${spec.rateBase} for ${targetId(target)}`);
   return (median(base) * Number(spec.rate.slice(0, -1))) / 100;
 }
@@ -253,7 +369,14 @@ async function measure(target: TargetRef, spec: ScenarioRun, repetition: number)
   }
   const rate = resolveRate(target, spec);
   const server = await startServer(target, plan);
+  const settleStart = readCpuTimes();
   await sleep(plan.idleSettleSeconds * 1_000);
+  try {
+    await waitForQuiet(settleStart);
+  } catch (error) {
+    await server.stop();
+    throw error;
+  }
   const idle = await server.sample();
 
   const timeline: ResourceSample[] = [];
@@ -271,6 +394,7 @@ async function measure(target: TargetRef, spec: ScenarioRun, repetition: number)
   }, 1_000);
 
   const phaseSamples = new Map<Phase, Promise<ResourceSample>>();
+  const hostSnapshots = new Map<Phase, CpuTimes | null>();
   let loadgen: LoadgenResult;
   try {
     loadgen = await runLoadgen(
@@ -286,7 +410,10 @@ async function measure(target: TargetRef, spec: ScenarioRun, repetition: number)
       },
       plan,
       (phase) => {
-        if (phase === 'measure' || phase === 'end') phaseSamples.set(phase, server.sample());
+        if (phase === 'measure' || phase === 'end') {
+          hostSnapshots.set(phase, readCpuTimes());
+          phaseSamples.set(phase, server.sample());
+        }
       },
     );
   } finally {
@@ -328,8 +455,21 @@ async function measure(target: TargetRef, spec: ScenarioRun, repetition: number)
       exitCode: stopped.exitCode,
       outputTail: stopped.output.split('\n').slice(-20).join('\n'),
     },
+    /** Linux: busy / steal / iowait of the server, generator and remaining vCPUs during the measurement window. */
+    hostCpu: summarizeHostCpu(
+      hostSnapshots.get('measure') ?? null,
+      hostSnapshots.get('end') ?? null,
+      target.env === 'docker' ? plan.docker.serverCpus : plan.native?.serverCpus,
+      target.env === 'docker' ? plan.docker.loadgenCpus : plan.native?.loadgenCpus,
+    ),
     loadgen,
   };
+  const runSteal = Math.max(record.hostCpu?.['server']?.stealPercent ?? 0, record.hostCpu?.['loadgen']?.stealPercent ?? 0);
+  if (runSteal > INTERFERENCE.maxRunStealPercent) {
+    // Not a result: kept outside runs/ (summaries never read it) for transparency, then re-measured by the caller.
+    writeJson(join(outDir, 'disturbed', id, spec.key, `rep-${repetition}-${Date.now()}.json`), record);
+    throw new DisturbedRunError(`steal ${runSteal.toFixed(2)}% on benchmark vCPUs > ${INTERFERENCE.maxRunStealPercent}%`);
+  }
   writeJson(join(outDir, 'runs', id, spec.key, `rep-${repetition}.json`), record);
 
   if (spec.model === 'closed') {
@@ -379,6 +519,10 @@ async function main(): Promise<void> {
   }
   await preflight();
   mkdirSync(outDir, { recursive: true });
+  if (values['build-only']) {
+    await writeImageLock();
+    process.exit(0);
+  }
   const environmentFile = join(outDir, values.resume && existsSync(join(outDir, 'environment.json')) ? 'environment-resume.json' : 'environment.json');
   writeJson(environmentFile, await captureEnvironment(plan));
 
@@ -431,7 +575,11 @@ async function main(): Promise<void> {
           const label = `${targetId(target)} ${spec.key} rep ${rep}`;
           saveProgress({ current: label });
           // One retry after cleanup for technical failures (e.g. a container that did not start); never more.
-          for (let attempt = 1; attempt <= 2; attempt++) {
+          // Disturbed runs (hypervisor steal) are re-measured up to INTERFERENCE.remeasure times; beyond that the
+          // harness stops (exit 75, resumable) instead of recording a result under interference.
+          let technicalFailures = 0;
+          let disturbed = 0;
+          for (;;) {
             try {
               const outcome = await measure(target, spec, rep);
               if (outcome === 'measured') progress.runsMeasured++;
@@ -439,12 +587,24 @@ async function main(): Promise<void> {
               saveProgress({ lastCheckpoint: label });
               break;
             } catch (error) {
-              log(`ERROR ${label} (attempt ${attempt}/2): ${(error as Error).message}`);
+              if (error instanceof InterferenceError) throw error;
+              if (error instanceof DisturbedRunError) {
+                disturbed++;
+                progress.runsDisturbed++;
+                log(`DISTURBED ${label}: ${error.message} — not recorded (${disturbed}/${INTERFERENCE.remeasure} re-measurements)`);
+                saveProgress();
+                if (disturbed > INTERFERENCE.remeasure) throw new InterferenceError(`${label}: disturbed in ${disturbed} consecutive measurements`);
+                await sleep(10_000);
+                continue;
+              }
+              technicalFailures++;
+              log(`ERROR ${label} (attempt ${technicalFailures}/2): ${(error as Error).message}`);
               await cleanupOwnedResources();
               await sleep(3_000);
-              if (attempt === 2) {
+              if (technicalFailures === 2) {
                 progress.runsFailed.push({ target: targetId(target), key: spec.key, repetition: rep, error: (error as Error).message });
                 saveProgress();
+                break;
               }
             }
           }
@@ -459,6 +619,13 @@ async function main(): Promise<void> {
 }
 
 main().catch(async (error: unknown) => {
+  if (error instanceof InterferenceError) {
+    // Fail closed: no measurement under persistent interference. Resumable; the orchestrator waits for a quiet host.
+    log(`INTERFERENCE ${error.message}: stopping (exit ${EXIT_INTERFERENCE}); completed runs are kept`);
+    saveProgress({ status: 'interference' });
+    await cleanupOwnedResources();
+    process.exit(EXIT_INTERFERENCE);
+  }
   log(`FATAL ${(error as Error).stack ?? error}`);
   saveProgress({ status: 'failed' });
   await cleanupOwnedResources();

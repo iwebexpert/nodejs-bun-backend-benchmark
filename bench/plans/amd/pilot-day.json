@@ -1,0 +1,85 @@
+{
+  "name": "amd-pilot-day",
+  "description": "Daytime technical pilot (other VMs running \u2014 NOT a performance result): closed and open model, Docker and native, short windows.",
+  "targets": [
+    {
+      "backend": "uwebsockets",
+      "runtime": "node24",
+      "env": "docker"
+    },
+    {
+      "backend": "express",
+      "runtime": "node26",
+      "env": "docker"
+    },
+    {
+      "backend": "bun-serve",
+      "runtime": "bun",
+      "env": "native"
+    },
+    {
+      "backend": "hono",
+      "runtime": "node24",
+      "env": "native"
+    }
+  ],
+  "contractTests": false,
+  "coldStarts": 0,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261218,
+  "runs": [
+    {
+      "key": "health-closed-c64",
+      "scenario": "health",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 4,
+      "duration": 8,
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 4,
+      "duration": 8,
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-open-5k",
+      "scenario": "mixed",
+      "model": "open",
+      "connections": 64,
+      "warmup": 4,
+      "duration": 8,
+      "rate": "5000",
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-open-70pct",
+      "scenario": "mixed",
+      "model": "open",
+      "connections": 64,
+      "warmup": 4,
+      "duration": 8,
+      "rate": "70%",
+      "rateBase": "mixed-closed-c64",
+      "repetitions": 1
+    }
+  ]
+}

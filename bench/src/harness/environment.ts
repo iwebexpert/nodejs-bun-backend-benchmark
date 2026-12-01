@@ -33,6 +33,28 @@ export async function captureEnvironment(plan: Plan): Promise<Record<string, unk
       memoryBytes: totalmem(),
       powerSource: (await tryRun('pmset', ['-g', 'ps']))?.split('\n')[0] ?? null,
       lowPowerMode: (await tryRun('pmset', ['-g']))?.match(/lowpowermode\s+(\d)/)?.[1] ?? null,
+      /** Linux only; deliberately no hostname, addresses, MAC or machine/VM UUIDs. */
+      linux:
+        process.platform !== 'linux'
+          ? null
+          : {
+              distro: await tryRun('sh', ['-c', '. /etc/os-release && echo "$PRETTY_NAME"']),
+              virtualization: await tryRun('systemd-detect-virt', []),
+              threadsPerCore: Number((await tryRun('sh', ['-c', "lscpu | sed -n 's/^Thread(s) per core: *//p'"])) ?? '') || null,
+              cpuFlags: ((await tryRun('sh', ['-c', 'grep -m1 ^flags /proc/cpuinfo'])) ?? '')
+                .split(/\s+/)
+                .filter((flag) => ['avx2', 'avx512f', 'avx512bw', 'sha_ni', 'aes', 'hypervisor'].includes(flag)),
+              scalingGovernor: await tryRun('cat', ['/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor']),
+              transparentHugePages: await tryRun('cat', ['/sys/kernel/mm/transparent_hugepage/enabled']),
+              clocksource: await tryRun('cat', ['/sys/devices/system/clocksource/clocksource0/current_clocksource']),
+              /** CPU vulnerability mitigations of the (guest) kernel — they change syscall cost and therefore HTTP throughput. */
+              mitigations: Object.fromEntries(
+                ((await tryRun('sh', ['-c', 'grep -H . /sys/devices/system/cpu/vulnerabilities/* 2>/dev/null'])) ?? '')
+                  .split('\n')
+                  .filter((line) => line.includes(':') && !/:Not affected$/.test(line))
+                  .map((line) => [line.slice(line.lastIndexOf('/') + 1, line.indexOf(':')), line.slice(line.indexOf(':') + 1)]),
+              ),
+            },
     },
     native: {
       node: await tryRun('node', ['--version']),

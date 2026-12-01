@@ -1,0 +1,280 @@
+{
+  "name": "amd-diagnostics",
+  "description": "Targeted diagnostic experiments for the anomalies of the Apple M4 Max study (REPORT.md \u00a712); run after the main series, never mixed into its tables.",
+  "cpus": {
+    "server": "2-3",
+    "loadgen": "6-11"
+  },
+  "memory": "1g",
+  "loadgen": {
+    "workers": 4,
+    "connections": 64
+  },
+  "experiments": [
+    {
+      "id": "heap-config",
+      "kind": "heap-config",
+      "question": "Heap limits and young-generation sizing of Node.js 24, Node.js 26 and Bun inside the 1 GiB container vs natively \u2014 explains RSS differences (Node.js 26 had a lower peak RSS than Node.js 24 for all 11 backends on the M4 Max)."
+    },
+    {
+      "id": "cpuprof-orders-write-node-http@node24-native",
+      "kind": "cpu-prof",
+      "target": "node-http@node24-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-fastify@node24-native",
+      "kind": "cpu-prof",
+      "target": "fastify@node24-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-express@node24-native",
+      "kind": "cpu-prof",
+      "target": "express@node24-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-hono@node24-native",
+      "kind": "cpu-prof",
+      "target": "hono@node24-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-h3@node24-native",
+      "kind": "cpu-prof",
+      "target": "h3@node24-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-elysia@node24-native",
+      "kind": "cpu-prof",
+      "target": "elysia@node24-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-node-http@bun-native",
+      "kind": "cpu-prof",
+      "target": "node-http@bun-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-bun-serve@bun-native",
+      "kind": "cpu-prof",
+      "target": "bun-serve@bun-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-hono@bun-native",
+      "kind": "cpu-prof",
+      "target": "hono@bun-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-orders-write-h3@bun-native",
+      "kind": "cpu-prof",
+      "target": "h3@bun-native",
+      "scenario": "orders-write",
+      "rate": 3000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime."
+    },
+    {
+      "id": "cpuprof-mixed-node-http@node24-native",
+      "kind": "cpu-prof",
+      "target": "node-http@node24-native",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?"
+    },
+    {
+      "id": "cpuprof-mixed-fastify@node24-native",
+      "kind": "cpu-prof",
+      "target": "fastify@node24-native",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?"
+    },
+    {
+      "id": "cpuprof-mixed-hono@node24-native",
+      "kind": "cpu-prof",
+      "target": "hono@node24-native",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?"
+    },
+    {
+      "id": "cpuprof-mixed-nestjs-node@node24-native",
+      "kind": "cpu-prof",
+      "target": "nestjs-node@node24-native",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?"
+    },
+    {
+      "id": "cpuprof-mixed-bun-serve@bun-native",
+      "kind": "cpu-prof",
+      "target": "bun-serve@bun-native",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?"
+    },
+    {
+      "id": "cpuprof-mixed-elysia@bun-native",
+      "kind": "cpu-prof",
+      "target": "elysia@bun-native",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?"
+    },
+    {
+      "id": "cpuprof-health-ultimate-express@node24-docker",
+      "kind": "cpu-prof",
+      "target": "ultimate-express@node24-docker",
+      "scenario": "health",
+      "rate": 20000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "ultimate-express regressed on Node.js 26 (mixed x0.95, health -21 %) and had high CPU per request and tails at 70 % load: JS-side or native (uWS) cost?"
+    },
+    {
+      "id": "cpuprof-mixed-ultimate-express@node24-docker",
+      "kind": "cpu-prof",
+      "target": "ultimate-express@node24-docker",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "ultimate-express regressed on Node.js 26 (mixed x0.95, health -21 %) and had high CPU per request and tails at 70 % load: JS-side or native (uWS) cost?"
+    },
+    {
+      "id": "cpuprof-health-ultimate-express@node26-docker",
+      "kind": "cpu-prof",
+      "target": "ultimate-express@node26-docker",
+      "scenario": "health",
+      "rate": 20000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "ultimate-express regressed on Node.js 26 (mixed x0.95, health -21 %) and had high CPU per request and tails at 70 % load: JS-side or native (uWS) cost?"
+    },
+    {
+      "id": "cpuprof-mixed-ultimate-express@node26-docker",
+      "kind": "cpu-prof",
+      "target": "ultimate-express@node26-docker",
+      "scenario": "mixed",
+      "rate": 5000,
+      "warmup": 10,
+      "duration": 20,
+      "question": "ultimate-express regressed on Node.js 26 (mixed x0.95, health -21 %) and had high CPU per request and tails at 70 % load: JS-side or native (uWS) cost?"
+    },
+    {
+      "id": "gc-mixed70-nestjs-express@node24-docker",
+      "kind": "trace-gc",
+      "target": "nestjs-express@node24-docker",
+      "scenario": "mixed",
+      "rateFraction": 0.7,
+      "warmup": 15,
+      "duration": 45,
+      "question": "NestJS on Node.js 24 had p99.9 of 12-16 ms at 70 % load (4-5 ms on Node.js 26): are the tails GC pauses? Also heap growth behind the lower Node.js 26 RSS."
+    },
+    {
+      "id": "gc-mixed70-nestjs-express@node26-docker",
+      "kind": "trace-gc",
+      "target": "nestjs-express@node26-docker",
+      "scenario": "mixed",
+      "rateFraction": 0.7,
+      "warmup": 15,
+      "duration": 45,
+      "question": "NestJS on Node.js 24 had p99.9 of 12-16 ms at 70 % load (4-5 ms on Node.js 26): are the tails GC pauses? Also heap growth behind the lower Node.js 26 RSS."
+    },
+    {
+      "id": "gc-mixed70-nestjs-node@node24-docker",
+      "kind": "trace-gc",
+      "target": "nestjs-node@node24-docker",
+      "scenario": "mixed",
+      "rateFraction": 0.7,
+      "warmup": 15,
+      "duration": 45,
+      "question": "NestJS on Node.js 24 had p99.9 of 12-16 ms at 70 % load (4-5 ms on Node.js 26): are the tails GC pauses? Also heap growth behind the lower Node.js 26 RSS."
+    },
+    {
+      "id": "gc-mixed70-nestjs-node@node26-docker",
+      "kind": "trace-gc",
+      "target": "nestjs-node@node26-docker",
+      "scenario": "mixed",
+      "rateFraction": 0.7,
+      "warmup": 15,
+      "duration": 45,
+      "question": "NestJS on Node.js 24 had p99.9 of 12-16 ms at 70 % load (4-5 ms on Node.js 26): are the tails GC pauses? Also heap growth behind the lower Node.js 26 RSS."
+    },
+    {
+      "id": "gc-mixed70-node-http@node24-docker",
+      "kind": "trace-gc",
+      "target": "node-http@node24-docker",
+      "scenario": "mixed",
+      "rateFraction": 0.7,
+      "warmup": 15,
+      "duration": 45,
+      "question": "NestJS on Node.js 24 had p99.9 of 12-16 ms at 70 % load (4-5 ms on Node.js 26): are the tails GC pauses? Also heap growth behind the lower Node.js 26 RSS."
+    },
+    {
+      "id": "gc-mixed70-node-http@node26-docker",
+      "kind": "trace-gc",
+      "target": "node-http@node26-docker",
+      "scenario": "mixed",
+      "rateFraction": 0.7,
+      "warmup": 15,
+      "duration": 45,
+      "question": "NestJS on Node.js 24 had p99.9 of 12-16 ms at 70 % load (4-5 ms on Node.js 26): are the tails GC pauses? Also heap growth behind the lower Node.js 26 RSS."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "amd-calibration",
+  "description": "Generator headroom on the fastest servers (health, the lightest endpoint) in Docker and natively. Generator event-loop utilisation > 0.85 marks results as lower bounds; the generator configuration itself stays constant for the whole study.",
+  "targets": [
+    {
+      "backend": "uwebsockets",
+      "runtime": "node24",
+      "env": "docker"
+    },
+    {
+      "backend": "bun-serve",
+      "runtime": "bun",
+      "env": "docker"
+    },
+    {
+      "backend": "uwebsockets",
+      "runtime": "node24",
+      "env": "native"
+    },
+    {
+      "backend": "bun-serve",
+      "runtime": "bun",
+      "env": "native"
+    }
+  ],
+  "contractTests": false,
+  "coldStarts": 0,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261214,
+  "runs": [
+    {
+      "key": "health-closed-c64",
+      "scenario": "health",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 10,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 10,
+      "duration": 15,
+      "repetitions": 1
+    }
+  ]
+}

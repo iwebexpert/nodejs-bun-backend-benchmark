@@ -75,7 +75,7 @@ pnpm report results/<id>
 ```
 
 See [docs/running-the-study.md](docs/running-the-study.md) (night-run checklist, `--resume`,
-Ryzen/Linux templates) and [docs/methodology.md](docs/methodology.md).
+Linux/AMD orchestration) and [docs/methodology.md](docs/methodology.md).
 
 ## Repository layout
 
@@ -89,10 +89,10 @@ bench/src/loadgen    load generator (closed & open model, HdrHistogram, per-endp
 bench/src/harness    orchestration: native/Docker targets, phase-synchronised CPU/RSS sampling, resume
 bench/src/report     aggregation → summary.md / summary.json (validity flags, stability, static metrics)
 bench/src/metrics    static metrics (LOC, dependencies, install and image size, build time)
-bench/plans/         smoke-all, ready-check, full-docker, full-native, ryzen-* templates, pilot (methodology validation)
+bench/plans/         smoke-all, ready-check, full-docker, full-native, pilot (methodology validation); amd/ (Linux study)
 docker/              one multi-target backend Dockerfile (node24 | node26 | bun) + load generator image
 results/             raw run records, environment snapshots, summaries, analysis (2026-12-01-m4max: Mac Studio M4 Max)
-docs/                contract, methodology, implementations, running the study, implementation guide
+docs/                contract, methodology, implementations, running the study, implementation guide, AMD study plan
 ```
 
 ## Methodology in one paragraph

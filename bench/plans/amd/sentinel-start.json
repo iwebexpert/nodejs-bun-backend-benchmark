@@ -1,0 +1,46 @@
+{
+  "name": "amd-sentinel-start",
+  "description": "Drift sentinel before the Docker series: the same two reference targets (mixed closed, 1 repetition) at the start, middle and end of the night quantify session drift (host state, thermals, background load) independently of the interleaved main series.",
+  "targets": [
+    {
+      "backend": "node-http",
+      "runtime": "node24",
+      "env": "docker"
+    },
+    {
+      "backend": "bun-serve",
+      "runtime": "bun",
+      "env": "docker"
+    }
+  ],
+  "contractTests": false,
+  "coldStarts": 0,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261213,
+  "repetitionOffset": 0,
+  "runs": [
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 30,
+      "duration": 30,
+      "repetitions": 1
+    }
+  ]
+}

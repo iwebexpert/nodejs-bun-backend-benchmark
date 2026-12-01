@@ -1,6 +1,6 @@
 {
-  "name": "ryzen-full-docker",
-  "description": "TEMPLATE for AMD Ryzen 7 H 255 (8 cores / 16 threads) on Linux. Verify the topology with `lscpu -e=CPU,CORE` and adjust: the server gets two physical cores (their SMT siblings stay idle), the load generator four physical cores (8 threads), the OS and harness keep core 0-1. Primary study (Linux containers; server and load generator on disjoint cpusets). Every Docker-compatible backend × runtime. ≈ 12 min per target.",
+  "name": "amd-full-docker",
+  "description": "Primary study on AMD Ryzen 7 H 255 (Proxmox KVM guest, 14 vCPU, no SMT visible). Same 32 Docker targets, scenarios, connections and window lengths as the Apple M4 Max study (results/2026-12-01-m4max) for comparability; mixed closed raised from 3 to 5 repetitions. Server: 2 vCPU (cpuset 2-3) / 1 GiB; load generator: cpuset 6-11, 4 workers; vCPUs 0,1,4,5,12,13 for OS, dockerd and the harness. Images are built once per night and verified against images.lock.json before every stage.",
   "targets": [
     "all-docker"
   ],
@@ -14,20 +14,15 @@
   },
   "docker": {
     "serverCpus": "2-3",
-    "loadgenCpus": "4-7,12-15",
+    "loadgenCpus": "6-11",
     "serverMemory": "1g"
   },
-  "shuffleSeed": 20261201,
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261211,
   "runs": [
-    {
-      "key": "warmup-check",
-      "scenario": "mixed",
-      "model": "closed",
-      "connections": 64,
-      "warmup": 0,
-      "duration": 90,
-      "repetitions": 1
-    },
     {
       "key": "mixed-closed-c64",
       "scenario": "mixed",
@@ -35,15 +30,15 @@
       "connections": 64,
       "warmup": 30,
       "duration": 30,
-      "repetitions": 3
+      "repetitions": 5
     },
     {
       "key": "health-closed-c64",
       "scenario": "health",
       "model": "closed",
       "connections": 64,
-      "warmup": 15,
-      "duration": 20,
+      "warmup": 20,
+      "duration": 15,
       "repetitions": 1
     },
     {
@@ -51,8 +46,8 @@
       "scenario": "auth-me",
       "model": "closed",
       "connections": 64,
-      "warmup": 15,
-      "duration": 20,
+      "warmup": 20,
+      "duration": 15,
       "repetitions": 1
     },
     {
@@ -60,8 +55,8 @@
       "scenario": "catalog",
       "model": "closed",
       "connections": 64,
-      "warmup": 15,
-      "duration": 20,
+      "warmup": 20,
+      "duration": 15,
       "repetitions": 1
     },
     {
@@ -69,8 +64,8 @@
       "scenario": "orders-read",
       "model": "closed",
       "connections": 64,
-      "warmup": 15,
-      "duration": 20,
+      "warmup": 20,
+      "duration": 15,
       "repetitions": 1
     },
     {
@@ -78,8 +73,8 @@
       "scenario": "orders-write",
       "model": "closed",
       "connections": 64,
-      "warmup": 15,
-      "duration": 20,
+      "warmup": 20,
+      "duration": 15,
       "repetitions": 1
     },
     {
@@ -87,7 +82,7 @@
       "scenario": "mixed",
       "model": "open",
       "connections": 64,
-      "warmup": 10,
+      "warmup": 15,
       "duration": 30,
       "rate": "5000",
       "repetitions": 2
@@ -97,15 +92,11 @@
       "scenario": "mixed",
       "model": "open",
       "connections": 64,
-      "warmup": 10,
+      "warmup": 15,
       "duration": 30,
       "rate": "70%",
       "rateBase": "mixed-closed-c64",
       "repetitions": 2
     }
-  ],
-  "native": {
-    "serverCpus": "2-3",
-    "loadgenCpus": "4-7,12-15"
-  }
+  ]
 }

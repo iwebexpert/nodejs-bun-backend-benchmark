@@ -1,0 +1,27 @@
+{
+  "name": "amd-functional-all",
+  "description": "Functional gate for all 53 AMD targets (32 Docker + 21 native): contract tests and response equivalence on fresh processes, one cold start each; no load.",
+  "targets": [
+    "all-docker",
+    "native-all"
+  ],
+  "contractTests": true,
+  "coldStarts": 1,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261217,
+  "runs": []
+}
