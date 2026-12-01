@@ -1,0 +1,98 @@
+{
+  "name": "full-docker",
+  "description": "Primary study (Linux containers; server 2 vCPU / 1 GiB on cpuset 2-3, load generator on cpuset 6-11). All 32 Docker-compatible backend × runtime targets. Warm-up convergence is validated from the per-second series of the three mixed-closed repetitions (30 s warm-up recorded per second).",
+  "targets": [
+    "all-docker"
+  ],
+  "contractTests": true,
+  "coldStarts": 5,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "shuffleSeed": 20261201,
+  "runs": [
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 30,
+      "duration": 30,
+      "repetitions": 3
+    },
+    {
+      "key": "health-closed-c64",
+      "scenario": "health",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 20,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "auth-closed-c64",
+      "scenario": "auth-me",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 20,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "catalog-closed-c64",
+      "scenario": "catalog",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 20,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "orders-read-closed-c64",
+      "scenario": "orders-read",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 20,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "orders-write-closed-c64",
+      "scenario": "orders-write",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 20,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-open-5k",
+      "scenario": "mixed",
+      "model": "open",
+      "connections": 64,
+      "warmup": 15,
+      "duration": 30,
+      "rate": "5000",
+      "repetitions": 2
+    },
+    {
+      "key": "mixed-open-70pct",
+      "scenario": "mixed",
+      "model": "open",
+      "connections": 64,
+      "warmup": 15,
+      "duration": 30,
+      "rate": "70%",
+      "rateBase": "mixed-closed-c64",
+      "repetitions": 2
+    }
+  ]
+}

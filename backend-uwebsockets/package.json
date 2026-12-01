@@ -1,0 +1,20 @@
+{
+  "name": "backend-uwebsockets",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order Lab API implemented directly on uWebSockets.js",
+  "type": "module",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js",
+    "start:bun": "bun dist/server.js"
+  },
+  "dependencies": {
+    "@nbb/shared": "workspace:*",
+    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.72.0"
+  }
+}

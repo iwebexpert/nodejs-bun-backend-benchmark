@@ -1,0 +1,20 @@
+{
+  "name": "backend-h3",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order Lab API implemented with h3 2 (srvx: Node.js and Bun)",
+  "type": "module",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js",
+    "start:bun": "bun dist/server.js"
+  },
+  "dependencies": {
+    "@nbb/shared": "workspace:*",
+    "h3": "2.0.8"
+  }
+}

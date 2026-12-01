@@ -1,0 +1,79 @@
+# --- Dependencies and build output -------------------------------------------------------------
+node_modules/
+dist/
+*.tsbuildinfo
+# pnpm is the only package manager of this repository; pnpm-lock.yaml is the single lockfile.
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
+*.tgz
+
+# --- Caches, coverage, diagnostics ---------------------------------------------------------------
+.cache/
+.pnpm-store/
+.eslintcache
+coverage/
+.nyc_output/
+*.lcov
+# V8 / Node.js / Bun profiling and diagnostic output (--cpu-prof, --heap-prof, --prof, --report-on-*)
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+isolate-*.log
+report.[0-9]*.json
+# Package-manager debug logs (only at the root: run logs under results/ are part of the study)
+/npm-debug.log*
+/pnpm-debug.log*
+/yarn-error.log*
+
+# --- Temporary files ------------------------------------------------------------------------------
+tmp/
+.tmp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# --- Benchmark output that is not a curated result -----------------------------------------------
+# Scratch output of local runs (smoke tests, experiments); curated studies live in results/<study-id>/.
+results/_tmp/
+# Runtime artefacts of the unattended orchestrator: PID file and the raw stdout capture of the detached
+# process (the orchestrator writes the same lines to logs/orchestrator.log).
+results/*/orchestrator.pid
+results/*/logs/orchestrator-stdout.log
+
+# --- Secrets and local configuration --------------------------------------------------------------
+.env
+.env.*
+!.env.example
+# npm/pnpm auth tokens live in .npmrc; pnpm settings of this repository are in pnpm-workspace.yaml.
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+# Unredacted originals of files that were redacted before publication (kept locally, never committed).
+.private/
+
+# --- Editors, IDEs and AI coding assistants (local settings) --------------------------------------
+.vscode/
+.idea/
+.fleet/
+*.sublime-workspace
+.claude/settings.local.json
+CLAUDE.local.md
+.aider*
+
+# --- Operating systems ---------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.directory
+.Trash-*
+.nfs*
+Thumbs.db
+Desktop.ini

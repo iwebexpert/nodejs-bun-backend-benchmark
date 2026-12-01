@@ -1,0 +1,1257 @@
+{
+ "generatedAt": "2026-11-30T23:26:17.504Z",
+ "rows": [
+  {
+   "runKey": "mixed-closed-c64",
+   "scenario": "mixed",
+   "model": "closed",
+   "connections": 64,
+   "rate": null,
+   "target": "bun-serve@bun-docker",
+   "framework": "Bun.serve",
+   "runtime": "bun",
+   "env": "docker",
+   "repetitions": 1,
+   "throughput": {
+    "median": 50851.75,
+    "min": 50851.75,
+    "max": 50851.75,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 4.602077202012773,
+   "latencyMs": {
+    "p50": 1.141,
+    "p90": 1.828,
+    "p95": 2.181,
+    "p99": 3.177,
+    "p999": 4.555,
+    "max": 7.991
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 19.928256419379917,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 1.0133867133742025,
+   "rssIdleMiB": 54.7734375,
+   "rssPeakMiB": 88.86328125,
+   "rssPostMiB": 72.96875,
+   "bytesPerResponse": 1430.9286946860236,
+   "serviceP50Ms": 1.141,
+   "generatorLagP99Ms": 0.001,
+   "generatorMaxElu": 0.22272313252264817,
+   "generatorMaxCores": 1.0415032356094285,
+   "maxBacklog": 0,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 1.456,
+     "p99": 3.353,
+     "bytesPerResponse": 623.1695163654128
+    },
+    "GET /admin/stats [403]": {
+     "p50": 1.139,
+     "p99": 3.195,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 1.133,
+     "p99": 3.185,
+     "bytesPerResponse": 138.3442978136695
+    },
+    "GET /orders": {
+     "p50": 1.134,
+     "p99": 3.143,
+     "bytesPerResponse": 1418.6466281436733
+    },
+    "GET /orders [401]": {
+     "p50": 1.129,
+     "p99": 3.093,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 1.134,
+     "p99": 3.203,
+     "bytesPerResponse": 790.6858757062147
+    },
+    "GET /orders/:id [404]": {
+     "p50": 1.125,
+     "p99": 3.149,
+     "bytesPerResponse": 124.31868131868131
+    },
+    "GET /products": {
+     "p50": 1.142,
+     "p99": 3.203,
+     "bytesPerResponse": 3763.9313350214948
+    },
+    "GET /products/:id": {
+     "p50": 1.132,
+     "p99": 3.095,
+     "bytesPerResponse": 344.0996031615887
+    },
+    "GET /products/:id [404]": {
+     "p50": 1.126,
+     "p99": 3.229,
+     "bytesPerResponse": 128.97416338582678
+    },
+    "POST /auth/login": {
+     "p50": 1.147,
+     "p99": 3.265,
+     "bytesPerResponse": 422.13853658536584
+    },
+    "POST /orders": {
+     "p50": 1.144,
+     "p99": 3.185,
+     "bytesPerResponse": 824.0381839061603
+    },
+    "POST /orders [400]": {
+     "p50": 1.148,
+     "p99": 3.071,
+     "bytesPerResponse": 289.49036402569595
+    }
+   }
+  },
+  {
+   "runKey": "mixed-closed-c64",
+   "scenario": "mixed",
+   "model": "closed",
+   "connections": 64,
+   "rate": null,
+   "target": "uwebsockets@node26-docker",
+   "framework": "uWebSockets.js",
+   "runtime": "node26",
+   "env": "docker",
+   "repetitions": 1,
+   "throughput": {
+    "median": 46192,
+    "min": 46192,
+    "max": 46192,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 0.8840212041018378,
+   "latencyMs": {
+    "p50": 1.284,
+    "p90": 2.024,
+    "p95": 2.399,
+    "p99": 3.287,
+    "p999": 4.699,
+    "max": 7.287
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 22.098319496463358,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 1.0207655741806356,
+   "rssIdleMiB": 80.8984375,
+   "rssPeakMiB": 103.26953125,
+   "rssPostMiB": 102.85546875,
+   "bytesPerResponse": 1430.679013682023,
+   "serviceP50Ms": 1.284,
+   "generatorLagP99Ms": 0.001,
+   "generatorMaxElu": 0.21335591431868303,
+   "generatorMaxCores": 0.9810073386509187,
+   "maxBacklog": 0,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 1.732,
+     "p99": 3.551,
+     "bytesPerResponse": 621.8605534454693
+    },
+    "GET /admin/stats [403]": {
+     "p50": 1.241,
+     "p99": 3.405,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 1.27,
+     "p99": 3.281,
+     "bytesPerResponse": 138.33965339273104
+    },
+    "GET /orders": {
+     "p50": 1.272,
+     "p99": 3.285,
+     "bytesPerResponse": 1419.2534635557968
+    },
+    "GET /orders [401]": {
+     "p50": 1.3,
+     "p99": 3.293,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 1.27,
+     "p99": 3.281,
+     "bytesPerResponse": 791.1066609089928
+    },
+    "GET /orders/:id [404]": {
+     "p50": 1.298,
+     "p99": 3.297,
+     "bytesPerResponse": 124.32105404678677
+    },
+    "GET /products": {
+     "p50": 1.289,
+     "p99": 3.259,
+     "bytesPerResponse": 3765.8559067211804
+    },
+    "GET /products/:id": {
+     "p50": 1.248,
+     "p99": 3.287,
+     "bytesPerResponse": 344.1073283323716
+    },
+    "GET /products/:id [404]": {
+     "p50": 1.203,
+     "p99": 3.151,
+     "bytesPerResponse": 128.97451033002415
+    },
+    "POST /auth/login": {
+     "p50": 1.268,
+     "p99": 3.391,
+     "bytesPerResponse": 422.1511781837437
+    },
+    "POST /orders": {
+     "p50": 1.245,
+     "p99": 3.293,
+     "bytesPerResponse": 824.4150824113796
+    },
+    "POST /orders [400]": {
+     "p50": 1.263,
+     "p99": 3.401,
+     "bytesPerResponse": 289.6760282659902
+    }
+   }
+  },
+  {
+   "runKey": "mixed-closed-c64",
+   "scenario": "mixed",
+   "model": "closed",
+   "connections": 64,
+   "rate": null,
+   "target": "nestjs-node@bun-native",
+   "framework": "NestJS + NodeAdapter",
+   "runtime": "bun",
+   "env": "native",
+   "repetitions": 1,
+   "throughput": {
+    "median": 26007.75,
+    "min": 26007.75,
+    "max": 26007.75,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 0.8336864379438886,
+   "latencyMs": {
+    "p50": 2.315,
+    "p90": 3.117,
+    "p95": 3.615,
+    "p99": 5.003,
+    "p999": 6.103,
+    "max": 9.455
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 40.37258124981976,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 1.0499999999999998,
+   "rssIdleMiB": 90.390625,
+   "rssPeakMiB": 168.34375,
+   "rssPostMiB": 168.34375,
+   "bytesPerResponse": 1427.6386461727755,
+   "serviceP50Ms": 2.313,
+   "generatorLagP99Ms": 0.001,
+   "generatorMaxElu": 0.2564936765086876,
+   "generatorMaxCores": 1.0199389442913376,
+   "maxBacklog": 0,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 2.689,
+     "p99": 5.151,
+     "bytesPerResponse": 623.6187258687258
+    },
+    "GET /admin/stats [403]": {
+     "p50": 2.309,
+     "p99": 4.907,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 2.305,
+     "p99": 5.039,
+     "bytesPerResponse": 138.34045845826483
+    },
+    "GET /orders": {
+     "p50": 2.301,
+     "p99": 5.051,
+     "bytesPerResponse": 1416.1506463586331
+    },
+    "GET /orders [401]": {
+     "p50": 2.305,
+     "p99": 4.975,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 2.305,
+     "p99": 4.955,
+     "bytesPerResponse": 792.0323913879278
+    },
+    "GET /orders/:id [404]": {
+     "p50": 2.305,
+     "p99": 5.143,
+     "bytesPerResponse": 124.31561140647656
+    },
+    "GET /products": {
+     "p50": 2.323,
+     "p99": 4.987,
+     "bytesPerResponse": 3753.2623530315836
+    },
+    "GET /products/:id": {
+     "p50": 2.299,
+     "p99": 4.979,
+     "bytesPerResponse": 344.12900949448294
+    },
+    "GET /products/:id [404]": {
+     "p50": 2.293,
+     "p99": 4.815,
+     "bytesPerResponse": 128.9740566037736
+    },
+    "POST /auth/login": {
+     "p50": 2.277,
+     "p99": 4.907,
+     "bytesPerResponse": 422.1470588235294
+    },
+    "POST /orders": {
+     "p50": 2.313,
+     "p99": 5.015,
+     "bytesPerResponse": 824.2324315671523
+    },
+    "POST /orders [400]": {
+     "p50": 2.323,
+     "p99": 4.951,
+     "bytesPerResponse": 289.53320438426823
+    }
+   }
+  },
+  {
+   "runKey": "mixed-closed-c64",
+   "scenario": "mixed",
+   "model": "closed",
+   "connections": 64,
+   "rate": null,
+   "target": "express@node24-docker",
+   "framework": "Express",
+   "runtime": "node24",
+   "env": "docker",
+   "repetitions": 1,
+   "throughput": {
+    "median": 25749.25,
+    "min": 25749.25,
+    "max": 25749.25,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 2.0464278724603813,
+   "latencyMs": {
+    "p50": 2.319,
+    "p90": 3.505,
+    "p95": 4.303,
+    "p99": 5.323,
+    "p999": 6.827,
+    "max": 10.175
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 39.961203878599534,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 1.0289710289710292,
+   "rssIdleMiB": 94.46875,
+   "rssPeakMiB": 143.125,
+   "rssPostMiB": 142.8828125,
+   "bytesPerResponse": 1427.6012019767566,
+   "serviceP50Ms": 2.319,
+   "generatorLagP99Ms": 0.001,
+   "generatorMaxElu": 0.1812956100624609,
+   "generatorMaxCores": 0.9093249417662662,
+   "maxBacklog": 0,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 2.693,
+     "p99": 5.671,
+     "bytesPerResponse": 622.4529750479846
+    },
+    "GET /admin/stats [403]": {
+     "p50": 3.491,
+     "p99": 6.083,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 2.257,
+     "p99": 5.195,
+     "bytesPerResponse": 138.34066789991238
+    },
+    "GET /orders": {
+     "p50": 2.261,
+     "p99": 5.127,
+     "bytesPerResponse": 1417.0861879168556
+    },
+    "GET /orders [401]": {
+     "p50": 2.247,
+     "p99": 5.111,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 2.245,
+     "p99": 5.187,
+     "bytesPerResponse": 792.2274182594354
+    },
+    "GET /orders/:id [404]": {
+     "p50": 2.217,
+     "p99": 5.147,
+     "bytesPerResponse": 124.32144601856375
+    },
+    "GET /products": {
+     "p50": 2.261,
+     "p99": 5.215,
+     "bytesPerResponse": 3757.7542735042734
+    },
+    "GET /products/:id": {
+     "p50": 2.245,
+     "p99": 5.175,
+     "bytesPerResponse": 344.09480300673926
+    },
+    "GET /products/:id [404]": {
+     "p50": 3.495,
+     "p99": 6.003,
+     "bytesPerResponse": 128.9749527410208
+    },
+    "POST /auth/login": {
+     "p50": 2.253,
+     "p99": 5.039,
+     "bytesPerResponse": 422.14795180722894
+    },
+    "POST /orders": {
+     "p50": 2.253,
+     "p99": 5.203,
+     "bytesPerResponse": 823.8824910916748
+    },
+    "POST /orders [400]": {
+     "p50": 3.551,
+     "p99": 6.115,
+     "bytesPerResponse": 289.4811688311688
+    }
+   }
+  },
+  {
+   "runKey": "mixed-closed-c64",
+   "scenario": "mixed",
+   "model": "closed",
+   "connections": 64,
+   "rate": null,
+   "target": "fastify@node24-native",
+   "framework": "Fastify",
+   "runtime": "node24",
+   "env": "native",
+   "repetitions": 1,
+   "throughput": {
+    "median": 25654.75,
+    "min": 25654.75,
+    "max": 25654.75,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 1.4859910714617914,
+   "latencyMs": {
+    "p50": 2.343,
+    "p90": 3.169,
+    "p95": 3.585,
+    "p99": 5.095,
+    "p999": 6.163,
+    "max": 7.579
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 40.230871773877524,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 1.0321129576408845,
+   "rssIdleMiB": 87.0625,
+   "rssPeakMiB": 156.09375,
+   "rssPostMiB": 156.09375,
+   "bytesPerResponse": 1425.5689199855776,
+   "serviceP50Ms": 2.343,
+   "generatorLagP99Ms": 0.001,
+   "generatorMaxElu": 0.2584712485786238,
+   "generatorMaxCores": 1.0180619531367543,
+   "maxBacklog": 0,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 2.869,
+     "p99": 5.691,
+     "bytesPerResponse": 622.7336585365854
+    },
+    "GET /admin/stats [403]": {
+     "p50": 2.361,
+     "p99": 5.143,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 2.319,
+     "p99": 5.043,
+     "bytesPerResponse": 138.34194053208137
+    },
+    "GET /orders": {
+     "p50": 2.315,
+     "p99": 5.047,
+     "bytesPerResponse": 1415.2947751494671
+    },
+    "GET /orders [401]": {
+     "p50": 2.319,
+     "p99": 4.851,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 2.319,
+     "p99": 5.163,
+     "bytesPerResponse": 791.7734763529985
+    },
+    "GET /orders/:id [404]": {
+     "p50": 2.365,
+     "p99": 4.939,
+     "bytesPerResponse": 124.32045009784736
+    },
+    "GET /products": {
+     "p50": 2.353,
+     "p99": 5.163,
+     "bytesPerResponse": 3749.2118082618863
+    },
+    "GET /products/:id": {
+     "p50": 2.331,
+     "p99": 5.039,
+     "bytesPerResponse": 344.1147786458333
+    },
+    "GET /products/:id [404]": {
+     "p50": 2.303,
+     "p99": 4.871,
+     "bytesPerResponse": 128.97455230914233
+    },
+    "POST /auth/login": {
+     "p50": 2.307,
+     "p99": 5.123,
+     "bytesPerResponse": 422.1411192214112
+    },
+    "POST /orders": {
+     "p50": 2.327,
+     "p99": 5.123,
+     "bytesPerResponse": 823.6816780266147
+    },
+    "POST /orders [400]": {
+     "p50": 2.319,
+     "p99": 5.051,
+     "bytesPerResponse": 289.6537958115183
+    }
+   }
+  },
+  {
+   "runKey": "mixed-open-5k",
+   "scenario": "mixed",
+   "model": "open",
+   "connections": 64,
+   "rate": 5000,
+   "target": "bun-serve@bun-docker",
+   "framework": "Bun.serve",
+   "runtime": "bun",
+   "env": "docker",
+   "repetitions": 1,
+   "throughput": {
+    "median": 5000,
+    "min": 5000,
+    "max": 5000,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 0,
+   "latencyMs": {
+    "p50": 0.059,
+    "p90": 0.094,
+    "p95": 0.136,
+    "p99": 0.499,
+    "p999": 0.968,
+    "max": 1.651
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 41.5155683381268,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 0.20757784169063398,
+   "rssIdleMiB": 53.40625,
+   "rssPeakMiB": 76.359375,
+   "rssPostMiB": 69.8046875,
+   "bytesPerResponse": 1419.11035,
+   "serviceP50Ms": 0.058,
+   "generatorLagP99Ms": 0.01,
+   "generatorMaxElu": 0.9999852972800679,
+   "generatorMaxCores": 4.06971699795978,
+   "maxBacklog": 31,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 0.514,
+     "p99": 0.985,
+     "bytesPerResponse": 622.7352941176471
+    },
+    "GET /admin/stats [403]": {
+     "p50": 0.05,
+     "p99": 0.148,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 0.048,
+     "p99": 0.355,
+     "bytesPerResponse": 138.3354967548677
+    },
+    "GET /orders": {
+     "p50": 0.059,
+     "p99": 0.373,
+     "bytesPerResponse": 1403.0029830957906
+    },
+    "GET /orders [401]": {
+     "p50": 0.049,
+     "p99": 0.494,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 0.05,
+     "p99": 0.391,
+     "bytesPerResponse": 790.7862137862138
+    },
+    "GET /orders/:id [404]": {
+     "p50": 0.052,
+     "p99": 0.406,
+     "bytesPerResponse": 124.3275
+    },
+    "GET /products": {
+     "p50": 0.072,
+     "p99": 0.39,
+     "bytesPerResponse": 3731.447157726181
+    },
+    "GET /products/:id": {
+     "p50": 0.045,
+     "p99": 0.353,
+     "bytesPerResponse": 344.030969030969
+    },
+    "GET /products/:id [404]": {
+     "p50": 0.047,
+     "p99": 0.254,
+     "bytesPerResponse": 128.97738693467338
+    },
+    "POST /auth/login": {
+     "p50": 0.059,
+     "p99": 0.426,
+     "bytesPerResponse": 422.2089552238806
+    },
+    "POST /orders": {
+     "p50": 0.063,
+     "p99": 0.281,
+     "bytesPerResponse": 823.8396978598405
+    },
+    "POST /orders [400]": {
+     "p50": 0.071,
+     "p99": 0.426,
+     "bytesPerResponse": 289.47226890756303
+    }
+   }
+  },
+  {
+   "runKey": "mixed-open-5k",
+   "scenario": "mixed",
+   "model": "open",
+   "connections": 64,
+   "rate": 5000,
+   "target": "express@node24-docker",
+   "framework": "Express",
+   "runtime": "node24",
+   "env": "docker",
+   "repetitions": 1,
+   "throughput": {
+    "median": 5000,
+    "min": 5000,
+    "max": 5000,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 0,
+   "latencyMs": {
+    "p50": 0.075,
+    "p90": 0.119,
+    "p95": 0.209,
+    "p99": 0.773,
+    "p999": 1.194,
+    "max": 2.051
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 58.99262592175979,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 0.29496312960879895,
+   "rssIdleMiB": 95.42578125,
+   "rssPeakMiB": 123.2578125,
+   "rssPostMiB": 123.2578125,
+   "bytesPerResponse": 1419.1104,
+   "serviceP50Ms": 0.074,
+   "generatorLagP99Ms": 0.006,
+   "generatorMaxElu": 0.9999849000317923,
+   "generatorMaxCores": 4.0708670470558905,
+   "maxBacklog": 45,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 0.79,
+     "p99": 1.645,
+     "bytesPerResponse": 622.75
+    },
+    "GET /admin/stats [403]": {
+     "p50": 0.075,
+     "p99": 0.635,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 0.061,
+     "p99": 0.591,
+     "bytesPerResponse": 138.3354967548677
+    },
+    "GET /orders": {
+     "p50": 0.073,
+     "p99": 0.529,
+     "bytesPerResponse": 1403.002320185615
+    },
+    "GET /orders [401]": {
+     "p50": 0.064,
+     "p99": 0.743,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 0.067,
+     "p99": 0.612,
+     "bytesPerResponse": 790.7862137862138
+    },
+    "GET /orders/:id [404]": {
+     "p50": 0.072,
+     "p99": 0.641,
+     "bytesPerResponse": 124.3275
+    },
+    "GET /products": {
+     "p50": 0.084,
+     "p99": 0.69,
+     "bytesPerResponse": 3731.447157726181
+    },
+    "GET /products/:id": {
+     "p50": 0.057,
+     "p99": 0.683,
+     "bytesPerResponse": 344.030969030969
+    },
+    "GET /products/:id [404]": {
+     "p50": 0.068,
+     "p99": 0.506,
+     "bytesPerResponse": 128.97738693467338
+    },
+    "POST /auth/login": {
+     "p50": 0.081,
+     "p99": 0.663,
+     "bytesPerResponse": 422.2089552238806
+    },
+    "POST /orders": {
+     "p50": 0.087,
+     "p99": 0.606,
+     "bytesPerResponse": 823.8396978598405
+    },
+    "POST /orders [400]": {
+     "p50": 0.098,
+     "p99": 0.769,
+     "bytesPerResponse": 289.47226890756303
+    }
+   }
+  },
+  {
+   "runKey": "mixed-open-5k",
+   "scenario": "mixed",
+   "model": "open",
+   "connections": 64,
+   "rate": 5000,
+   "target": "fastify@node24-native",
+   "framework": "Fastify",
+   "runtime": "node24",
+   "env": "native",
+   "repetitions": 1,
+   "throughput": {
+    "median": 5000,
+    "min": 5000,
+    "max": 5000,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 0,
+   "latencyMs": {
+    "p50": 0.122,
+    "p90": 0.156,
+    "p95": 0.227,
+    "p99": 0.728,
+    "p999": 0.92,
+    "max": 1.512
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 59.992500937382815,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 0.2999625046869141,
+   "rssIdleMiB": 86.875,
+   "rssPeakMiB": 115.125,
+   "rssPostMiB": 115.125,
+   "bytesPerResponse": 1419.1102,
+   "serviceP50Ms": 0.114,
+   "generatorLagP99Ms": 0.017,
+   "generatorMaxElu": 0.9999884807260911,
+   "generatorMaxCores": 1.0914816299352055,
+   "maxBacklog": 22,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0.0050002500125101434,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 0.762,
+     "p99": 1.073,
+     "bytesPerResponse": 622.7352941176471
+    },
+    "GET /admin/stats [403]": {
+     "p50": 0.12,
+     "p99": 0.428,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 0.113,
+     "p99": 0.571,
+     "bytesPerResponse": 138.3354967548677
+    },
+    "GET /orders": {
+     "p50": 0.119,
+     "p99": 0.555,
+     "bytesPerResponse": 1403.001988730527
+    },
+    "GET /orders [401]": {
+     "p50": 0.117,
+     "p99": 0.619,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 0.116,
+     "p99": 0.577,
+     "bytesPerResponse": 790.7862137862138
+    },
+    "GET /orders/:id [404]": {
+     "p50": 0.121,
+     "p99": 0.275,
+     "bytesPerResponse": 124.3275
+    },
+    "GET /products": {
+     "p50": 0.131,
+     "p99": 0.603,
+     "bytesPerResponse": 3731.447157726181
+    },
+    "GET /products/:id": {
+     "p50": 0.108,
+     "p99": 0.564,
+     "bytesPerResponse": 344.030969030969
+    },
+    "GET /products/:id [404]": {
+     "p50": 0.114,
+     "p99": 0.482,
+     "bytesPerResponse": 128.97738693467338
+    },
+    "POST /auth/login": {
+     "p50": 0.13,
+     "p99": 0.537,
+     "bytesPerResponse": 422.2089552238806
+    },
+    "POST /orders": {
+     "p50": 0.133,
+     "p99": 0.484,
+     "bytesPerResponse": 823.8396978598405
+    },
+    "POST /orders [400]": {
+     "p50": 0.142,
+     "p99": 0.502,
+     "bytesPerResponse": 289.47226890756303
+    }
+   }
+  },
+  {
+   "runKey": "mixed-open-5k",
+   "scenario": "mixed",
+   "model": "open",
+   "connections": 64,
+   "rate": 5000,
+   "target": "nestjs-node@bun-native",
+   "framework": "NestJS + NodeAdapter",
+   "runtime": "bun",
+   "env": "native",
+   "repetitions": 1,
+   "throughput": {
+    "median": 5000,
+    "min": 5000,
+    "max": 5000,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 0,
+   "latencyMs": {
+    "p50": 0.119,
+    "p90": 0.149,
+    "p95": 0.188,
+    "p99": 0.558,
+    "p999": 1,
+    "max": 1.472
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 60.484878780304925,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 0.3024243939015246,
+   "rssIdleMiB": 89.765625,
+   "rssPeakMiB": 137.765625,
+   "rssPostMiB": 137.765625,
+   "bytesPerResponse": 1419.1102,
+   "serviceP50Ms": 0.111,
+   "generatorLagP99Ms": 0.017,
+   "generatorMaxElu": 0.9999887602937871,
+   "generatorMaxCores": 1.0762584332316,
+   "maxBacklog": 25,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0.0050002500125101434,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 0.56,
+     "p99": 0.746,
+     "bytesPerResponse": 622.7352941176471
+    },
+    "GET /admin/stats [403]": {
+     "p50": 0.118,
+     "p99": 0.537,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 0.111,
+     "p99": 0.428,
+     "bytesPerResponse": 138.3354967548677
+    },
+    "GET /orders": {
+     "p50": 0.117,
+     "p99": 0.4,
+     "bytesPerResponse": 1403.001988730527
+    },
+    "GET /orders [401]": {
+     "p50": 0.114,
+     "p99": 0.465,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 0.113,
+     "p99": 0.414,
+     "bytesPerResponse": 790.7862137862138
+    },
+    "GET /orders/:id [404]": {
+     "p50": 0.116,
+     "p99": 0.373,
+     "bytesPerResponse": 124.3275
+    },
+    "GET /products": {
+     "p50": 0.129,
+     "p99": 0.461,
+     "bytesPerResponse": 3731.447157726181
+    },
+    "GET /products/:id": {
+     "p50": 0.108,
+     "p99": 0.411,
+     "bytesPerResponse": 344.030969030969
+    },
+    "GET /products/:id [404]": {
+     "p50": 0.111,
+     "p99": 0.405,
+     "bytesPerResponse": 128.97738693467338
+    },
+    "POST /auth/login": {
+     "p50": 0.125,
+     "p99": 0.448,
+     "bytesPerResponse": 422.2089552238806
+    },
+    "POST /orders": {
+     "p50": 0.129,
+     "p99": 0.46,
+     "bytesPerResponse": 823.8396978598405
+    },
+    "POST /orders [400]": {
+     "p50": 0.139,
+     "p99": 0.473,
+     "bytesPerResponse": 289.47226890756303
+    }
+   }
+  },
+  {
+   "runKey": "mixed-open-5k",
+   "scenario": "mixed",
+   "model": "open",
+   "connections": 64,
+   "rate": 5000,
+   "target": "uwebsockets@node26-docker",
+   "framework": "uWebSockets.js",
+   "runtime": "node26",
+   "env": "docker",
+   "repetitions": 1,
+   "throughput": {
+    "median": 5000,
+    "min": 5000,
+    "max": 5000,
+    "cvPercent": null
+   },
+   "withinRunCvPercent": 0,
+   "latencyMs": {
+    "p50": 0.063,
+    "p90": 0.104,
+    "p95": 0.163,
+    "p99": 0.76,
+    "p999": 0.997,
+    "max": 3.307
+   },
+   "p99CvPercent": null,
+   "errorRateMax": 0,
+   "cpuPerRequestUs": 39.965030598226555,
+   "cpuPerRequestCvPercent": null,
+   "serverCores": 0.19982515299113277,
+   "rssIdleMiB": 80.7734375,
+   "rssPeakMiB": 95.56640625,
+   "rssPostMiB": 94.21875,
+   "bytesPerResponse": 1419.11105,
+   "serviceP50Ms": 0.062,
+   "generatorLagP99Ms": 0.01,
+   "generatorMaxElu": 0.999986804616816,
+   "generatorMaxCores": 4.064988370894342,
+   "maxBacklog": 35,
+   "driftPercent": null,
+   "driftWorstPercent": 0,
+   "connectionWaitShare": 0,
+   "startedVsCompletedPercent": 0.0050002500125101434,
+   "unfinished": 0,
+   "endpoints": {
+    "GET /admin/stats": {
+     "p50": 0.779,
+     "p99": 1.067,
+     "bytesPerResponse": 622.7352941176471
+    },
+    "GET /admin/stats [403]": {
+     "p50": 0.056,
+     "p99": 0.239,
+     "bytesPerResponse": 150
+    },
+    "GET /me": {
+     "p50": 0.051,
+     "p99": 0.546,
+     "bytesPerResponse": 138.3354967548677
+    },
+    "GET /orders": {
+     "p50": 0.061,
+     "p99": 0.598,
+     "bytesPerResponse": 1403.0076234670203
+    },
+    "GET /orders [401]": {
+     "p50": 0.05,
+     "p99": 0.563,
+     "bytesPerResponse": 127
+    },
+    "GET /orders/:id": {
+     "p50": 0.055,
+     "p99": 0.504,
+     "bytesPerResponse": 790.7862137862138
+    },
+    "GET /orders/:id [404]": {
+     "p50": 0.058,
+     "p99": 0.277,
+     "bytesPerResponse": 124.3275
+    },
+    "GET /products": {
+     "p50": 0.073,
+     "p99": 0.671,
+     "bytesPerResponse": 3731.447157726181
+    },
+    "GET /products/:id": {
+     "p50": 0.046,
+     "p99": 0.581,
+     "bytesPerResponse": 344.030969030969
+    },
+    "GET /products/:id [404]": {
+     "p50": 0.05,
+     "p99": 0.54,
+     "bytesPerResponse": 128.97738693467338
+    },
+    "POST /auth/login": {
+     "p50": 0.067,
+     "p99": 0.55,
+     "bytesPerResponse": 422.2089552238806
+    },
+    "POST /orders": {
+     "p50": 0.071,
+     "p99": 0.648,
+     "bytesPerResponse": 823.8396978598405
+    },
+    "POST /orders [400]": {
+     "p50": 0.08,
+     "p99": 0.356,
+     "bytesPerResponse": 289.47226890756303
+    }
+   }
+  }
+ ],
+ "coldStarts": [
+  {
+   "target": "bun-serve@bun-docker",
+   "n": 1,
+   "startupWallMsMedian": 97.61141700000007,
+   "startupWallMsMax": 97.61141700000007,
+   "inProcessStartupMsMedian": 37.21,
+   "idleRssMiBMedian": 54.0546875
+  },
+  {
+   "target": "express@node24-docker",
+   "n": 1,
+   "startupWallMsMedian": 150.5653749999983,
+   "startupWallMsMax": 150.5653749999983,
+   "inProcessStartupMsMedian": 87.53,
+   "idleRssMiBMedian": 95.62890625
+  },
+  {
+   "target": "fastify@node24-native",
+   "n": 1,
+   "startupWallMsMedian": 122.43141699999978,
+   "startupWallMsMax": 122.43141699999978,
+   "inProcessStartupMsMedian": 99.05,
+   "idleRssMiBMedian": 87.109375
+  },
+  {
+   "target": "nestjs-node@bun-native",
+   "n": 1,
+   "startupWallMsMedian": 121.41445800000656,
+   "startupWallMsMax": 121.41445800000656,
+   "inProcessStartupMsMedian": 112.84,
+   "idleRssMiBMedian": 90.515625
+  },
+  {
+   "target": "uwebsockets@node26-docker",
+   "n": 1,
+   "startupWallMsMedian": 114.78408400000626,
+   "startupWallMsMax": 114.78408400000626,
+   "inProcessStartupMsMedian": 51.91,
+   "idleRssMiBMedian": 78.61328125
+  }
+ ],
+ "contracts": [
+  {
+   "target": "bun-serve@bun-docker",
+   "passed": true,
+   "tests": 74,
+   "pass": 74,
+   "fail": 0,
+   "durationMs": 735.3547499999986
+  },
+  {
+   "target": "express@node24-docker",
+   "passed": true,
+   "tests": 74,
+   "pass": 74,
+   "fail": 0,
+   "durationMs": 761.478458000005
+  },
+  {
+   "target": "fastify@node24-native",
+   "passed": true,
+   "tests": 74,
+   "pass": 74,
+   "fail": 0,
+   "durationMs": 700.8492499999993
+  },
+  {
+   "target": "nestjs-node@bun-native",
+   "passed": true,
+   "tests": 74,
+   "pass": 74,
+   "fail": 0,
+   "durationMs": 704.5246249999982
+  },
+  {
+   "target": "uwebsockets@node26-docker",
+   "passed": true,
+   "tests": 74,
+   "pass": 74,
+   "fail": 0,
+   "durationMs": 725.8034580000021
+  }
+ ],
+ "equivalence": [
+  {
+   "target": "bun-serve@bun-docker",
+   "compared": 4038,
+   "mismatches": [],
+   "byteDifferences": 0,
+   "passed": true
+  },
+  {
+   "target": "express@node24-docker",
+   "compared": 4038,
+   "mismatches": [],
+   "byteDifferences": 0,
+   "passed": true
+  },
+  {
+   "target": "fastify@node24-native",
+   "compared": 4038,
+   "mismatches": [],
+   "byteDifferences": 0,
+   "passed": true
+  },
+  {
+   "target": "nestjs-node@bun-native",
+   "compared": 4038,
+   "mismatches": [],
+   "byteDifferences": 0,
+   "passed": true
+  },
+  {
+   "target": "uwebsockets@node26-docker",
+   "compared": 4038,
+   "mismatches": [],
+   "byteDifferences": 0,
+   "passed": true
+  }
+ ],
+ "staticMetrics": []
+}

@@ -1,0 +1,11 @@
+
+===== 2026-12-01T06:19:15.950Z node bench/src/harness/run.ts --plan results/2026-12-01-m4max/plans/supplement-docker.json --out results/2026-12-01-m4max/docker --resume
+[  0m00s] plan "supplement-docker": 1 target(s), 1 run type(s); estimated 2 min
+[  0m00s] results → results/2026-12-01-m4max/docker
+[  0m00s] build: TypeScript (tsc -b)
+[  0m00s] build: nbb/nestjs-express:node24
+[  0m03s] build: nbb/loadgen:local
+[  1m10s] mixed-closed-c64       nestjs-express@node24-docker rep 4:  24529 req/s  p50 2.50 ms  p99 5.09 ms  cpu 41.7 µs/req  (1.02 cores)  rss 173 MiB  err 0.00%  genELU 0.13
+[  2m17s] mixed-closed-c64       nestjs-express@node24-docker rep 5:  24449 req/s  p50 2.50 ms  p99 5.12 ms  cpu 41.8 µs/req  (1.02 cores)  rss 172 MiB  err 0.00%  genELU 0.14
+[  2m17s] done. summary → results/2026-12-01-m4max/docker/summary.md
+===== exit 0

@@ -1,0 +1,498 @@
+{
+ "capturedAt": "2026-11-30T23:27:23.724Z",
+ "host": {
+  "os": "Darwin 25.6.0",
+  "macos": "26.7.1",
+  "arch": "arm64",
+  "cpuModel": "Apple M4 Max",
+  "logicalCpus": 14,
+  "performanceCores": 10,
+  "efficiencyCores": 4,
+  "memoryBytes": 38654705664,
+  "powerSource": "Now drawing from 'AC Power'",
+  "lowPowerMode": "0"
+ },
+ "native": {
+  "node": "v24.22.3",
+  "bun": "1.4.5+826ef2a6f"
+ },
+ "docker": {
+  "serverVersion": "29.10.1",
+  "operatingSystem": "Docker Desktop",
+  "kernel": "7.0.14-linuxkit",
+  "vmCpus": 14,
+  "vmMemoryBytes": 8318910464,
+  "cgroupVersion": "2",
+  "loadgenImage": "sha256:d2b1f595ebc0307f094974c9b98635114cc58c97420b7615734a79c914dd0d88",
+  "images": {
+   "nbb/node-http:node24": {
+    "id": "sha256:80c5557dcc4216c38a75f93950c51defe7e8c908add11035db577a71110938bc",
+    "sizeBytes": 362727676,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/node-http:node26": {
+    "id": "sha256:685632088e918083d274184d30628ef2e58126ebf550e1355b638868a10f29bd",
+    "sizeBytes": 384409413,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/node-http:bun": {
+    "id": "sha256:5a9e6028dcfcf5e81b6240570c51704f137b981873d0367c2360e6d16c42b8e2",
+    "sizeBytes": 315715267,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/bun-serve:bun": {
+    "id": "sha256:cd903874aa9be6e291f03f498b0b6d15aed69432e8b0f8e408615587887436e9",
+    "sizeBytes": 315722985,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/express:node24": {
+    "id": "sha256:8440be7c1628852bd50e6f6b5e9d0b4c5f30d3b3c5a4d747218b54756389fb90",
+    "sizeBytes": 368320550,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/express:node26": {
+    "id": "sha256:672372c4084257935561aa6de058d97eea9a7267df16ae2544f1e2d7d4c8901a",
+    "sizeBytes": 390002287,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/express:bun": {
+    "id": "sha256:359c03ef98eac14d305a41989c17c5ab998c53ae39615ce4aff4be016d3b0219",
+    "sizeBytes": 321308136,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/fastify:node24": {
+    "id": "sha256:6404fde314770d8565e99494c1009d7966fcffe727b2f973e2aa38cea635038a",
+    "sizeBytes": 380301574,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/fastify:node26": {
+    "id": "sha256:55071f771c598bff972038725e73160e233df98df081aeb3bd251af711bbcfdb",
+    "sizeBytes": 401983311,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/fastify:bun": {
+    "id": "sha256:6c66f1095405155a9736f48d5600594d571649eaa43ce162b66d7ae838e94ebe",
+    "sizeBytes": 333289165,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/hono:node24": {
+    "id": "sha256:6519c200191e8f2a232bf8aeb058a0a211e0077d23bd459aa9a8379aa9b9d020",
+    "sizeBytes": 367211495,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/hono:node26": {
+    "id": "sha256:fe39bae5054d25630cf2b90cd76fe173e91965a16b7c256670851ebc461428d9",
+    "sizeBytes": 388893232,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/hono:bun": {
+    "id": "sha256:895daa955abe1c4fb73197556f8e9d67ce354618c602ce78c45654b4aa2e2e2e",
+    "sizeBytes": 320199086,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/elysia:node24": {
+    "id": "sha256:caafbd39198387579b6bd37c524f008d0f773c33f668ca70610c9d45105b09c7",
+    "sizeBytes": 373374573,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/elysia:node26": {
+    "id": "sha256:00de45038133121a4e74ccb1a79c444d8428b62aecacd9d87e75553d9ce1715e",
+    "sizeBytes": 395056310,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/elysia:bun": {
+    "id": "sha256:f4a0ec70f8e784ddc2d97a26f75ab6d025eb52c90beaa5a511eb4962289f2eec",
+    "sizeBytes": 326362164,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/h3:node24": {
+    "id": "sha256:7d9741569864bbca849d20c4753884e190f1d458e3795ba7aac238f3da376bba",
+    "sizeBytes": 364682194,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/h3:node26": {
+    "id": "sha256:a3720546424704a4d688969d8e98541fb3fa5b853a79c94b6e4a1db1199d472a",
+    "sizeBytes": 386363931,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/h3:bun": {
+    "id": "sha256:3c458ea163e197f4947e0603906c97eecd407c6d954513b0e1e2f756c6a64c5d",
+    "sizeBytes": 317669785,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-express:node24": {
+    "id": "sha256:1fbf532d887e94b8db0146ebc660928c7288cd26679e2e2b55402f6b0b54c8f8",
+    "sizeBytes": 388676222,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-express:node26": {
+    "id": "sha256:210ff7666fa78da93266115f74bd2f5ea80c7fa3cab5742c00d66fccdcb09048",
+    "sizeBytes": 410357959,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-express:bun": {
+    "id": "sha256:f4c6d174ccb23cf6f08d2e4852b63deba1d7d7157ba826d2ce5c5eb15c8b5d61",
+    "sizeBytes": 341663808,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-fastify:node24": {
+    "id": "sha256:8f5264b0cb49fc81bc4ec0a4a33f7a7d5c4621ffc9994699dc3ff6a5651da188",
+    "sizeBytes": 407550514,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-fastify:node26": {
+    "id": "sha256:955fae8c076d11b9c8469bbad559273e824d89257ca8d16a1659319c0088547d",
+    "sizeBytes": 429232251,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-fastify:bun": {
+    "id": "sha256:b5bc083cfb2e001747ef846b5743af106d7252e5f8b3539d9d3f997b38f1b3d8",
+    "sizeBytes": 360538105,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-node:node24": {
+    "id": "sha256:145aa36b79bff5efc0cf2cbdfe7a3a58c8ae1aba01ca3864f955d7524cb672a6",
+    "sizeBytes": 391856634,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-node:node26": {
+    "id": "sha256:b42424b172a6ab1d5097bcea71c1b8674513ed9aa9e25cd731726e003934ecb3",
+    "sizeBytes": 413538371,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/nestjs-node:bun": {
+    "id": "sha256:7ca537dcf24c9e992064aa328cab744f2cc8c7d42f90f0a102a5776a264f4aed",
+    "sizeBytes": 344844220,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   },
+   "nbb/ultimate-express:node24": {
+    "id": "sha256:1358634136d91a254c98d682038f64b3155182c7536b655583bdb86400f9f168",
+    "sizeBytes": 500154616,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/ultimate-express:node26": {
+    "id": "sha256:44ba79a9f9a1e484902b39812d18a009bdebdc09c69555862fa8696b9d25edaf",
+    "sizeBytes": 521836353,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/uwebsockets:node24": {
+    "id": "sha256:656b00389a80151755761d62a9725b89d6c272ba15a183a10783e97bacc21e2c",
+    "sizeBytes": 490825035,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/uwebsockets:node26": {
+    "id": "sha256:8509189ea188501c2ca20251cbdffb4b06c7877886e3535e020542ba9fa21a34",
+    "sizeBytes": 512506767,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   }
+  },
+  "otherRunningContainers": []
+ },
+ "git": {
+  "commit": null,
+  "dirty": true
+ },
+ "backends": [
+  "node-http",
+  "bun-serve",
+  "express",
+  "fastify",
+  "hono",
+  "elysia",
+  "h3",
+  "nestjs-express",
+  "nestjs-fastify",
+  "nestjs-node",
+  "ultimate-express",
+  "uwebsockets"
+ ],
+ "plan": {
+  "name": "full-docker",
+  "description": "Primary study (Linux containers; server 2 vCPU / 1 GiB on cpuset 2-3, load generator on cpuset 6-11). All 32 Docker-compatible backend × runtime targets. Warm-up convergence is validated from the per-second series of the three mixed-closed repetitions (30 s warm-up recorded per second).",
+  "targets": [
+   {
+    "backend": "node-http",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "node-http",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "node-http",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "bun-serve",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "express",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "express",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "express",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "hono",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "hono",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "hono",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "elysia",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "elysia",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "elysia",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "h3",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "h3",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "h3",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-express",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-express",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-express",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-fastify",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-fastify",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-fastify",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "ultimate-express",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "ultimate-express",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "uwebsockets",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "uwebsockets",
+    "runtime": "node26",
+    "env": "docker"
+   }
+  ],
+  "contractTests": true,
+  "coldStarts": 5,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+   "workers": 4,
+   "timeoutSeconds": 30
+  },
+  "docker": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11",
+   "serverMemory": "1g"
+  },
+  "shuffleSeed": 20261201,
+  "runs": [
+   {
+    "key": "mixed-closed-c64",
+    "scenario": "mixed",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 30,
+    "duration": 30,
+    "repetitions": 3
+   },
+   {
+    "key": "health-closed-c64",
+    "scenario": "health",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "auth-closed-c64",
+    "scenario": "auth-me",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "catalog-closed-c64",
+    "scenario": "catalog",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "orders-read-closed-c64",
+    "scenario": "orders-read",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "orders-write-closed-c64",
+    "scenario": "orders-write",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "mixed-open-5k",
+    "scenario": "mixed",
+    "model": "open",
+    "connections": 64,
+    "warmup": 15,
+    "duration": 30,
+    "rate": "5000",
+    "repetitions": 2
+   },
+   {
+    "key": "mixed-open-70pct",
+    "scenario": "mixed",
+    "model": "open",
+    "connections": 64,
+    "warmup": 15,
+    "duration": 30,
+    "rate": "70%",
+    "rateBase": "mixed-closed-c64",
+    "repetitions": 2
+   }
+  ]
+ }
+}

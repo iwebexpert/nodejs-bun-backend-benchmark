@@ -1,0 +1,51 @@
+{
+  "name": "full-native",
+  "description": "Secondary 'developer workstation' study on the host (macOS, unpinned): node:http, Bun.serve, Express, Fastify, Hono and the three NestJS adapters on Node.js 24 and Bun (15 targets). The macOS loopback path caps a single-process server at ≈ 47k req/s, so light-endpoint scenarios are excluded and results there reflect the OS network path, not the framework.",
+  "targets": [
+    "native-study"
+  ],
+  "contractTests": true,
+  "coldStarts": 5,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "shuffleSeed": 20261202,
+  "runs": [
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 20,
+      "duration": 25,
+      "repetitions": 3
+    },
+    {
+      "key": "orders-write-closed-c64",
+      "scenario": "orders-write",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 15,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-open-5k",
+      "scenario": "mixed",
+      "model": "open",
+      "connections": 64,
+      "warmup": 15,
+      "duration": 30,
+      "rate": "5000",
+      "repetitions": 2
+    }
+  ]
+}

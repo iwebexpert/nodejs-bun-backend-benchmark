@@ -1,0 +1,126 @@
+{
+ "capturedAt": "2026-11-30T23:24:25.370Z",
+ "host": {
+  "os": "Darwin 25.6.0",
+  "macos": "26.7.1",
+  "arch": "arm64",
+  "cpuModel": "Apple M4 Max",
+  "logicalCpus": 14,
+  "performanceCores": 10,
+  "efficiencyCores": 4,
+  "memoryBytes": 38654705664,
+  "powerSource": "Now drawing from 'AC Power'",
+  "lowPowerMode": "0"
+ },
+ "native": {
+  "node": "v24.22.3",
+  "bun": "1.4.5+826ef2a6f"
+ },
+ "docker": {
+  "serverVersion": "29.10.1",
+  "operatingSystem": "Docker Desktop",
+  "kernel": "7.0.14-linuxkit",
+  "vmCpus": 14,
+  "vmMemoryBytes": 8318910464,
+  "cgroupVersion": "2",
+  "loadgenImage": "sha256:4e4fd523a73a010c68ea6deb7da4d0ff4b29a96bf50feceb03630674f8625bcb",
+  "images": {
+   "nbb/express:node24": {
+    "id": "sha256:53d7b0a6a385472d25771052ae8fe553339deb14a1f4dbfc78780db359460e98",
+    "sizeBytes": 368320550,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/uwebsockets:node26": {
+    "id": "sha256:98b858b8fe60ab0cbd7e9e3d4bd108fd87f3a57e25c766976d03260ac7d51675",
+    "sizeBytes": 512506767,
+    "base": "node:26.13.1-trixie-slim",
+    "baseDigest": null
+   },
+   "nbb/bun-serve:bun": {
+    "id": "sha256:add33156bfc06ec20d778fad44256754bd2121b670b9e635eca65926a3ce1b95",
+    "sizeBytes": 315722985,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": null
+   }
+  },
+  "otherRunningContainers": []
+ },
+ "git": {
+  "commit": null,
+  "dirty": true
+ },
+ "backends": [
+  "express",
+  "uwebsockets",
+  "bun-serve",
+  "nestjs-node",
+  "fastify"
+ ],
+ "plan": {
+  "name": "ready-check",
+  "description": "Readiness check after a reboot: end-to-end pipeline on representative Docker and native targets (short, not a measurement).",
+  "targets": [
+   {
+    "backend": "express",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "uwebsockets",
+    "runtime": "node26",
+    "env": "docker"
+   },
+   {
+    "backend": "bun-serve",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "node24",
+    "env": "native"
+   }
+  ],
+  "contractTests": true,
+  "coldStarts": 1,
+  "idleSettleSeconds": 1,
+  "postLoadSettleSeconds": 1,
+  "loadgen": {
+   "workers": 4,
+   "timeoutSeconds": 30
+  },
+  "docker": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11",
+   "serverMemory": "1g"
+  },
+  "shuffleSeed": 1,
+  "runs": [
+   {
+    "key": "mixed-closed-c64",
+    "scenario": "mixed",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 2,
+    "duration": 4,
+    "repetitions": 1
+   },
+   {
+    "key": "mixed-open-5k",
+    "scenario": "mixed",
+    "model": "open",
+    "connections": 64,
+    "warmup": 2,
+    "duration": 4,
+    "rate": "5000",
+    "repetitions": 1
+   }
+  ]
+ }
+}

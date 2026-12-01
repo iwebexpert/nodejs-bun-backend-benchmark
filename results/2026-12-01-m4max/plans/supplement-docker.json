@@ -1,0 +1,37 @@
+{
+  "name": "supplement-docker",
+  "description": "Two extra mixed-closed repetitions for configurations above the noise budget: nestjs-express@node24-docker",
+  "targets": [
+    {
+      "backend": "nestjs-express",
+      "runtime": "node24",
+      "env": "docker"
+    }
+  ],
+  "contractTests": false,
+  "coldStarts": 0,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "shuffleSeed": 20261201,
+  "runs": [
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 30,
+      "duration": 30,
+      "repetitions": 2
+    }
+  ],
+  "repetitionOffset": 3
+}

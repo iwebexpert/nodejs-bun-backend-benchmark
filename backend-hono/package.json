@@ -1,0 +1,24 @@
+{
+  "name": "backend-hono",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order Lab API implemented with Hono 4 (Bun.serve on Bun, @hono/node-server on Node.js)",
+  "type": "module",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js",
+    "start:bun": "bun dist/server.js"
+  },
+  "dependencies": {
+    "@nbb/shared": "workspace:*",
+    "hono": "4.13.23",
+    "@hono/node-server": "2.1.11"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5"
+  }
+}

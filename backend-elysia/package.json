@@ -1,0 +1,25 @@
+{
+  "name": "backend-elysia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order Lab API implemented with Elysia 1.4 (native on Bun, @elysiajs/node on Node.js)",
+  "type": "module",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js",
+    "start:bun": "bun dist/server.js"
+  },
+  "dependencies": {
+    "@nbb/shared": "workspace:*",
+    "elysia": "1.4.32",
+    "@elysiajs/node": "1.4.5",
+    "@sinclair/typebox": "0.34.52"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5"
+  }
+}

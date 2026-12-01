@@ -1,0 +1,142 @@
+
+===== 2026-12-01T05:03:30.539Z node bench/src/harness/run.ts --plan bench/plans/full-native.json --out results/2026-12-01-m4max/native --resume
+[  0m00s] plan "full-native": 15 target(s), 3 run type(s); estimated 82 min
+[  0m00s] results → results/2026-12-01-m4max/native
+[  0m00s] build: TypeScript (tsc -b)
+[  0m01s] contract node-http@node24-native: PASS 74/74 in 696 ms
+[  0m02s] equivalence node-http@node24-native: PASS 4038/4038 responses identical
+[  0m03s] contract node-http@bun-native: PASS 74/74 in 693 ms
+[  0m03s] equivalence node-http@bun-native: PASS 4038/4038 responses identical
+[  0m04s] contract bun-serve@bun-native: PASS 74/74 in 698 ms
+[  0m05s] equivalence bun-serve@bun-native: PASS 4038/4038 responses identical
+[  0m06s] contract express@node24-native: PASS 74/74 in 704 ms
+[  0m06s] equivalence express@node24-native: PASS 4038/4038 responses identical
+[  0m07s] contract express@bun-native: PASS 74/74 in 703 ms
+[  0m08s] equivalence express@bun-native: PASS 4038/4038 responses identical
+[  0m09s] contract fastify@node24-native: PASS 74/74 in 699 ms
+[  0m10s] equivalence fastify@node24-native: PASS 4038/4038 responses identical
+[  0m10s] contract fastify@bun-native: PASS 74/74 in 707 ms
+[  0m11s] equivalence fastify@bun-native: PASS 4038/4038 responses identical
+[  0m12s] contract hono@node24-native: PASS 74/74 in 703 ms
+[  0m13s] equivalence hono@node24-native: PASS 4038/4038 responses identical
+[  0m13s] contract hono@bun-native: PASS 74/74 in 695 ms
+[  0m14s] equivalence hono@bun-native: PASS 4038/4038 responses identical
+[  0m15s] contract nestjs-express@node24-native: PASS 74/74 in 699 ms
+[  0m16s] equivalence nestjs-express@node24-native: PASS 4038/4038 responses identical
+[  0m17s] contract nestjs-express@bun-native: PASS 74/74 in 698 ms
+[  0m18s] equivalence nestjs-express@bun-native: PASS 4038/4038 responses identical
+[  0m19s] contract nestjs-fastify@node24-native: PASS 74/74 in 710 ms
+[  0m19s] equivalence nestjs-fastify@node24-native: PASS 4038/4038 responses identical
+[  0m20s] contract nestjs-fastify@bun-native: PASS 74/74 in 703 ms
+[  0m21s] equivalence nestjs-fastify@bun-native: PASS 4038/4038 responses identical
+[  0m22s] contract nestjs-node@node24-native: PASS 74/74 in 700 ms
+[  0m23s] equivalence nestjs-node@node24-native: PASS 4038/4038 responses identical
+[  0m24s] contract nestjs-node@bun-native: PASS 74/74 in 694 ms
+[  0m25s] equivalence nestjs-node@bun-native: PASS 4038/4038 responses identical
+[  0m35s] coldstart node-http@node24-native: wall 89 ms, in-process 65 ms, idle RSS 78.0 MiB
+[  0m45s] coldstart node-http@bun-native: wall 51 ms, in-process 41 ms, idle RSS 58.9 MiB
+[  0m56s] coldstart bun-serve@bun-native: wall 43 ms, in-process 34 ms, idle RSS 55.8 MiB
+[  1m06s] coldstart express@node24-native: wall 115 ms, in-process 90 ms, idle RSS 89.3 MiB
+[  1m17s] coldstart express@bun-native: wall 78 ms, in-process 69 ms, idle RSS 69.1 MiB
+[  1m28s] coldstart fastify@node24-native: wall 128 ms, in-process 101 ms, idle RSS 86.8 MiB
+[  1m38s] coldstart fastify@bun-native: wall 96 ms, in-process 83 ms, idle RSS 71.5 MiB
+[  1m49s] coldstart hono@node24-native: wall 102 ms, in-process 73 ms, idle RSS 86.6 MiB
+[  1m59s] coldstart hono@bun-native: wall 49 ms, in-process 39 ms, idle RSS 58.3 MiB
+[  2m10s] coldstart nestjs-express@node24-native: wall 203 ms, in-process 177 ms, idle RSS 110.0 MiB
+[  2m21s] coldstart nestjs-express@bun-native: wall 136 ms, in-process 121 ms, idle RSS 89.7 MiB
+[  2m32s] coldstart nestjs-fastify@node24-native: wall 220 ms, in-process 191 ms, idle RSS 112.6 MiB
+[  2m43s] coldstart nestjs-fastify@bun-native: wall 146 ms, in-process 133 ms, idle RSS 91.8 MiB
+[  2m54s] coldstart nestjs-node@node24-native: wall 206 ms, in-process 179 ms, idle RSS 110.3 MiB
+[  3m05s] coldstart nestjs-node@bun-native: wall 129 ms, in-process 118 ms, idle RSS 89.3 MiB
+[  3m56s] mixed-closed-c64       fastify@bun-native       rep 1:  30007 req/s  p50 2.00 ms  p99 4.32 ms  cpu 34.0 µs/req  (1.02 cores)  rss 152 MiB  err 0.00%  genELU 0.29
+[  4m32s] orders-write-closed-c64 fastify@bun-native       rep 1:  35285 req/s  p50 1.71 ms  p99 3.54 ms  cpu 29.5 µs/req  (1.04 cores)  rss 158 MiB  err 0.00%  genELU 0.33
+[  5m23s] mixed-closed-c64       nestjs-express@node24-native rep 1:  20417 req/s  p50 3.01 ms  p99 6.20 ms  cpu 50.1 µs/req  (1.02 cores)  rss 256 MiB  err 0.00%  genELU 0.23
+[  5m59s] orders-write-closed-c64 nestjs-express@node24-native rep 1:  20720 req/s  p50 2.99 ms  p99 6.00 ms  cpu 51.4 µs/req  (1.07 cores)  rss 283 MiB  err 0.00%  genELU 0.26
+[  6m50s] mixed-closed-c64       nestjs-fastify@bun-native rep 1:  25910 req/s  p50 2.33 ms  p99 4.91 ms  cpu 39.5 µs/req  (1.02 cores)  rss 204 MiB  err 0.00%  genELU 0.27
+[  7m26s] orders-write-closed-c64 nestjs-fastify@bun-native rep 1:  29199 req/s  p50 2.09 ms  p99 4.28 ms  cpu 35.7 µs/req  (1.04 cores)  rss 205 MiB  err 0.00%  genELU 0.28
+[  8m17s] mixed-closed-c64       nestjs-node@bun-native   rep 1:  26841 req/s  p50 2.25 ms  p99 4.76 ms  cpu 38.1 µs/req  (1.02 cores)  rss 191 MiB  err 0.00%  genELU 0.28
+[  8m52s] orders-write-closed-c64 nestjs-node@bun-native   rep 1:  30102 req/s  p50 2.02 ms  p99 4.16 ms  cpu 34.7 µs/req  (1.04 cores)  rss 210 MiB  err 0.00%  genELU 0.28
+[  9m44s] mixed-closed-c64       nestjs-fastify@node24-native rep 1:  22432 req/s  p50 2.70 ms  p99 5.70 ms  cpu 45.4 µs/req  (1.02 cores)  rss 267 MiB  err 0.00%  genELU 0.25
+[ 10m20s] orders-write-closed-c64 nestjs-fastify@node24-native rep 1:  23216 req/s  p50 2.66 ms  p99 5.38 ms  cpu 45.7 µs/req  (1.06 cores)  rss 283 MiB  err 0.00%  genELU 0.27
+[ 11m10s] mixed-closed-c64       hono@bun-native          rep 1:  30432 req/s  p50 1.98 ms  p99 4.31 ms  cpu 33.8 µs/req  (1.03 cores)  rss 127 MiB  err 0.00%  genELU 0.27
+[ 11m46s] orders-write-closed-c64 hono@bun-native          rep 1:  35588 req/s  p50 1.70 ms  p99 3.58 ms  cpu 29.5 µs/req  (1.05 cores)  rss 114 MiB  err 0.00%  genELU 0.31
+[ 12m37s] mixed-closed-c64       express@bun-native       rep 1:  27199 req/s  p50 2.15 ms  p99 4.85 ms  cpu 37.7 µs/req  (1.02 cores)  rss 162 MiB  err 0.00%  genELU 0.31
+[ 13m13s] orders-write-closed-c64 express@bun-native       rep 1:  30766 req/s  p50 1.98 ms  p99 4.11 ms  cpu 34.0 µs/req  (1.04 cores)  rss 160 MiB  err 0.00%  genELU 0.29
+[ 14m04s] mixed-closed-c64       nestjs-express@bun-native rep 1:  24619 req/s  p50 2.47 ms  p99 5.14 ms  cpu 41.6 µs/req  (1.03 cores)  rss 194 MiB  err 0.00%  genELU 0.25
+[ 14m40s] orders-write-closed-c64 nestjs-express@bun-native rep 1:  26980 req/s  p50 2.25 ms  p99 4.61 ms  cpu 38.7 µs/req  (1.05 cores)  rss 201 MiB  err 0.00%  genELU 0.27
+[ 15m31s] mixed-closed-c64       node-http@bun-native     rep 1:  30311 req/s  p50 1.98 ms  p99 4.29 ms  cpu 33.7 µs/req  (1.02 cores)  rss 144 MiB  err 0.00%  genELU 0.28
+[ 16m07s] orders-write-closed-c64 node-http@bun-native     rep 1:  35877 req/s  p50 1.68 ms  p99 3.52 ms  cpu 29.2 µs/req  (1.05 cores)  rss 133 MiB  err 0.00%  genELU 0.32
+[ 16m58s] mixed-closed-c64       bun-serve@bun-native     rep 1:  33129 req/s  p50 1.80 ms  p99 3.99 ms  cpu 30.9 µs/req  (1.02 cores)  rss 118 MiB  err 0.00%  genELU 0.29
+[ 17m33s] orders-write-closed-c64 bun-serve@bun-native     rep 1:  39581 req/s  p50 1.51 ms  p99 3.23 ms  cpu 26.5 µs/req  (1.05 cores)  rss 102 MiB  err 0.00%  genELU 0.36
+[ 18m24s] mixed-closed-c64       hono@node24-native       rep 1:  22289 req/s  p50 2.74 ms  p99 5.71 ms  cpu 46.8 µs/req  (1.04 cores)  rss 271 MiB  err 0.00%  genELU 0.24
+[ 19m00s] orders-write-closed-c64 hono@node24-native       rep 1:  19574 req/s  p50 3.08 ms  p99 6.25 ms  cpu 57.9 µs/req  (1.13 cores)  rss 338 MiB  err 0.00%  genELU 0.25
+[ 19m51s] mixed-closed-c64       node-http@node24-native  rep 1:  25850 req/s  p50 2.33 ms  p99 5.06 ms  cpu 39.1 µs/req  (1.01 cores)  rss 205 MiB  err 0.00%  genELU 0.26
+[ 20m27s] orders-write-closed-c64 node-http@node24-native  rep 1:  29413 req/s  p50 2.10 ms  p99 4.23 ms  cpu 35.1 µs/req  (1.03 cores)  rss 215 MiB  err 0.00%  genELU 0.28
+[ 21m18s] mixed-closed-c64       fastify@node24-native    rep 1:  25961 req/s  p50 2.33 ms  p99 5.03 ms  cpu 39.0 µs/req  (1.01 cores)  rss 208 MiB  err 0.00%  genELU 0.25
+[ 21m54s] orders-write-closed-c64 fastify@node24-native    rep 1:  29530 req/s  p50 2.08 ms  p99 4.21 ms  cpu 35.5 µs/req  (1.05 cores)  rss 247 MiB  err 0.00%  genELU 0.28
+[ 22m45s] mixed-closed-c64       nestjs-node@node24-native rep 1:  22511 req/s  p50 2.70 ms  p99 5.70 ms  cpu 45.2 µs/req  (1.02 cores)  rss 230 MiB  err 0.00%  genELU 0.24
+[ 23m21s] orders-write-closed-c64 nestjs-node@node24-native rep 1:  23489 req/s  p50 2.63 ms  p99 5.31 ms  cpu 45.3 µs/req  (1.06 cores)  rss 280 MiB  err 0.00%  genELU 0.26
+[ 24m12s] mixed-closed-c64       express@node24-native    rep 1:  22254 req/s  p50 2.65 ms  p99 5.94 ms  cpu 45.7 µs/req  (1.02 cores)  rss 214 MiB  err 0.00%  genELU 0.27
+[ 24m48s] orders-write-closed-c64 express@node24-native    rep 1:  23223 req/s  p50 2.67 ms  p99 5.40 ms  cpu 44.9 µs/req  (1.04 cores)  rss 238 MiB  err 0.00%  genELU 0.27
+[ 25m39s] mixed-closed-c64       nestjs-express@node24-native rep 2:  20252 req/s  p50 3.02 ms  p99 6.25 ms  cpu 50.5 µs/req  (1.02 cores)  rss 241 MiB  err 0.00%  genELU 0.23
+[ 26m30s] mixed-closed-c64       nestjs-express@bun-native rep 2:  24617 req/s  p50 2.46 ms  p99 5.14 ms  cpu 41.6 µs/req  (1.02 cores)  rss 199 MiB  err 0.00%  genELU 0.25
+[ 27m21s] mixed-closed-c64       fastify@bun-native       rep 2:  30009 req/s  p50 2.00 ms  p99 4.31 ms  cpu 34.1 µs/req  (1.02 cores)  rss 165 MiB  err 0.00%  genELU 0.27
+[ 28m12s] mixed-closed-c64       node-http@node24-native  rep 2:  25684 req/s  p50 2.34 ms  p99 5.07 ms  cpu 39.4 µs/req  (1.01 cores)  rss 206 MiB  err 0.00%  genELU 0.25
+[ 29m03s] mixed-closed-c64       bun-serve@bun-native     rep 2:  32895 req/s  p50 1.81 ms  p99 4.02 ms  cpu 31.2 µs/req  (1.03 cores)  rss 112 MiB  err 0.00%  genELU 0.29
+[ 29m54s] mixed-closed-c64       nestjs-node@bun-native   rep 2:  26588 req/s  p50 2.28 ms  p99 4.81 ms  cpu 38.5 µs/req  (1.02 cores)  rss 195 MiB  err 0.00%  genELU 0.25
+[ 30m45s] mixed-closed-c64       express@node24-native    rep 2:  22217 req/s  p50 2.66 ms  p99 5.93 ms  cpu 45.7 µs/req  (1.02 cores)  rss 222 MiB  err 0.00%  genELU 0.26
+[ 31m36s] mixed-closed-c64       nestjs-fastify@node24-native rep 2:  22523 req/s  p50 2.71 ms  p99 5.68 ms  cpu 45.2 µs/req  (1.02 cores)  rss 244 MiB  err 0.00%  genELU 0.25
+[ 32m27s] mixed-closed-c64       nestjs-node@node24-native rep 2:  22633 req/s  p50 2.70 ms  p99 5.66 ms  cpu 45.0 µs/req  (1.02 cores)  rss 255 MiB  err 0.00%  genELU 0.24
+[ 33m18s] mixed-closed-c64       fastify@node24-native    rep 2:  26084 req/s  p50 2.31 ms  p99 5.00 ms  cpu 38.8 µs/req  (1.01 cores)  rss 208 MiB  err 0.00%  genELU 0.25
+[ 34m09s] mixed-closed-c64       nestjs-fastify@bun-native rep 2:  25870 req/s  p50 2.33 ms  p99 4.92 ms  cpu 39.6 µs/req  (1.02 cores)  rss 189 MiB  err 0.00%  genELU 0.25
+[ 35m00s] mixed-closed-c64       node-http@bun-native     rep 2:  30332 req/s  p50 1.98 ms  p99 4.30 ms  cpu 33.7 µs/req  (1.02 cores)  rss 141 MiB  err 0.00%  genELU 0.29
+[ 35m51s] mixed-closed-c64       express@bun-native       rep 2:  27347 req/s  p50 2.15 ms  p99 4.83 ms  cpu 37.4 µs/req  (1.02 cores)  rss 164 MiB  err 0.00%  genELU 0.31
+[ 36m42s] mixed-closed-c64       hono@bun-native          rep 2:  30794 req/s  p50 1.95 ms  p99 4.24 ms  cpu 33.3 µs/req  (1.03 cores)  rss 121 MiB  err 0.00%  genELU 0.27
+[ 37m33s] mixed-closed-c64       hono@node24-native       rep 2:  22327 req/s  p50 2.73 ms  p99 5.71 ms  cpu 46.8 µs/req  (1.05 cores)  rss 258 MiB  err 0.00%  genELU 0.24
+[ 38m24s] mixed-closed-c64       fastify@node24-native    rep 3:  26054 req/s  p50 2.31 ms  p99 5.01 ms  cpu 38.9 µs/req  (1.01 cores)  rss 211 MiB  err 0.00%  genELU 0.25
+[ 39m15s] mixed-closed-c64       nestjs-express@bun-native rep 3:  24836 req/s  p50 2.44 ms  p99 5.11 ms  cpu 41.3 µs/req  (1.03 cores)  rss 195 MiB  err 0.00%  genELU 0.25
+[ 40m06s] mixed-closed-c64       bun-serve@bun-native     rep 3:  32990 req/s  p50 1.81 ms  p99 4.01 ms  cpu 31.0 µs/req  (1.02 cores)  rss 116 MiB  err 0.00%  genELU 0.28
+[ 40m57s] mixed-closed-c64       nestjs-fastify@node24-native rep 3:  22451 req/s  p50 2.70 ms  p99 5.69 ms  cpu 45.3 µs/req  (1.02 cores)  rss 244 MiB  err 0.00%  genELU 0.24
+[ 41m48s] mixed-closed-c64       node-http@bun-native     rep 3:  30216 req/s  p50 1.99 ms  p99 4.31 ms  cpu 33.9 µs/req  (1.02 cores)  rss 146 MiB  err 0.00%  genELU 0.28
+[ 42m39s] mixed-closed-c64       nestjs-express@node24-native rep 3:  20262 req/s  p50 3.02 ms  p99 6.24 ms  cpu 50.5 µs/req  (1.02 cores)  rss 238 MiB  err 0.00%  genELU 0.24
+[ 43m30s] mixed-closed-c64       hono@node24-native       rep 3:  22512 req/s  p50 2.69 ms  p99 5.68 ms  cpu 46.4 µs/req  (1.05 cores)  rss 277 MiB  err 0.00%  genELU 0.24
+[ 44m21s] mixed-closed-c64       nestjs-fastify@bun-native rep 3:  25700 req/s  p50 2.35 ms  p99 4.95 ms  cpu 39.9 µs/req  (1.02 cores)  rss 199 MiB  err 0.00%  genELU 0.26
+[ 45m13s] mixed-closed-c64       express@node24-native    rep 3:  22298 req/s  p50 2.64 ms  p99 5.93 ms  cpu 45.5 µs/req  (1.02 cores)  rss 217 MiB  err 0.00%  genELU 0.27
+[ 46m03s] mixed-closed-c64       hono@bun-native          rep 3:  30732 req/s  p50 1.96 ms  p99 4.25 ms  cpu 33.4 µs/req  (1.03 cores)  rss 118 MiB  err 0.00%  genELU 0.29
+[ 46m55s] mixed-closed-c64       nestjs-node@node24-native rep 3:  22687 req/s  p50 2.68 ms  p99 5.64 ms  cpu 44.9 µs/req  (1.02 cores)  rss 254 MiB  err 0.00%  genELU 0.24
+[ 47m46s] mixed-closed-c64       express@bun-native       rep 3:  27279 req/s  p50 2.15 ms  p99 4.85 ms  cpu 37.6 µs/req  (1.02 cores)  rss 159 MiB  err 0.00%  genELU 0.31
+[ 48m37s] mixed-closed-c64       nestjs-node@bun-native   rep 3:  26880 req/s  p50 2.25 ms  p99 4.75 ms  cpu 38.1 µs/req  (1.02 cores)  rss 191 MiB  err 0.00%  genELU 0.26
+[ 49m28s] mixed-closed-c64       node-http@node24-native  rep 3:  25807 req/s  p50 2.33 ms  p99 5.04 ms  cpu 39.2 µs/req  (1.01 cores)  rss 206 MiB  err 0.00%  genELU 0.25
+[ 50m19s] mixed-closed-c64       fastify@bun-native       rep 3:  29792 req/s  p50 2.01 ms  p99 4.37 ms  cpu 34.3 µs/req  (1.02 cores)  rss 168 MiB  err 0.00%  genELU 0.28
+[ 51m09s] mixed-open-5k          fastify@bun-native       rep 1:   5000 req/s  p50 0.11 ms  p99 0.51 ms  cpu 45.9 µs/req  (0.23 cores)  rss 134 MiB  err 0.00%  genLag p99 16 µs
+[ 52m00s] mixed-open-5k          nestjs-express@node24-native rep 1:   5000 req/s  p50 0.12 ms  p99 0.67 ms  cpu 61.5 µs/req  (0.31 cores)  rss 243 MiB  err 0.00%  genLag p99 16 µs
+[ 52m51s] mixed-open-5k          nestjs-fastify@bun-native rep 1:   5000 req/s  p50 0.12 ms  p99 0.55 ms  cpu 52.3 µs/req  (0.26 cores)  rss 156 MiB  err 0.00%  genLag p99 16 µs
+[ 53m42s] mixed-open-5k          nestjs-node@bun-native   rep 1:   5000 req/s  p50 0.11 ms  p99 0.54 ms  cpu 49.9 µs/req  (0.25 cores)  rss 156 MiB  err 0.00%  genLag p99 16 µs
+[ 54m33s] mixed-open-5k          nestjs-fastify@node24-native rep 1:   5000 req/s  p50 0.12 ms  p99 0.67 ms  cpu 57.9 µs/req  (0.29 cores)  rss 220 MiB  err 0.00%  genLag p99 16 µs
+[ 55m24s] mixed-open-5k          hono@bun-native          rep 1:   5000 req/s  p50 0.11 ms  p99 0.48 ms  cpu 45.9 µs/req  (0.23 cores)  rss 111 MiB  err 0.00%  genLag p99 16 µs
+[ 56m15s] mixed-open-5k          express@bun-native       rep 1:   5000 req/s  p50 0.11 ms  p99 0.53 ms  cpu 49.9 µs/req  (0.25 cores)  rss 146 MiB  err 0.00%  genLag p99 16 µs
+[ 57m06s] mixed-open-5k          nestjs-express@bun-native rep 1:   5000 req/s  p50 0.12 ms  p99 0.55 ms  cpu 53.9 µs/req  (0.27 cores)  rss 164 MiB  err 0.00%  genLag p99 16 µs
+[ 57m57s] mixed-open-5k          node-http@bun-native     rep 1:   5000 req/s  p50 0.11 ms  p99 0.50 ms  cpu 45.7 µs/req  (0.23 cores)  rss 117 MiB  err 0.00%  genLag p99 16 µs
+[ 58m47s] mixed-open-5k          bun-serve@bun-native     rep 1:   5000 req/s  p50 0.11 ms  p99 0.48 ms  cpu 42.8 µs/req  (0.21 cores)  rss 92 MiB  err 0.00%  genLag p99 16 µs
+[ 59m38s] mixed-open-5k          hono@node24-native       rep 1:   5000 req/s  p50 0.12 ms  p99 0.70 ms  cpu 60.3 µs/req  (0.30 cores)  rss 207 MiB  err 0.00%  genLag p99 16 µs
+[ 60m29s] mixed-open-5k          node-http@node24-native  rep 1:   5000 req/s  p50 0.11 ms  p99 0.66 ms  cpu 51.0 µs/req  (0.25 cores)  rss 191 MiB  err 0.00%  genLag p99 16 µs
+[ 61m20s] mixed-open-5k          fastify@node24-native    rep 1:   5000 req/s  p50 0.11 ms  p99 0.65 ms  cpu 51.5 µs/req  (0.26 cores)  rss 195 MiB  err 0.00%  genLag p99 16 µs
+[ 62m11s] mixed-open-5k          nestjs-node@node24-native rep 1:   5000 req/s  p50 0.12 ms  p99 0.67 ms  cpu 57.3 µs/req  (0.29 cores)  rss 216 MiB  err 0.00%  genLag p99 16 µs
+[ 63m02s] mixed-open-5k          express@node24-native    rep 1:   5000 req/s  p50 0.12 ms  p99 0.67 ms  cpu 58.0 µs/req  (0.29 cores)  rss 202 MiB  err 0.00%  genLag p99 16 µs
+[ 63m53s] mixed-open-5k          nestjs-express@node24-native rep 2:   5000 req/s  p50 0.13 ms  p99 0.67 ms  cpu 61.6 µs/req  (0.31 cores)  rss 243 MiB  err 0.00%  genLag p99 16 µs
+[ 64m44s] mixed-open-5k          nestjs-express@bun-native rep 2:   5000 req/s  p50 0.12 ms  p99 0.56 ms  cpu 54.2 µs/req  (0.27 cores)  rss 164 MiB  err 0.00%  genLag p99 16 µs
+[ 65m35s] mixed-open-5k          fastify@bun-native       rep 2:   5000 req/s  p50 0.11 ms  p99 0.52 ms  cpu 46.1 µs/req  (0.23 cores)  rss 132 MiB  err 0.00%  genLag p99 16 µs
+[ 66m26s] mixed-open-5k          node-http@node24-native  rep 2:   5000 req/s  p50 0.12 ms  p99 0.66 ms  cpu 51.4 µs/req  (0.26 cores)  rss 191 MiB  err 0.00%  genLag p99 16 µs
+[ 67m16s] mixed-open-5k          bun-serve@bun-native     rep 2:   5000 req/s  p50 0.11 ms  p99 0.48 ms  cpu 42.8 µs/req  (0.21 cores)  rss 95 MiB  err 0.00%  genLag p99 16 µs
+[ 68m07s] mixed-open-5k          nestjs-node@bun-native   rep 2:   5000 req/s  p50 0.11 ms  p99 0.55 ms  cpu 50.5 µs/req  (0.25 cores)  rss 165 MiB  err 0.00%  genLag p99 16 µs
+[ 68m58s] mixed-open-5k          express@node24-native    rep 2:   5000 req/s  p50 0.12 ms  p99 0.67 ms  cpu 57.9 µs/req  (0.29 cores)  rss 202 MiB  err 0.00%  genLag p99 16 µs
+[ 69m49s] mixed-open-5k          nestjs-fastify@node24-native rep 2:   5000 req/s  p50 0.12 ms  p99 0.67 ms  cpu 57.9 µs/req  (0.29 cores)  rss 221 MiB  err 0.00%  genLag p99 16 µs
+[ 70m40s] mixed-open-5k          nestjs-node@node24-native rep 2:   5000 req/s  p50 0.12 ms  p99 0.67 ms  cpu 57.5 µs/req  (0.29 cores)  rss 233 MiB  err 0.00%  genLag p99 16 µs
+[ 71m31s] mixed-open-5k          fastify@node24-native    rep 2:   5000 req/s  p50 0.11 ms  p99 0.66 ms  cpu 51.3 µs/req  (0.26 cores)  rss 198 MiB  err 0.00%  genLag p99 16 µs
+[ 72m22s] mixed-open-5k          nestjs-fastify@bun-native rep 2:   5000 req/s  p50 0.11 ms  p99 0.55 ms  cpu 51.9 µs/req  (0.26 cores)  rss 157 MiB  err 0.00%  genLag p99 16 µs
+[ 73m13s] mixed-open-5k          node-http@bun-native     rep 2:   5000 req/s  p50 0.11 ms  p99 0.51 ms  cpu 45.9 µs/req  (0.23 cores)  rss 114 MiB  err 0.00%  genLag p99 16 µs
+[ 74m04s] mixed-open-5k          express@bun-native       rep 2:   5000 req/s  p50 0.11 ms  p99 0.53 ms  cpu 50.1 µs/req  (0.25 cores)  rss 137 MiB  err 0.00%  genLag p99 16 µs
+[ 74m54s] mixed-open-5k          hono@bun-native          rep 2:   5000 req/s  p50 0.11 ms  p99 0.48 ms  cpu 45.0 µs/req  (0.23 cores)  rss 97 MiB  err 0.00%  genLag p99 16 µs
+[ 75m45s] mixed-open-5k          hono@node24-native       rep 2:   5000 req/s  p50 0.12 ms  p99 0.71 ms  cpu 60.5 µs/req  (0.30 cores)  rss 208 MiB  err 0.00%  genLag p99 16 µs
+[ 75m45s] done. summary → results/2026-12-01-m4max/native/summary.md
+===== exit 0

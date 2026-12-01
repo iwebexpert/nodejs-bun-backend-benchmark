@@ -1,0 +1,579 @@
+{
+ "schema": "nbb.run.v1",
+ "target": {
+  "id": "bun-serve@bun-docker",
+  "backend": "bun-serve",
+  "runtime": "bun",
+  "env": "docker",
+  "framework": "Bun.serve",
+  "runtimeVersion": "1.4.5"
+ },
+ "run": {
+  "key": "mixed-open-5k",
+  "scenario": "mixed",
+  "model": "open",
+  "connections": 64,
+  "warmup": 2,
+  "duration": 4,
+  "rate": "5000",
+  "repetitions": 1,
+  "repetition": 1,
+  "resolvedRate": 5000,
+  "loadgenSeed": 1
+ },
+ "startedAt": "2026-11-30T23:25:41.215Z",
+ "server": {
+  "startupWallMs": 107.10212500000489,
+  "inProcessStartupMs": 38.72,
+  "runtimeReported": "bun 1.4.5",
+  "idle": {
+   "at": 1796081133144.5,
+   "cpuSeconds": 0.06,
+   "rssBytes": 56000512,
+   "peakRssBytes": 62603264
+  },
+  "measureStart": {
+   "at": 1796081135775.5,
+   "cpuSeconds": 0.59,
+   "rssBytes": 74088448,
+   "peakRssBytes": 78974976
+  },
+  "measureEnd": {
+   "at": 1796081139774,
+   "cpuSeconds": 1.42,
+   "rssBytes": 75800576,
+   "peakRssBytes": 80068608
+  },
+  "post": {
+   "at": 1796081141015.5,
+   "cpuSeconds": 1.42,
+   "rssBytes": 73195520,
+   "peakRssBytes": 80068608
+  },
+  "timeline": [
+   {
+    "at": 1796081134189,
+    "cpuSeconds": 0.22,
+    "rssBytes": 73179136,
+    "peakRssBytes": 73621504
+   },
+   {
+    "at": 1796081135190,
+    "cpuSeconds": 0.45,
+    "rssBytes": 74924032,
+    "peakRssBytes": 75739136
+   },
+   {
+    "at": 1796081136191,
+    "cpuSeconds": 0.68,
+    "rssBytes": 74719232,
+    "peakRssBytes": 78974976
+   },
+   {
+    "at": 1796081137192.5,
+    "cpuSeconds": 0.89,
+    "rssBytes": 76423168,
+    "peakRssBytes": 78974976
+   },
+   {
+    "at": 1796081138194.5,
+    "cpuSeconds": 1.11,
+    "rssBytes": 77463552,
+    "peakRssBytes": 80068608
+   },
+   {
+    "at": 1796081139194.5,
+    "cpuSeconds": 1.3,
+    "rssBytes": 77283328,
+    "peakRssBytes": 80068608
+   }
+  ],
+  "peakRssBytes": 77463552,
+  "kernelPeakRssBytes": 80068608,
+  "cpu": {
+   "seconds": 0.83,
+   "intervalSeconds": 3.9985,
+   "utilizationCores": 0.20757784169063398,
+   "perRequestUs": 41.5155683381268
+  },
+  "exitCode": 0,
+  "outputTail": "{\"event\":\"ready\",\"framework\":\"bun-serve\",\"runtime\":\"bun 1.4.5\",\"pid\":1,\"port\":3000,\"startupMs\":38.72}"
+ },
+ "loadgen": {
+  "schema": "nbb.loadgen.v1",
+  "tool": {
+   "name": "nbb-loadgen",
+   "node": "v24.22.3",
+   "cpus": 14
+  },
+  "config": {
+   "target": "http://nbb-server:3000",
+   "scenario": "mixed",
+   "scenarioDescription": "Realistic API traffic: 70% reads, 14% writes, ~11% client errors (400/401/403/404), logins, admin aggregation",
+   "model": "open",
+   "connections": 64,
+   "workers": 4,
+   "warmupSeconds": 2,
+   "durationSeconds": 4,
+   "ratePerSecond": 5000,
+   "timeoutSeconds": 30,
+   "seed": 1,
+   "poolSize": 2000,
+   "customers": 20
+  },
+  "startedAt": "2026-11-30T23:25:33.754Z",
+  "totals": {
+   "requests": 20000,
+   "errors": 0,
+   "errorRate": 0,
+   "throughput": 5000,
+   "completedThroughput": 5000,
+   "bytes": 28382207,
+   "bytesPerResponse": 1419.11035,
+   "warmupRequests": 10000,
+   "warmupErrors": 0,
+   "unfinished": 0,
+   "maxBacklog": 31
+  },
+  "latencyMs": {
+   "count": 20000,
+   "mean": 0.076,
+   "stdev": 0.081,
+   "min": 0.025,
+   "p50": 0.059,
+   "p90": 0.094,
+   "p95": 0.136,
+   "p99": 0.499,
+   "p999": 0.968,
+   "max": 1.651
+  },
+  "serviceTimeMs": {
+   "count": 20000,
+   "mean": 0.073,
+   "stdev": 0.076,
+   "min": 0.024,
+   "p50": 0.058,
+   "p90": 0.091,
+   "p95": 0.127,
+   "p99": 0.484,
+   "p999": 0.879,
+   "max": 1.521
+  },
+  "scheduleLagMs": {
+   "count": 20000,
+   "mean": 0.003,
+   "stdev": 0.023,
+   "min": 0.001,
+   "p50": 0.001,
+   "p90": 0.002,
+   "p95": 0.004,
+   "p99": 0.01,
+   "p999": 0.285,
+   "max": 1.062
+  },
+  "connectionWait": {
+   "share": 0,
+   "waitMs": {
+    "count": 0,
+    "mean": 0,
+    "stdev": 0,
+    "min": 0,
+    "p50": 0,
+    "p90": 0,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "max": 0
+   }
+  },
+  "errorKinds": {},
+  "endpoints": [
+   {
+    "endpoint": "GET /admin/stats",
+    "count": 204,
+    "share": 0.0102,
+    "throughput": 51,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "200": 204
+    },
+    "bytesPerResponse": 622.7352941176471,
+    "latencyMs": {
+     "count": 204,
+     "mean": 0.526,
+     "stdev": 0.105,
+     "min": 0.382,
+     "p50": 0.514,
+     "p90": 0.628,
+     "p95": 0.651,
+     "p99": 0.985,
+     "p999": 1.286,
+     "max": 1.286
+    },
+    "histogram": "HISTFAAAAJF4nDWOsRUCMQxDxbeS3BVUtHQUVAxBw2RscBXzMAtT0PDsHPGLn23Jss7P7STpI+kgKTRf1rq8H/r334aFjAialR1jzhoedhAIDKBExZ7WGtGAoC89XAS7YLOo0JVOCnaTWg57ED15eS6F2/w2c7diUGib/mJ3mFRnaTnMMOUjcr8lceXIjYArL3NnMz9Vigh3"
+   },
+   {
+    "endpoint": "GET /admin/stats [403]",
+    "count": 199,
+    "share": 0.00995,
+    "throughput": 49.75,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "403": 199
+    },
+    "bytesPerResponse": 150,
+    "latencyMs": {
+     "count": 199,
+     "mean": 0.055,
+     "stdev": 0.027,
+     "min": 0.037,
+     "p50": 0.05,
+     "p90": 0.062,
+     "p95": 0.07,
+     "p99": 0.148,
+     "p999": 0.386,
+     "max": 0.386
+    },
+    "histogram": "HISTFAAAAFR4nJNpmSzMwMBgyMDAwMjAwMDMAAEgNoPyYTcGGN+TiZOFSUhCQkrDSUpFQISNi4eNjY2FjY2FhYmJmYmfiZOJmUmQiZ2Jn0mWSZXpJjMTABdABe0="
+   },
+   {
+    "endpoint": "GET /me",
+    "count": 2003,
+    "share": 0.10015,
+    "throughput": 500.75,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "200": 2003
+    },
+    "bytesPerResponse": 138.3354967548677,
+    "latencyMs": {
+     "count": 2003,
+     "mean": 0.059,
+     "stdev": 0.06,
+     "min": 0.039,
+     "p50": 0.048,
+     "p90": 0.062,
+     "p95": 0.094,
+     "p99": 0.355,
+     "p999": 0.705,
+     "max": 1.187
+    },
+    "histogram": "HISTFAAAAL94nDWJPUqDQQAF386+/fbbrL9ITMRABAslhY0XsAg2YmlrqRfwCOIBkhN4Egt7EWuPIJLCXlnFV72ZmdwvdyS9SgqSov7Wvg6fz/XPl93u7G4VPsKKdx7iJy98hbewCDfXZ/P5yWR8fLA1HvRrG/3AHZ3pHTvLFjbJICIGq3d0BzKtkhBGrk01iM6I0vQ6U6hECtWVIYXMHpkjSE6tZTL7DNkmM6JQ2ERUTqmMfm3hlimJC654DHwnngI/CHQV/A=="
+   },
+   {
+    "endpoint": "GET /orders",
+    "count": 3017,
+    "share": 0.15085,
+    "throughput": 754.25,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "200": 3017
+    },
+    "bytesPerResponse": 1403.0029830957906,
+    "latencyMs": {
+     "count": 3017,
+     "mean": 0.069,
+     "stdev": 0.055,
+     "min": 0.04,
+     "p50": 0.059,
+     "p90": 0.075,
+     "p95": 0.101,
+     "p99": 0.373,
+     "p999": 0.733,
+     "max": 0.968
+    },
+    "histogram": "HISTFAAAAN14nDWMPUoDURSF7/3mvjtvXoijmVEMiAGDBCwsbLWSIFi5iSxlNiBaWIiFrY1LEExhJ1jYCBbWLkCsZJ7kFIfzx9nprhoR+RERFZFC/tFrmT6fycpfEMzS1nxxq196zTtvfPPLkideeKTjnk9d6p3eaKeL05P50cHh9u76KI3adi+ttdGTp+Ru7obHZEQxLAJCRNyi9S5WnixSwsADlRXUCAFByDSzMYGCYhXV0DDLM8k8pKRmYgIEhv1mw6xv9xkAEzahIOSypMl3Fcc8KOcELpUxU16VD+UP1cgbow=="
+   },
+   {
+    "endpoint": "GET /orders [401]",
+    "count": 398,
+    "share": 0.0199,
+    "throughput": 99.5,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "401": 398
+    },
+    "bytesPerResponse": 127,
+    "latencyMs": {
+     "count": 398,
+     "mean": 0.068,
+     "stdev": 0.093,
+     "min": 0.039,
+     "p50": 0.049,
+     "p90": 0.067,
+     "p95": 0.144,
+     "p99": 0.494,
+     "p999": 1.329,
+     "max": 1.329
+    },
+    "histogram": "HISTFAAAAHp4nDWIMQrCQAAEN3N3kZNgoeEkIIRcWouQIqV2pgppfILgO4T8wNJ3+AI/Joe4xc7OHpbnTtJNUibJ6Je01X4u+vsEm23shuF07bv+GEMRSmvXhUWQKzUOjPWJDo9wGNjTQsWdkRqH0jfRIM68MlbMjDwMb88X4fwKwg=="
+   },
+   {
+    "endpoint": "GET /orders/:id",
+    "count": 2002,
+    "share": 0.1001,
+    "throughput": 500.5,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "200": 2002
+    },
+    "bytesPerResponse": 790.7862137862138,
+    "latencyMs": {
+     "count": 2002,
+     "mean": 0.063,
+     "stdev": 0.073,
+     "min": 0.035,
+     "p50": 0.05,
+     "p90": 0.064,
+     "p95": 0.096,
+     "p99": 0.391,
+     "p999": 0.994,
+     "max": 1.317
+    },
+    "histogram": "HISTFAAAAMR4nDWMTUoDYRBEq1/3fDMxzk8ImIWRLCIo4iaiR0i8SPAULoXsQsCNK3cKOYeeQARBjyKIfAZr0VS9Lmp8dz+U9CXJJLl2yl7Tl4X+8xycoDlbPtqrPbP2T9/4Oz/2Zg92e7O4PL847k7H6aBruib2K5rYC0KRlRKKwBECpRSIiKgAqowLlFkJR0xwnBE96FMS/dya0tv9Wwb55CXFCSWipqb8Y8xxCmZQc5hHGTCh5YprnG9ja7QUrODJ2Dofxi/vfBZ5"
+   },
+   {
+    "endpoint": "GET /orders/:id [404]",
+    "count": 400,
+    "share": 0.02,
+    "throughput": 100,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "404": 400
+    },
+    "bytesPerResponse": 124.3275,
+    "latencyMs": {
+     "count": 400,
+     "mean": 0.064,
+     "stdev": 0.075,
+     "min": 0.037,
+     "p50": 0.052,
+     "p90": 0.067,
+     "p95": 0.081,
+     "p99": 0.406,
+     "p999": 1.027,
+     "max": 1.027
+    },
+    "histogram": "HISTFAAAAG14nJNpmSzMwMDgy8DAwMjAwMDMAAEgNoPyYTcGGN+TiZuDTULPyMwpwspORUtMTkRCQIiDh0OAiQUMmBhYWFhYWZiZWJg4meSZmJiZOJkkmRiYmKKZ7Jk6mZhymVSZNjMzTWViesjMBAArHAp3"
+   },
+   {
+    "endpoint": "GET /products",
+    "count": 4996,
+    "share": 0.2498,
+    "throughput": 1249,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "200": 4996
+    },
+    "bytesPerResponse": 3731.447157726181,
+    "latencyMs": {
+     "count": 4996,
+     "mean": 0.088,
+     "stdev": 0.075,
+     "min": 0.039,
+     "p50": 0.072,
+     "p90": 0.118,
+     "p95": 0.148,
+     "p99": 0.39,
+     "p999": 1.163,
+     "max": 1.651
+    },
+    "histogram": "HISTFAAAAVx4nDWQsUtcQRDGZ347u/d87+W4Oy/ncd4dT4JwNqIBIUUKSXEgaGOVMpVIIFX+hRBCsNKQWFgErghYHCFVqiAGxMJK/AtSpEiZzkrZPdzZWb7dmfm+2em/O5oX0YmIqIg4ma2I5cnvsTzcdxAER6hXoxebr9/rB73ST3qh5/pH/+oh//QHl5xyxjW/+MwJU4651v96o+f6XX/qV53qgZ7oR93b23813t1+/nJz99na2tPV1WG36nbaVbszbFWtxmjYrsp+2Rv28m6n12mUeVnvtcpGnmd5ltXzesgCmAWMjIhM4uEsMwM3c0MIYkIN82DOJOYCLv1FUobHCD49hhQMEDJv1BDzyUEeNt7m4hgCHgm1GLJkOHziclHaR7oaRRSeic0IzFnBHJ4FmnhifWFLpDbEFimYp2AFBjxO9QMkoWUesc4G35Rb5S3CG7YYMFGaDPjiuVPuAUetLQg="
+   },
+   {
+    "endpoint": "GET /products/:id",
+    "count": 3003,
+    "share": 0.15015,
+    "throughput": 750.75,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "200": 3003
+    },
+    "bytesPerResponse": 344.030969030969,
+    "latencyMs": {
+     "count": 3003,
+     "mean": 0.057,
+     "stdev": 0.059,
+     "min": 0.025,
+     "p50": 0.045,
+     "p90": 0.062,
+     "p95": 0.099,
+     "p99": 0.353,
+     "p999": 0.791,
+     "max": 0.9
+    },
+    "histogram": "HISTFAAAAOt4nDWOPUoEQRCFa75+3dPz44wz6/+q7CJmIpiIJ1BB8A4GgpHgDQzEC3iDxSOIFzA1NTUy8BAG0i3Wg6LqVdV7tf3wNDErNsysMDNnf5Fq23s7tf/+CIcAGXE8fiw+eXdfbuG/9aoX98M9z8WiuL05vzw8mW0d7HYrbTeO9XIbu3Yt1DFEhYgSQowBpBAUiBKGTORUWwzJxmR4cBkmJXdTQ2KnwsvoqfBUMJHJpRPkqNKXZXA4WV5wlPSUmKqkS6aW8AzBZzlPkzyAKZsMlNCTnHZoWM/DOauUeOacccc1HwUDF1yxzy8bhBXb"
+   },
+   {
+    "endpoint": "GET /products/:id [404]",
+    "count": 398,
+    "share": 0.0199,
+    "throughput": 99.5,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "404": 398
+    },
+    "bytesPerResponse": 128.97738693467338,
+    "latencyMs": {
+     "count": 398,
+     "mean": 0.055,
+     "stdev": 0.039,
+     "min": 0.032,
+     "p50": 0.047,
+     "p90": 0.062,
+     "p95": 0.081,
+     "p99": 0.254,
+     "p999": 0.488,
+     "max": 0.488
+    },
+    "histogram": "HISTFAAAAG14nDWLsQ3CMBQFn8/fn8hCchCdhWhCTQE9dBQRomAGlqDPBszBFIyQhZCFuOquuM30Wku6SwqSon401/C56N9nRALf7vbj7XE9nGrteycvc+eeMQyBnIhZJJJYWYEFouWx3YnCOzADT74jhwiu"
+   },
+   {
+    "endpoint": "POST /auth/login",
+    "count": 402,
+    "share": 0.0201,
+    "throughput": 100.5,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "200": 402
+    },
+    "bytesPerResponse": 422.2089552238806,
+    "latencyMs": {
+     "count": 402,
+     "mean": 0.073,
+     "stdev": 0.063,
+     "min": 0.043,
+     "p50": 0.059,
+     "p90": 0.082,
+     "p95": 0.116,
+     "p99": 0.426,
+     "p999": 0.744,
+     "max": 0.744
+    },
+    "histogram": "HISTFAAAAH14nDXHvQ3CMBgG4dfnz04wUoqEnxQUyDQpQgcNHVLEBpR0jILEABQMxAhMwRYoQjzV3er2aCRdJTlJXj9ja/M66f9nAhbTol33Q787dDnnrm7rqpxVKUZSLBnJogmzAllA0GBMmOOZEliy54jn7vCIC0/HloI3fBxfxZ0Krg=="
+   },
+   {
+    "endpoint": "POST /orders",
+    "count": 2383,
+    "share": 0.11915,
+    "throughput": 595.75,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "201": 2383
+    },
+    "bytesPerResponse": 823.8396978598405,
+    "latencyMs": {
+     "count": 2383,
+     "mean": 0.073,
+     "stdev": 0.047,
+     "min": 0.045,
+     "p50": 0.063,
+     "p90": 0.085,
+     "p95": 0.116,
+     "p99": 0.281,
+     "p999": 0.79,
+     "max": 0.879
+    },
+    "histogram": "HISTFAAAAMt4nDWNoU4DURBF75w3nX1ptmUJIVuxJAQSQhCArEABIfwCDsdPIBDoGjyiBoPlC0j6AVUogseDhbeFMXPuvZk73f3DhqR3SSYpaTWFtft6oX995cgd6sn05M6WNueZD95YMOPLlrawuT3azG4vr88PTneOD/f2m2572DXjcTOJaKipyTnIkMPdMzV4RPiQVNxE4LgKl4VQ9tz/FYy8dxgwIEERKQQVWzBinYo1jlCfVLRoBZv9hWih5eav4sX4Nj6NM57sN/4BUOQYdA=="
+   },
+   {
+    "endpoint": "POST /orders [400]",
+    "count": 595,
+    "share": 0.02975,
+    "throughput": 148.75,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "400": 595
+    },
+    "bytesPerResponse": 289.47226890756303,
+    "latencyMs": {
+     "count": 595,
+     "mean": 0.085,
+     "stdev": 0.081,
+     "min": 0.054,
+     "p50": 0.071,
+     "p90": 0.099,
+     "p95": 0.135,
+     "p99": 0.426,
+     "p999": 1.522,
+     "max": 1.522
+    },
+    "histogram": "HISTFAAAAI14nDXHPQrCQBgG4df5Npsf1kRiE0RCUAhWqUSwUKzEztoqB/AA9uINcqRcTII41Tzrz7CU9JY0k2T6Nb2241V/PxMXsrJaVYfd+dbt2669dM2mbso6D3WZh1AmGQufeDIv7508IC8whzNHjEAIA8MmkSJnUBAT8SKld3OMgiM9ESfuGA9GYwh8ATmBDDE="
+   }
+  ],
+  "perSecond": [
+   {
+    "second": 0,
+    "phase": "warmup",
+    "count": 5001,
+    "errors": 0,
+    "p50Ms": 0.075,
+    "p99Ms": 29.439
+   },
+   {
+    "second": 1,
+    "phase": "warmup",
+    "count": 4999,
+    "errors": 0,
+    "p50Ms": 0.062,
+    "p99Ms": 0.515
+   },
+   {
+    "second": 2,
+    "phase": "measure",
+    "count": 5000,
+    "errors": 0,
+    "p50Ms": 0.06,
+    "p99Ms": 0.501
+   },
+   {
+    "second": 3,
+    "phase": "measure",
+    "count": 5000,
+    "errors": 0,
+    "p50Ms": 0.058,
+    "p99Ms": 0.495
+   },
+   {
+    "second": 4,
+    "phase": "measure",
+    "count": 5000,
+    "errors": 0,
+    "p50Ms": 0.057,
+    "p99Ms": 0.461
+   },
+   {
+    "second": 5,
+    "phase": "measure",
+    "count": 5000,
+    "errors": 0,
+    "p50Ms": 0.06,
+    "p99Ms": 0.551
+   }
+  ],
+  "generator": {
+   "cpuSeconds": 16.277506,
+   "wallSeconds": 3.999665335,
+   "cpuCores": 4.06971699795978,
+   "maxEventLoopUtilization": 0.9999852972800679,
+   "meanEventLoopUtilization": 0.9999821462640985
+  },
+  "histograms": {
+   "latency": "HISTFAAAAgV4nDWSP2tUURDF55577rx5N5v9EzfLuq4SNypBFtS4iKytaIhW+QB+AhshhWUIVinWwiUoiKQKQayCZRBBa4uUsh9AsBMLCzEyL/rg3Tdv7pkzvzvc/rMXZ0TwXUSCiEQ5fTyW5U/35P//DUQQIMHcuT0N23Gfr9PUPtq38l25mw/yQf5cTsod+1XMir1iz2bFS5vakf0pDm2rmBTHuq2zdJh+8y0nfMPjOMM0fsEH7GMLP8IOvoaf4Si8DwdhGnbD5iQ8fvR0Y3Pj4fra3fXxrdFwsHp9ZTgaji8sra0Ox71Rd7ByqXdladDtdtv9/tVOu1dvNjvNhYXcrXXatbqxnk2bII2ZqqaE1ZSqFFP1tKqwLpnV6UwgsCweILtaYFASSqUC5h/SV4HWPUYGtYZYiYW0SIVCFATVBGrmoajBGwOg0fdhwkhSVBQqTiL+ouKlswJuKaSbIwECUuEaoAIz14rCjdTTjlm181J1JlNmRFQuvqtgZaJCusiLSHELKEU1+3go3tdP4ZLsrd0+IjpWFlQzYASjMsEH4P5O62yRQGJ1Xfiv1NcIPykSfVYO5e5JkzO4uQqj4vSqlVDXR2pycYl5JEQUWPR0whxaSFW6BcwjooEGElLVqAAe4CYu+tAuowE8oeAcGriGOeA+zqOF5wEtnIVgGa8C7mARJ+BJwF81nkD2",
+   "service": "HISTFAAAAe94nDWQv2tUQRDHZz87O2/fehcvlyhyRgwa5XKEGAKCpFEUJJWN/4BYGLHwT5AgKSy0UQgKwUKCiEgKERFbGwsJYpXKWoKkCCkEG5n3zL6FNzO73187tfZsQoRtEQkiEqVdXsvZL9flsL9AUpMiWOmfv7/Nhm6lr9Ve3qnXykb5XnbK+3qzfpvX80G1a8/z7+ptfpg38pu8lT9Wu7ZZPbUf6XFaTx/0nf6M3+Jm3GePP+Ezq7xkPxyEX2E7fAqvw1p4FW4/Cqvh3p1bD+5euXpjeXlpYWlhfmY4tzg/mltcuDQaLo4G06Op4eRwejQ4MRiMTR8/U2Z6/d6gU0q/TPY7JfesJ2YdxbKaWskIJathoqihWUHJZBKqimimCNKMRVP2man6oTOIenwxgY41CIeb4IWAmjVYhahqgKkp5nAVxVD/pGFHo5cGYo0bJ4gYTmKuGf2ygvgWfClta9boZGv8J3MabXcDFsjEjFq2hAsrbtvdiB3SqnodET/1J9GxJoxb6TiZeApNRGLLntuQaDJirpvX+Z+J1qln8L8rNBreVNnjx9Y8kQTJEq26W3ZrQlTRGnWxlN0X1Bwl0uWYX0wcYYJITZeKkwhdxqmbObOc5iKzeo5xrVhR4RSX6bLCBE8C41zjReAmf93EP8yJQIY="
+  }
+ }
+}

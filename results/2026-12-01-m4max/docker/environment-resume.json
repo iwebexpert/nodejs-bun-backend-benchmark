@@ -1,0 +1,81 @@
+{
+ "capturedAt": "2026-12-01T06:19:19.659Z",
+ "host": {
+  "os": "Darwin 25.6.0",
+  "macos": "26.7.1",
+  "arch": "arm64",
+  "cpuModel": "Apple M4 Max",
+  "logicalCpus": 14,
+  "performanceCores": 10,
+  "efficiencyCores": 4,
+  "memoryBytes": 38654705664,
+  "powerSource": "Now drawing from 'AC Power'",
+  "lowPowerMode": "0"
+ },
+ "native": {
+  "node": "v24.22.3",
+  "bun": "1.4.5+826ef2a6f"
+ },
+ "docker": {
+  "serverVersion": "29.10.1",
+  "operatingSystem": "Docker Desktop",
+  "kernel": "7.0.14-linuxkit",
+  "vmCpus": 14,
+  "vmMemoryBytes": 8318910464,
+  "cgroupVersion": "2",
+  "loadgenImage": "sha256:cd3277c6648ee3a5fd32caaeb181e2f33b0602b623cd13dc8fc27638eab71bbd",
+  "images": {
+   "nbb/nestjs-express:node24": {
+    "id": "sha256:9824c9e3507e39d0f94f3f1d027162122cc5aadde2515ecdf3a59a1bc73cb181",
+    "sizeBytes": 388676222,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": null
+   }
+  },
+  "otherRunningContainers": []
+ },
+ "git": {
+  "commit": null,
+  "dirty": true
+ },
+ "backends": [
+  "nestjs-express"
+ ],
+ "plan": {
+  "name": "supplement-docker",
+  "description": "Two extra mixed-closed repetitions for configurations above the noise budget: nestjs-express@node24-docker",
+  "targets": [
+   {
+    "backend": "nestjs-express",
+    "runtime": "node24",
+    "env": "docker"
+   }
+  ],
+  "contractTests": false,
+  "coldStarts": 0,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+   "workers": 4,
+   "timeoutSeconds": 30
+  },
+  "docker": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11",
+   "serverMemory": "1g"
+  },
+  "shuffleSeed": 20261201,
+  "runs": [
+   {
+    "key": "mixed-closed-c64",
+    "scenario": "mixed",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 30,
+    "duration": 30,
+    "repetitions": 2
+   }
+  ],
+  "repetitionOffset": 3
+ }
+}

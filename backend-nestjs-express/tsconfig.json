@@ -1,0 +1,33 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "paths": {
+      "@nestjs/common": [
+        "./node_modules/@nestjs/common/index.d.ts"
+      ],
+      "@nestjs/core": [
+        "./node_modules/@nestjs/core/index.d.ts"
+      ],
+      "rxjs": [
+        "./node_modules/rxjs/dist/types/index.d.ts"
+      ],
+      "@nbb/shared": [
+        "./node_modules/@nbb/shared/dist/index.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "../nestjs-app/src"
+  ],
+  "references": [
+    {
+      "path": "../shared"
+    }
+  ]
+}

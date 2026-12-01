@@ -1,0 +1,36 @@
+
+===== 2026-11-30T23:23:47.946Z node bench/src/harness/run.ts --plan bench/plans/ready-check.json --out results/2026-12-01-m4max/ready-check --resume
+[  0m00s] plan "ready-check": 5 target(s), 2 run type(s); estimated 3 min
+[  0m00s] results → results/2026-12-01-m4max/ready-check
+[  0m00s] build: TypeScript (tsc -b)
+[  0m00s] build: nbb/express:node24
+[  0m24s] build: nbb/uwebsockets:node26
+[  0m30s] build: nbb/bun-serve:bun
+[  0m35s] build: nbb/loadgen:local
+[  0m39s] contract express@node24-docker: PASS 74/74 in 761 ms
+[  0m41s] equivalence express@node24-docker: PASS 4038/4038 responses identical
+[  0m42s] contract uwebsockets@node26-docker: PASS 74/74 in 726 ms
+[  0m44s] equivalence uwebsockets@node26-docker: PASS 4038/4038 responses identical
+[  0m46s] contract bun-serve@bun-docker: PASS 74/74 in 735 ms
+[  0m48s] equivalence bun-serve@bun-docker: PASS 4038/4038 responses identical
+[  0m49s] contract nestjs-node@bun-native: PASS 74/74 in 705 ms
+[  0m49s] equivalence nestjs-node@bun-native: PASS 4038/4038 responses identical
+[  0m50s] contract fastify@node24-native: PASS 74/74 in 701 ms
+[  0m51s] equivalence fastify@node24-native: PASS 4038/4038 responses identical
+[  0m52s] coldstart express@node24-docker: wall 151 ms, in-process 88 ms, idle RSS 95.6 MiB
+[  0m54s] coldstart uwebsockets@node26-docker: wall 115 ms, in-process 52 ms, idle RSS 78.6 MiB
+[  0m55s] coldstart bun-serve@bun-docker: wall 98 ms, in-process 37 ms, idle RSS 54.1 MiB
+[  0m56s] coldstart nestjs-node@bun-native: wall 121 ms, in-process 113 ms, idle RSS 90.5 MiB
+[  0m58s] coldstart fastify@node24-native: wall 122 ms, in-process 99 ms, idle RSS 87.1 MiB
+[  1m07s] mixed-closed-c64       bun-serve@bun-docker     rep 1:  50852 req/s  p50 1.14 ms  p99 3.18 ms  cpu 19.9 µs/req  (1.01 cores)  rss 83 MiB  err 0.00%  genELU 0.22
+[  1m16s] mixed-closed-c64       fastify@node24-native    rep 1:  25655 req/s  p50 2.34 ms  p99 5.09 ms  cpu 40.2 µs/req  (1.03 cores)  rss 156 MiB  err 0.00%  genELU 0.26
+[  1m26s] mixed-closed-c64       express@node24-docker    rep 1:  25749 req/s  p50 2.32 ms  p99 5.32 ms  cpu 40.0 µs/req  (1.03 cores)  rss 143 MiB  err 0.00%  genELU 0.18
+[  1m35s] mixed-closed-c64       uwebsockets@node26-docker rep 1:  46192 req/s  p50 1.28 ms  p99 3.29 ms  cpu 22.1 µs/req  (1.02 cores)  rss 103 MiB  err 0.00%  genELU 0.21
+[  1m44s] mixed-closed-c64       nestjs-node@bun-native   rep 1:  26008 req/s  p50 2.31 ms  p99 5.00 ms  cpu 40.4 µs/req  (1.05 cores)  rss 168 MiB  err 0.00%  genELU 0.26
+[  1m53s] mixed-open-5k          bun-serve@bun-docker     rep 1:   5000 req/s  p50 0.06 ms  p99 0.50 ms  cpu 41.5 µs/req  (0.21 cores)  rss 74 MiB  err 0.00%  genLag p99 10 µs
+[  2m02s] mixed-open-5k          fastify@node24-native    rep 1:   5000 req/s  p50 0.12 ms  p99 0.73 ms  cpu 60.0 µs/req  (0.30 cores)  rss 115 MiB  err 0.00%  genLag p99 17 µs
+[  2m11s] mixed-open-5k          express@node24-docker    rep 1:   5000 req/s  p50 0.07 ms  p99 0.77 ms  cpu 59.0 µs/req  (0.29 cores)  rss 123 MiB  err 0.00%  genLag p99 6 µs
+[  2m21s] mixed-open-5k          uwebsockets@node26-docker rep 1:   5000 req/s  p50 0.06 ms  p99 0.76 ms  cpu 40.0 µs/req  (0.20 cores)  rss 94 MiB  err 0.00%  genLag p99 10 µs
+[  2m29s] mixed-open-5k          nestjs-node@bun-native   rep 1:   5000 req/s  p50 0.12 ms  p99 0.56 ms  cpu 60.5 µs/req  (0.30 cores)  rss 138 MiB  err 0.00%  genLag p99 17 µs
+[  2m29s] done. summary → results/2026-12-01-m4max/ready-check/summary.md
+===== exit 0

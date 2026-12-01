@@ -1,0 +1,22 @@
+{
+  "name": "backend-bun-serve",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order Lab API on native Bun.serve routes (no framework)",
+  "type": "module",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "bun dist/server.js",
+    "start:bun": "bun dist/server.js"
+  },
+  "dependencies": {
+    "@nbb/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "backend-fastify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order Lab API implemented with Fastify 5",
+  "type": "module",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js",
+    "start:bun": "bun dist/server.js"
+  },
+  "dependencies": {
+    "@nbb/shared": "workspace:*",
+    "fastify": "5.12.8"
+  }
+}

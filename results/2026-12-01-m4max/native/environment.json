@@ -1,0 +1,159 @@
+{
+ "capturedAt": "2026-12-01T05:03:30.853Z",
+ "host": {
+  "os": "Darwin 25.6.0",
+  "macos": "26.7.1",
+  "arch": "arm64",
+  "cpuModel": "Apple M4 Max",
+  "logicalCpus": 14,
+  "performanceCores": 10,
+  "efficiencyCores": 4,
+  "memoryBytes": 38654705664,
+  "powerSource": "Now drawing from 'AC Power'",
+  "lowPowerMode": "0"
+ },
+ "native": {
+  "node": "v24.22.3",
+  "bun": "1.4.5+826ef2a6f"
+ },
+ "docker": null,
+ "git": {
+  "commit": null,
+  "dirty": true
+ },
+ "backends": [
+  "node-http",
+  "bun-serve",
+  "express",
+  "fastify",
+  "hono",
+  "nestjs-express",
+  "nestjs-fastify",
+  "nestjs-node"
+ ],
+ "plan": {
+  "name": "full-native",
+  "description": "Secondary 'developer workstation' study on the host (macOS, unpinned): node:http, Bun.serve, Express, Fastify, Hono and the three NestJS adapters on Node.js 24 and Bun (15 targets). The macOS loopback path caps a single-process server at ≈ 47k req/s, so light-endpoint scenarios are excluded and results there reflect the OS network path, not the framework.",
+  "targets": [
+   {
+    "backend": "node-http",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "node-http",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "bun-serve",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "express",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "express",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "hono",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "hono",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-express",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-express",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-fastify",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-fastify",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "bun",
+    "env": "native"
+   }
+  ],
+  "contractTests": true,
+  "coldStarts": 5,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+   "workers": 4,
+   "timeoutSeconds": 30
+  },
+  "docker": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11",
+   "serverMemory": "1g"
+  },
+  "shuffleSeed": 20261202,
+  "runs": [
+   {
+    "key": "mixed-closed-c64",
+    "scenario": "mixed",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 25,
+    "repetitions": 3
+   },
+   {
+    "key": "orders-write-closed-c64",
+    "scenario": "orders-write",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 15,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "mixed-open-5k",
+    "scenario": "mixed",
+    "model": "open",
+    "connections": 64,
+    "warmup": 15,
+    "duration": 30,
+    "rate": "5000",
+    "repetitions": 2
+   }
+  ]
+ }
+}

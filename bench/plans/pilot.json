@@ -1,0 +1,29 @@
+{
+  "name": "pilot",
+  "description": "Pilot on one machine: validates warm-up length, run-to-run stability, metric plausibility and generator headroom for Express on 5 runtime/environment configurations.",
+  "targets": [
+    { "backend": "express", "runtime": "node24", "env": "native" },
+    { "backend": "express", "runtime": "bun", "env": "native" },
+    { "backend": "express", "runtime": "node24", "env": "docker" },
+    { "backend": "express", "runtime": "node26", "env": "docker" },
+    { "backend": "express", "runtime": "bun", "env": "docker" }
+  ],
+  "contractTests": true,
+  "coldStarts": 10,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": { "workers": 4, "timeoutSeconds": 30 },
+  "docker": { "serverCpus": "2-3", "loadgenCpus": "6-11", "serverMemory": "1g" },
+  "shuffleSeed": 20261130,
+  "runs": [
+    { "key": "warmup-check", "scenario": "mixed", "model": "closed", "connections": 64, "warmup": 0, "duration": 90, "repetitions": 1 },
+    { "key": "mixed-closed-c64", "scenario": "mixed", "model": "closed", "connections": 64, "warmup": 20, "duration": 30, "repetitions": 5 },
+    { "key": "health-closed-c64", "scenario": "health", "model": "closed", "connections": 64, "warmup": 10, "duration": 15, "repetitions": 2 },
+    { "key": "auth-closed-c64", "scenario": "auth-me", "model": "closed", "connections": 64, "warmup": 10, "duration": 15, "repetitions": 2 },
+    { "key": "catalog-closed-c64", "scenario": "catalog", "model": "closed", "connections": 64, "warmup": 10, "duration": 15, "repetitions": 2 },
+    { "key": "orders-read-closed-c64", "scenario": "orders-read", "model": "closed", "connections": 64, "warmup": 10, "duration": 15, "repetitions": 2 },
+    { "key": "orders-write-closed-c64", "scenario": "orders-write", "model": "closed", "connections": 64, "warmup": 10, "duration": 15, "repetitions": 2 },
+    { "key": "mixed-open-10k", "scenario": "mixed", "model": "open", "connections": 64, "warmup": 10, "duration": 30, "rate": "10000", "repetitions": 3 },
+    { "key": "mixed-open-85pct", "scenario": "mixed", "model": "open", "connections": 64, "warmup": 10, "duration": 30, "rate": "85%", "rateBase": "mixed-closed-c64", "repetitions": 2 }
+  ]
+}

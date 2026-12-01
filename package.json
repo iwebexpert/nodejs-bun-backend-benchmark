@@ -1,0 +1,27 @@
+{
+  "name": "nodejs-bun-backend-benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible engineering benchmark of TypeScript backend frameworks on Node.js and Bun",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "tsc -b shared backend-bun-serve backend-elysia backend-express backend-fastify backend-h3 backend-hono backend-nestjs-express backend-nestjs-fastify backend-nestjs-node backend-node-http backend-ultimate-express backend-uwebsockets",
+    "clean": "rm -rf shared/dist backend-*/dist shared/tsconfig.tsbuildinfo",
+    "typecheck": "tsc -b shared backend-bun-serve backend-elysia backend-express backend-fastify backend-h3 backend-hono backend-nestjs-express backend-nestjs-fastify backend-nestjs-node backend-node-http backend-ultimate-express backend-uwebsockets && tsc -p bench",
+    "test:unit": "node --test 'shared/test/*.test.ts'",
+    "test:contract": "node --test --test-concurrency=1 'bench/src/contract/*.test.ts'",
+    "loadgen": "node bench/src/loadgen/cli.ts",
+    "bench": "node bench/src/harness/run.ts",
+    "report": "node bench/src/report/summarize.ts",
+    "metrics:static": "node bench/src/metrics/static.ts",
+    "test:equivalence": "node bench/src/equivalence/check.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
+  }
+}

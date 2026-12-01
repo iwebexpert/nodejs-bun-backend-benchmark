@@ -1,0 +1,19 @@
+{
+  "name": "backend-node-http",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order Lab API on the native node:http module (no framework)",
+  "type": "module",
+  "main": "dist/server.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js",
+    "start:bun": "bun dist/server.js"
+  },
+  "dependencies": {
+    "@nbb/shared": "workspace:*"
+  }
+}

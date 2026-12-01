@@ -1,0 +1,13 @@
+packages:
+  - shared
+  - bench
+  - backend-*
+
+# Exact versions only: every implementation must run on identical dependency versions.
+savePrefix: ''
+
+# Required by ultimate-express, which depends on uWebSockets.js through a GitHub URL (uWS.js is not
+# published to npm). pnpm 11+ blocks git-hosted transitive dependencies by default and offers no
+# per-package allowlist. The only exotic source in this workspace is the official
+# uNetworking/uWebSockets.js repository at pinned tags; the lockfile records the exact commits.
+blockExoticSubdeps: false

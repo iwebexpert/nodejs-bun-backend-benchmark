@@ -1,0 +1,64 @@
+{
+  "name": "ryzen-full-native",
+  "description": "TEMPLATE for AMD Ryzen 7 H 255 (8 cores / 16 threads) on Linux. Verify the topology with `lscpu -e=CPU,CORE` and adjust: the server gets two physical cores (their SMT siblings stay idle), the load generator four physical cores (8 threads), the OS and harness keep core 0-1. Secondary 'developer workstation' study on the host OS (Express, Hono and the three NestJS adapters on Node.js 24 and Bun). On macOS the loopback path caps a single-process server at ≈ 47k req/s, so light-endpoint scenarios are excluded. ≈ 6 min per target.",
+  "targets": [
+    "native-study"
+  ],
+  "contractTests": true,
+  "coldStarts": 10,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "4-7,12-15",
+    "serverMemory": "1g"
+  },
+  "shuffleSeed": 20261202,
+  "runs": [
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 20,
+      "duration": 25,
+      "repetitions": 3
+    },
+    {
+      "key": "health-closed-c64",
+      "scenario": "health",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 15,
+      "duration": 20,
+      "repetitions": 1
+    },
+    {
+      "key": "orders-write-closed-c64",
+      "scenario": "orders-write",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 15,
+      "duration": 15,
+      "repetitions": 1
+    },
+    {
+      "key": "mixed-open-5k",
+      "scenario": "mixed",
+      "model": "open",
+      "connections": 64,
+      "warmup": 10,
+      "duration": 30,
+      "rate": "5000",
+      "repetitions": 2
+    }
+  ],
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "4-7,12-15"
+  }
+}
