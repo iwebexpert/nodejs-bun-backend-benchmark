@@ -1,0 +1,190 @@
+{
+ "id": "cpuprof-orders-write-h3@node24-native",
+ "kind": "cpu-prof",
+ "target": "h3@node24-native",
+ "scenario": "orders-write",
+ "rate": 3000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime.",
+ "finishedAt": "2026-12-02T06:04:01.759Z",
+ "throughput": 3000.05,
+ "errors": 0,
+ "latencyMs": {
+  "count": 60001,
+  "mean": 0.233,
+  "stdev": 0.565,
+  "min": 0.11,
+  "p50": 0.155,
+  "p90": 0.18,
+  "p95": 0.211,
+  "p99": 3.685,
+  "p999": 6.471,
+  "max": 10.439
+ },
+ "profile": {
+  "sampledMs": 31195,
+  "busyMs": 9698,
+  "idlePercentOfSampled": 68.9,
+  "byCategory": [
+   {
+    "name": "node-core",
+    "percentOfBusy": 39
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 26.6
+   },
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 10.8
+   },
+   {
+    "name": "h3",
+    "percentOfBusy": 9.6
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 5.1
+   },
+   {
+    "name": "srvx",
+    "percentOfBusy": 4.1
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 3.8
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 0.7
+   },
+   {
+    "name": "rou3",
+    "percentOfBusy": 0.4
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "writev :0",
+    "percentOfBusy": 14.1
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 5.5
+   },
+   {
+    "fn": "Hmac node:internal/crypto/hash:215",
+    "percentOfBusy": 5.1
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 5.1
+   },
+   {
+    "fn": "prepareResponseBody h3/dist/response.mjs:411",
+    "percentOfBusy": 3.9
+   },
+   {
+    "fn": "digest node:internal/crypto/hash:234",
+    "percentOfBusy": 3.6
+   },
+   {
+    "fn": "decodeSegment shared/dist/auth.js:63",
+    "percentOfBusy": 3.5
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 3.5
+   },
+   {
+    "fn": "readBody h3/dist/h3.mjs:220",
+    "percentOfBusy": 2.8
+   },
+   {
+    "fn": "newReadableStreamFromStreamReadable node:internal/webstreams/adapters:533",
+    "percentOfBusy": 2.4
+   },
+   {
+    "fn": "runMicrotasks :0",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "#storeCreatedOrder shared/dist/service.js:235",
+    "percentOfBusy": 1.5
+   },
+   {
+    "fn": "inst._zod.run zod/v4/core/schemas.js:97",
+    "percentOfBusy": 1.5
+   },
+   {
+    "fn": "__name node:internal/deps/undici/undici:4",
+    "percentOfBusy": 1.3
+   },
+   {
+    "fn": "_addHeaderLine node:_http_incoming:453",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "writevGeneric node:internal/stream_base_commons:72",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "base64urlWrite :0",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "onData node:internal/webstreams/adapters:614",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "verify shared/dist/auth.js:26",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "set TextDecoder :0",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "eos node:internal/streams/end-of-stream:111",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "runChecks zod/v4/core/schemas.js:34",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "_addListener node:events:545",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "parserOnHeadersComplete node:_http_common:77",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "get srvx/dist/body-limit.mjs:12",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "parserOnIncoming node:_http_server:1167",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "update node:internal/crypto/hash:186",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "webidl.converters.ByteString node:internal/deps/undici/undici:5273",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "ReadableStream node:internal/webstreams/readablestream:254",
+    "percentOfBusy": 0.5
+   }
+  ]
+ }
+}

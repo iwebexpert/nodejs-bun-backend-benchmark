@@ -1,0 +1,15 @@
+
+===== 2026-12-01T21:44:24.969Z node bench/src/harness/run.ts --plan bench/plans/amd/calibration.json --out results/2026-12-02-amd-ryzen/calibration --resume --skip-build --image-lock results/2026-12-02-amd-ryzen/images/images.lock.json
+[  0m00s] plan "amd-calibration": 4 target(s), 2 run type(s); estimated 4 min
+[  0m00s] results → results/2026-12-02-amd-ryzen/calibration
+[  0m00s] images verified against results/2026-12-02-amd-ryzen/images/images.lock.json (3)
+[  0m32s] health-closed-c64      bun-serve@bun-native     rep 1: 104351 req/s  p50 0.53 ms  p99 1.56 ms  cpu 9.6 µs/req  (1.00 cores)  rss 66 MiB  err 0.00%  genELU 0.58
+[  1m03s] mixed-closed-c64       bun-serve@bun-native     rep 1:  27344 req/s  p50 2.13 ms  p99 5.57 ms  cpu 37.1 µs/req  (1.01 cores)  rss 91 MiB  err 0.00%  genELU 0.19
+[  1m35s] health-closed-c64      uwebsockets@node24-docker rep 1: 104195 req/s  p50 0.53 ms  p99 1.44 ms  cpu 9.4 µs/req  (0.98 cores)  rss 84 MiB  err 0.00%  genELU 0.64
+[  2m08s] mixed-closed-c64       uwebsockets@node24-docker rep 1:  25455 req/s  p50 2.38 ms  p99 5.92 ms  cpu 39.5 µs/req  (1.01 cores)  rss 118 MiB  err 0.00%  genELU 0.21
+[  2m39s] health-closed-c64      uwebsockets@node24-native rep 1: 126417 req/s  p50 0.43 ms  p99 1.14 ms  cpu 7.8 µs/req  (0.98 cores)  rss 85 MiB  err 0.00%  genELU 0.68
+[  3m10s] mixed-closed-c64       uwebsockets@node24-native rep 1:  28441 req/s  p50 2.09 ms  p99 5.33 ms  cpu 35.6 µs/req  (1.01 cores)  rss 199 MiB  err 0.00%  genELU 0.20
+[  3m43s] health-closed-c64      bun-serve@bun-docker     rep 1:  88145 req/s  p50 0.61 ms  p99 2.10 ms  cpu 11.5 µs/req  (1.01 cores)  rss 59 MiB  err 0.00%  genELU 0.54
+[  4m15s] mixed-closed-c64       bun-serve@bun-docker     rep 1:  24699 req/s  p50 2.40 ms  p99 6.40 ms  cpu 41.1 µs/req  (1.02 cores)  rss 79 MiB  err 0.00%  genELU 0.21
+[  4m15s] done. summary → results/2026-12-02-amd-ryzen/calibration/summary.md
+===== exit 0

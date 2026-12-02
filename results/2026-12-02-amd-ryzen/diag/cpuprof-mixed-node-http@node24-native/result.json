@@ -1,0 +1,178 @@
+{
+ "id": "cpuprof-mixed-node-http@node24-native",
+ "kind": "cpu-prof",
+ "target": "node-http@node24-native",
+ "scenario": "mixed",
+ "rate": 5000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?",
+ "finishedAt": "2026-12-02T06:07:11.845Z",
+ "throughput": 5000,
+ "errors": 0,
+ "latencyMs": {
+  "count": 100000,
+  "mean": 0.147,
+  "stdev": 0.19,
+  "min": 0.041,
+  "p50": 0.101,
+  "p90": 0.163,
+  "p95": 0.496,
+  "p99": 1.022,
+  "p999": 1.691,
+  "max": 6.131
+ },
+ "profile": {
+  "sampledMs": 31338,
+  "busyMs": 10058,
+  "idlePercentOfSampled": 67.9,
+  "byCategory": [
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 25.5
+   },
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 24.9
+   },
+   {
+    "name": "node-core",
+    "percentOfBusy": 23
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 20.5
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 4.5
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 1.7
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "writeUtf8String :0",
+    "percentOfBusy": 17.6
+   },
+   {
+    "fn": "getAdminStats shared/dist/service.js:204",
+    "percentOfBusy": 12.1
+   },
+   {
+    "fn": "writeJson backend-node-http/dist/http.js:72",
+    "percentOfBusy": 10.2
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 4.6
+   },
+   {
+    "fn": "Hmac node:internal/crypto/hash:215",
+    "percentOfBusy": 4
+   },
+   {
+    "fn": "(anonymous) backend-node-http/dist/routes.js:13",
+    "percentOfBusy": 3.9
+   },
+   {
+    "fn": "listProducts shared/dist/service.js:80",
+    "percentOfBusy": 3
+   },
+   {
+    "fn": "decodeSegment shared/dist/auth.js:63",
+    "percentOfBusy": 2.4
+   },
+   {
+    "fn": "digest node:internal/crypto/hash:234",
+    "percentOfBusy": 2.2
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "(anonymous) backend-node-http/dist/app.js:6",
+    "percentOfBusy": 1.6
+   },
+   {
+    "fn": "listOrders shared/dist/service.js:109",
+    "percentOfBusy": 1.5
+   },
+   {
+    "fn": "_storeHeader node:_http_outgoing:456",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "match backend-node-http/dist/router.js:7",
+    "percentOfBusy": 1.3
+   },
+   {
+    "fn": "parseTarget backend-node-http/dist/http.js:4",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "_addHeaderLine node:_http_incoming:453",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "(anonymous) shared/dist/service.js:220",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "AppError shared/dist/errors.js:9",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "readJsonBody backend-node-http/dist/http.js:14",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "checkInvalidHeaderChar node:_http_common:281",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "parserOnIncoming node:_http_server:1167",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "inst._zod.run zod/v4/core/schemas.js:97",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "parserOnHeadersComplete node:_http_common:77",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "base64urlWrite :0",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "resOnFinish node:_http_server:1096",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "writeHead node:_http_server:408",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "inst._zod.parse zod/v4/core/schemas.js:1199",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "verify shared/dist/auth.js:26",
+    "percentOfBusy": 0.6
+   }
+  ]
+ }
+}

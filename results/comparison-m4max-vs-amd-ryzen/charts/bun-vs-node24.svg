@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="437" viewBox="0 0 900 437" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Bun vs. Node.js 24 on identical code (Docker, mixed workload)">
+<title>Bun vs. Node.js 24 on identical code (Docker, mixed workload)</title>
+<style>.num{font-variant-numeric:tabular-nums}.bg{fill:#ffffff;stroke:rgba(11,11,11,0.14)}.band{fill:#f6f6f6}.ink{fill:#191919}.ink2{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.ring{stroke:#ffffff}.conn{stroke:#666666}.f-platformA{fill:#6a4ce2}.s-platformA{stroke:#6a4ce2}.f-platformB{fill:#ec4647}.s-platformB{stroke:#ec4647}@media (prefers-color-scheme:dark){.bg{fill:#191919;stroke:rgba(255,255,255,0.14)}.band{fill:#202020}.ink{fill:#efefef}.ink2{fill:#9c9c9c}.grid{stroke:#303030}.axis{stroke:#474747}.ring{stroke:#191919}.conn{stroke:#9c9c9c}.f-platformA{fill:#9887ef}.s-platformA{stroke:#9887ef}.f-platformB{fill:#eb6263}.s-platformB{stroke:#eb6263}}</style>
+<rect class="bg" x="0.5" y="0.5" width="899" height="436" rx="12" fill="#ffffff" stroke="rgba(11,11,11,0.14)"/>
+<text x="24" y="34" font-size="17" font-weight="600" class="ink" fill="#191919">Bun vs. Node.js 24 on identical code (Docker, mixed workload)</text>
+<text x="24" y="56" font-size="12.5" class="ink2" fill="#666666">Throughput ratio Bun / Node.js 24 for the same implementation and the same compiled JavaScript; above ×1.00 Bun is faster. Rows are</text>
+<text x="24" y="73" font-size="12.5" class="ink2" fill="#666666">sorted by the mean of both platforms.</text>
+<circle cx="29" cy="94" r="5" class="f-platformA" fill="#6a4ce2"/>
+<text x="39" y="98" font-size="12.5" class="ink" fill="#191919">Apple M4 Max</text>
+<path d="M147.6,87.5L154.1,94L147.6,100.5L141.1,94Z" class="f-platformB" fill="#ec4647"/>
+<text x="157.6" y="98" font-size="12.5" class="ink" fill="#191919">AMD Ryzen 7 H 255 (KVM)</text>
+<rect x="16" y="162" width="868" height="24" class="band" fill="#f6f6f6"/>
+<rect x="16" y="210" width="868" height="24" class="band" fill="#f6f6f6"/>
+<rect x="16" y="258" width="868" height="24" class="band" fill="#f6f6f6"/>
+<rect x="16" y="306" width="868" height="24" class="band" fill="#f6f6f6"/>
+<line x1="200.1" y1="134" x2="200.1" y2="356" class="grid" stroke="#e7e7e7"/>
+<text x="200.1" y="372" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">×1.0</text>
+<line x1="313.5" y1="134" x2="313.5" y2="356" class="grid" stroke="#e7e7e7"/>
+<text x="313.5" y="372" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">×1.2</text>
+<line x1="426.9" y1="134" x2="426.9" y2="356" class="grid" stroke="#e7e7e7"/>
+<text x="426.9" y="372" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">×1.4</text>
+<line x1="540.3" y1="134" x2="540.3" y2="356" class="grid" stroke="#e7e7e7"/>
+<text x="540.3" y="372" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">×1.6</text>
+<line x1="653.7" y1="134" x2="653.7" y2="356" class="grid" stroke="#e7e7e7"/>
+<text x="653.7" y="372" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">×1.8</text>
+<line x1="200.1" y1="134" x2="200.1" y2="356" class="axis" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="200.1" y="128" font-size="11" text-anchor="middle" class="ink2" fill="#666666">parity ×1.00</text>
+<circle cx="720.3" cy="125" r="4" class="f-platformA" fill="#6a4ce2"/>
+<text x="772.3" y="129" font-size="11.5" text-anchor="end" class="ink2" fill="#666666">M4 Max</text>
+<path d="M794.3,119.8L799.5,125L794.3,130.2L789.1,125Z" class="f-platformB" fill="#ec4647"/>
+<text x="872" y="129" font-size="11.5" text-anchor="end" class="ink2" fill="#666666">Ryzen (KVM)</text>
+<text x="24" y="154.5" font-size="12.5" class="ink" fill="#191919">Hono</text>
+<line x1="566.6" y1="150" x2="632.9" y2="150" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="566.6" cy="150" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>Hono — Apple M4 Max: ×1.65</title></circle>
+<path d="M632.9,143.5L639.4,150L632.9,156.5L626.4,150Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>Hono — AMD Ryzen 7 H 255 (KVM): ×1.76</title></path>
+<text x="772.3" y="154" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.65</text>
+<text x="872" y="154" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.76</text>
+<text x="24" y="178.5" font-size="12.5" class="ink" fill="#191919">Elysia</text>
+<line x1="535" y1="174" x2="632.1" y2="174" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="535" cy="174" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>Elysia — Apple M4 Max: ×1.59</title></circle>
+<path d="M632.1,167.5L638.6,174L632.1,180.5L625.6,174Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>Elysia — AMD Ryzen 7 H 255 (KVM): ×1.76</title></path>
+<text x="772.3" y="178" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.59</text>
+<text x="872" y="178" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.76</text>
+<text x="24" y="202.5" font-size="12.5" class="ink" fill="#191919">h3</text>
+<line x1="383.4" y1="198" x2="421.4" y2="198" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="383.4" cy="198" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>h3 — Apple M4 Max: ×1.32</title></circle>
+<path d="M421.4,191.5L427.9,198L421.4,204.5L414.9,198Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>h3 — AMD Ryzen 7 H 255 (KVM): ×1.39</title></path>
+<text x="772.3" y="202" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.32</text>
+<text x="872" y="202" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.39</text>
+<text x="24" y="226.5" font-size="12.5" class="ink" fill="#191919">NestJS + NodeAdapter</text>
+<line x1="376.9" y1="222" x2="352.7" y2="222" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="376.9" cy="222" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>NestJS + NodeAdapter — Apple M4 Max: ×1.31</title></circle>
+<path d="M352.7,215.5L359.2,222L352.7,228.5L346.2,222Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>NestJS + NodeAdapter — AMD Ryzen 7 H 255 (KVM): ×1.27</title></path>
+<text x="772.3" y="226" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.31</text>
+<text x="872" y="226" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.27</text>
+<text x="24" y="250.5" font-size="12.5" class="ink" fill="#191919">NestJS + Express</text>
+<line x1="381" y1="246" x2="334.5" y2="246" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="381" cy="246" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>NestJS + Express — Apple M4 Max: ×1.32</title></circle>
+<path d="M334.5,239.5L341,246L334.5,252.5L328,246Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>NestJS + Express — AMD Ryzen 7 H 255 (KVM): ×1.24</title></path>
+<text x="772.3" y="250" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.32</text>
+<text x="872" y="250" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.24</text>
+<text x="24" y="274.5" font-size="12.5" class="ink" fill="#191919">Express</text>
+<line x1="372.5" y1="270" x2="332.1" y2="270" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="372.5" cy="270" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>Express — Apple M4 Max: ×1.30</title></circle>
+<path d="M332.1,263.5L338.6,270L332.1,276.5L325.6,270Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>Express — AMD Ryzen 7 H 255 (KVM): ×1.23</title></path>
+<text x="772.3" y="274" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.30</text>
+<text x="872" y="274" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.23</text>
+<text x="24" y="298.5" font-size="12.5" class="ink" fill="#191919">NestJS + Fastify</text>
+<line x1="357.5" y1="294" x2="331" y2="294" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="357.5" cy="294" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>NestJS + Fastify — Apple M4 Max: ×1.28</title></circle>
+<path d="M331,287.5L337.5,294L331,300.5L324.5,294Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>NestJS + Fastify — AMD Ryzen 7 H 255 (KVM): ×1.23</title></path>
+<text x="772.3" y="298" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.28</text>
+<text x="872" y="298" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.23</text>
+<text x="24" y="322.5" font-size="12.5" class="ink" fill="#191919">node:http</text>
+<line x1="339.2" y1="318" x2="321.9" y2="318" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="339.2" cy="318" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>node:http — Apple M4 Max: ×1.25</title></circle>
+<path d="M321.9,311.5L328.4,318L321.9,324.5L315.4,318Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>node:http — AMD Ryzen 7 H 255 (KVM): ×1.21</title></path>
+<text x="772.3" y="322" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.25</text>
+<text x="872" y="322" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.21</text>
+<text x="24" y="346.5" font-size="12.5" class="ink" fill="#191919">Fastify</text>
+<line x1="325.1" y1="342" x2="295.6" y2="342" class="conn" stroke="#666666" stroke-width="2" stroke-opacity="0.45"/>
+<circle cx="325.1" cy="342" r="5" class="f-platformA ring" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"><title>Fastify — Apple M4 Max: ×1.22</title></circle>
+<path d="M295.6,335.5L302.1,342L295.6,348.5L289.1,342Z" class="f-platformB ring" fill="#ec4647" stroke="#ffffff" stroke-width="2"><title>Fastify — AMD Ryzen 7 H 255 (KVM): ×1.17</title></path>
+<text x="772.3" y="346" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.22</text>
+<text x="872" y="346" font-size="12" text-anchor="end" class="ink num" fill="#191919">×1.17</text>
+<text x="416.5" y="392" font-size="11.5" text-anchor="middle" class="ink2" fill="#666666">throughput ratio Bun / Node.js 24</text>
+<text x="24" y="416" font-size="11" class="ink2" fill="#666666">Data: docker/summary.json of results/2026-12-01-m4max and results/2026-12-02-amd-ryzen; chart generated by bench/src/report/compare.ts.</text>
+</svg>

@@ -1,0 +1,4 @@
+vCPU pinning: NOT applied - the Proxmox host was not reachable from the workstation (no SSH access); guest vCPU threads float over the host threads.
+Host CPU policy (boost, governor, EPP, SMT, mitigations): unchanged and not monitored, by decision of the operator.
+Other guests: stopped by the operator for the night (as planned); verified indirectly by guest steal (preflight + per run).
+Plan adjustment before start: Docker mixed x4 (planned x5), open 5000 req/s x1 in Docker and native (planned x2), load curves 4 targets x 3 levels (planned 6 x 4), budget 10.5 h - to leave time for the analysis by 11:00-11:40 MSK.

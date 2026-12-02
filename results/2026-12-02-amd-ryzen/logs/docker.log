@@ -1,0 +1,487 @@
+
+===== 2026-12-01T21:50:56.178Z node bench/src/harness/run.ts --plan bench/plans/amd/full-docker.json --out results/2026-12-02-amd-ryzen/docker --resume --skip-build --image-lock results/2026-12-02-amd-ryzen/images/images.lock.json
+[  0m00s] plan "amd-full-docker": 32 target(s), 8 run type(s); estimated 352 min
+[  0m00s] results → results/2026-12-02-amd-ryzen/docker
+[  0m01s] images verified against results/2026-12-02-amd-ryzen/images/images.lock.json (33)
+[  0m05s] contract node-http@node24-docker: PASS 74/74 in 962 ms
+[  0m07s] equivalence node-http@node24-docker: PASS 4038/4038 responses identical
+[  0m09s] contract node-http@node26-docker: PASS 74/74 in 958 ms
+[  0m11s] equivalence node-http@node26-docker: PASS 4038/4038 responses identical
+[  0m13s] contract node-http@bun-docker: PASS 74/74 in 965 ms
+[  0m15s] equivalence node-http@bun-docker: PASS 4038/4038 responses identical
+[  0m16s] contract bun-serve@bun-docker: PASS 74/74 in 956 ms
+[  0m18s] equivalence bun-serve@bun-docker: PASS 4038/4038 responses identical
+[  0m20s] contract express@node24-docker: PASS 74/74 in 972 ms
+[  0m22s] equivalence express@node24-docker: PASS 4038/4038 responses identical
+[  0m23s] contract express@node26-docker: PASS 74/74 in 984 ms
+[  0m25s] equivalence express@node26-docker: PASS 4038/4038 responses identical
+[  0m27s] contract express@bun-docker: PASS 74/74 in 988 ms
+[  0m29s] equivalence express@bun-docker: PASS 4038/4038 responses identical
+[  0m31s] contract fastify@node24-docker: PASS 74/74 in 982 ms
+[  0m33s] equivalence fastify@node24-docker: PASS 4038/4038 responses identical
+[  0m35s] contract fastify@node26-docker: PASS 74/74 in 975 ms
+[  0m37s] equivalence fastify@node26-docker: PASS 4038/4038 responses identical
+[  0m38s] contract fastify@bun-docker: PASS 74/74 in 993 ms
+[  0m40s] equivalence fastify@bun-docker: PASS 4038/4038 responses identical
+[  0m42s] contract hono@node24-docker: PASS 74/74 in 980 ms
+[  0m44s] equivalence hono@node24-docker: PASS 4038/4038 responses identical
+[  0m46s] contract hono@node26-docker: PASS 74/74 in 994 ms
+[  0m48s] equivalence hono@node26-docker: PASS 4038/4038 responses identical
+[  0m50s] contract hono@bun-docker: PASS 74/74 in 992 ms
+[  0m51s] equivalence hono@bun-docker: PASS 4038/4038 responses identical
+[  0m53s] contract elysia@node24-docker: PASS 74/74 in 990 ms
+[  0m55s] equivalence elysia@node24-docker: PASS 4038/4038 responses identical
+[  0m57s] contract elysia@node26-docker: PASS 74/74 in 981 ms
+[  0m59s] equivalence elysia@node26-docker: PASS 4038/4038 responses identical
+[  1m01s] contract elysia@bun-docker: PASS 74/74 in 960 ms
+[  1m03s] equivalence elysia@bun-docker: PASS 4038/4038 responses identical
+[  1m04s] contract h3@node24-docker: PASS 74/74 in 972 ms
+[  1m06s] equivalence h3@node24-docker: PASS 4038/4038 responses identical
+[  1m08s] contract h3@node26-docker: PASS 74/74 in 980 ms
+[  1m10s] equivalence h3@node26-docker: PASS 4038/4038 responses identical
+[  1m12s] contract h3@bun-docker: PASS 74/74 in 971 ms
+[  1m14s] equivalence h3@bun-docker: PASS 4038/4038 responses identical
+[  1m16s] contract nestjs-express@node24-docker: PASS 74/74 in 987 ms
+[  1m18s] equivalence nestjs-express@node24-docker: PASS 4038/4038 responses identical
+[  1m20s] contract nestjs-express@node26-docker: PASS 74/74 in 977 ms
+[  1m22s] equivalence nestjs-express@node26-docker: PASS 4038/4038 responses identical
+[  1m24s] contract nestjs-express@bun-docker: PASS 74/74 in 1000 ms
+[  1m26s] equivalence nestjs-express@bun-docker: PASS 4038/4038 responses identical
+[  1m28s] contract nestjs-fastify@node24-docker: PASS 74/74 in 1006 ms
+[  1m31s] equivalence nestjs-fastify@node24-docker: PASS 4038/4038 responses identical
+[  1m33s] contract nestjs-fastify@node26-docker: PASS 74/74 in 988 ms
+[  1m35s] equivalence nestjs-fastify@node26-docker: PASS 4038/4038 responses identical
+[  1m37s] contract nestjs-fastify@bun-docker: PASS 74/74 in 1000 ms
+[  1m39s] equivalence nestjs-fastify@bun-docker: PASS 4038/4038 responses identical
+[  1m41s] contract nestjs-node@node24-docker: PASS 74/74 in 990 ms
+[  1m43s] equivalence nestjs-node@node24-docker: PASS 4038/4038 responses identical
+[  1m45s] contract nestjs-node@node26-docker: PASS 74/74 in 979 ms
+[  1m48s] equivalence nestjs-node@node26-docker: PASS 4038/4038 responses identical
+[  1m49s] contract nestjs-node@bun-docker: PASS 74/74 in 983 ms
+[  1m51s] equivalence nestjs-node@bun-docker: PASS 4038/4038 responses identical
+[  1m53s] contract ultimate-express@node24-docker: PASS 74/74 in 973 ms
+[  1m55s] equivalence ultimate-express@node24-docker: PASS 4038/4038 responses identical
+[  1m57s] contract ultimate-express@node26-docker: PASS 74/74 in 964 ms
+[  1m59s] equivalence ultimate-express@node26-docker: PASS 4038/4038 responses identical
+[  2m00s] contract uwebsockets@node24-docker: PASS 74/74 in 969 ms
+[  2m02s] equivalence uwebsockets@node24-docker: PASS 4038/4038 responses identical
+[  2m04s] contract uwebsockets@node26-docker: PASS 74/74 in 964 ms
+[  2m06s] equivalence uwebsockets@node26-docker: PASS 4038/4038 responses identical
+[  2m19s] coldstart node-http@node24-docker: wall 278 ms, in-process 107 ms, idle RSS 87.6 MiB
+[  2m33s] coldstart node-http@node26-docker: wall 272 ms, in-process 107 ms, idle RSS 88.8 MiB
+[  2m46s] coldstart node-http@bun-docker: wall 228 ms, in-process 57 ms, idle RSS 55.1 MiB
+[  3m00s] coldstart bun-serve@bun-docker: wall 217 ms, in-process 49 ms, idle RSS 52.0 MiB
+[  3m14s] coldstart express@node24-docker: wall 335 ms, in-process 159 ms, idle RSS 96.5 MiB
+[  3m28s] coldstart express@node26-docker: wall 319 ms, in-process 154 ms, idle RSS 97.1 MiB
+[  3m41s] coldstart express@bun-docker: wall 281 ms, in-process 111 ms, idle RSS 64.0 MiB
+[  3m55s] coldstart fastify@node24-docker: wall 353 ms, in-process 180 ms, idle RSS 95.1 MiB
+[  4m09s] coldstart fastify@node26-docker: wall 348 ms, in-process 175 ms, idle RSS 95.0 MiB
+[  4m23s] coldstart fastify@bun-docker: wall 325 ms, in-process 152 ms, idle RSS 67.6 MiB
+[  4m37s] coldstart hono@node24-docker: wall 301 ms, in-process 127 ms, idle RSS 92.2 MiB
+[  4m50s] coldstart hono@node26-docker: wall 300 ms, in-process 127 ms, idle RSS 94.1 MiB
+[  5m04s] coldstart hono@bun-docker: wall 217 ms, in-process 52 ms, idle RSS 53.4 MiB
+[  5m18s] coldstart elysia@node24-docker: wall 369 ms, in-process 199 ms, idle RSS 100.4 MiB
+[  5m32s] coldstart elysia@node26-docker: wall 377 ms, in-process 199 ms, idle RSS 98.6 MiB
+[  5m45s] coldstart elysia@bun-docker: wall 257 ms, in-process 80 ms, idle RSS 59.3 MiB
+[  5m59s] coldstart h3@node24-docker: wall 288 ms, in-process 119 ms, idle RSS 88.7 MiB
+[  6m13s] coldstart h3@node26-docker: wall 293 ms, in-process 122 ms, idle RSS 89.7 MiB
+[  6m26s] coldstart h3@bun-docker: wall 233 ms, in-process 57 ms, idle RSS 54.5 MiB
+[  6m41s] coldstart nestjs-express@node24-docker: wall 517 ms, in-process 343 ms, idle RSS 116.5 MiB
+[  6m56s] coldstart nestjs-express@node26-docker: wall 516 ms, in-process 334 ms, idle RSS 113.7 MiB
+[  7m10s] coldstart nestjs-express@bun-docker: wall 381 ms, in-process 207 ms, idle RSS 83.2 MiB
+[  7m25s] coldstart nestjs-fastify@node24-docker: wall 540 ms, in-process 365 ms, idle RSS 119.8 MiB
+[  7m39s] coldstart nestjs-fastify@node26-docker: wall 530 ms, in-process 363 ms, idle RSS 116.8 MiB
+[  7m54s] coldstart nestjs-fastify@bun-docker: wall 419 ms, in-process 244 ms, idle RSS 85.5 MiB
+[  8m09s] coldstart nestjs-node@node24-docker: wall 519 ms, in-process 346 ms, idle RSS 117.5 MiB
+[  8m23s] coldstart nestjs-node@node26-docker: wall 505 ms, in-process 334 ms, idle RSS 114.9 MiB
+[  8m38s] coldstart nestjs-node@bun-docker: wall 379 ms, in-process 197 ms, idle RSS 83.1 MiB
+[  8m51s] coldstart ultimate-express@node24-docker: wall 312 ms, in-process 142 ms, idle RSS 101.7 MiB
+[  9m05s] coldstart ultimate-express@node26-docker: wall 312 ms, in-process 137 ms, idle RSS 98.2 MiB
+[  9m19s] coldstart uwebsockets@node24-docker: wall 260 ms, in-process 93 ms, idle RSS 80.6 MiB
+[  9m32s] coldstart uwebsockets@node26-docker: wall 260 ms, in-process 91 ms, idle RSS 80.1 MiB
+[ 10m40s] mixed-closed-c64       uwebsockets@node26-docker rep 1:  25274 req/s  p50 2.38 ms  p99 5.89 ms  cpu 40.1 µs/req  (1.01 cores)  rss 102 MiB  err 0.00%  genELU 0.21
+[ 11m22s] health-closed-c64      uwebsockets@node26-docker rep 1: 105755 req/s  p50 0.52 ms  p99 1.56 ms  cpu 9.3 µs/req  (0.98 cores)  rss 84 MiB  err 0.00%  genELU 0.66
+[ 12m05s] auth-closed-c64        uwebsockets@node26-docker rep 1:  63875 req/s  p50 0.88 ms  p99 2.84 ms  cpu 15.7 µs/req  (1.00 cores)  rss 88 MiB  err 0.00%  genELU 0.43
+[ 12m47s] catalog-closed-c64     uwebsockets@node26-docker rep 1:  37561 req/s  p50 1.59 ms  p99 3.60 ms  cpu 26.5 µs/req  (1.00 cores)  rss 89 MiB  err 0.00%  genELU 0.27
+[ 13m29s] orders-read-closed-c64 uwebsockets@node26-docker rep 1:  51122 req/s  p50 1.13 ms  p99 2.83 ms  cpu 19.6 µs/req  (1.00 cores)  rss 92 MiB  err 0.00%  genELU 0.35
+[ 14m11s] orders-write-closed-c64 uwebsockets@node26-docker rep 1:  31808 req/s  p50 1.80 ms  p99 4.53 ms  cpu 33.8 µs/req  (1.08 cores)  rss 103 MiB  err 0.00%  genELU 0.26
+[ 15m19s] mixed-closed-c64       h3@bun-docker            rep 1:  17516 req/s  p50 3.41 ms  p99 7.63 ms  cpu 57.9 µs/req  (1.01 cores)  rss 79 MiB  err 0.00%  genELU 0.16
+[ 16m01s] health-closed-c64      h3@bun-docker            rep 1:  76181 req/s  p50 0.72 ms  p99 2.42 ms  cpu 13.3 µs/req  (1.01 cores)  rss 65 MiB  err 0.00%  genELU 0.47
+[ 16m43s] auth-closed-c64        h3@bun-docker            rep 1:  54649 req/s  p50 1.00 ms  p99 3.23 ms  cpu 18.5 µs/req  (1.01 cores)  rss 66 MiB  err 0.00%  genELU 0.35
+[ 17m26s] catalog-closed-c64     h3@bun-docker            rep 1:  28989 req/s  p50 2.04 ms  p99 4.73 ms  cpu 34.6 µs/req  (1.00 cores)  rss 67 MiB  err 0.00%  genELU 0.22
+[ 18m08s] orders-read-closed-c64 h3@bun-docker            rep 1:  42799 req/s  p50 1.32 ms  p99 3.54 ms  cpu 23.5 µs/req  (1.01 cores)  rss 67 MiB  err 0.00%  genELU 0.29
+[ 18m50s] orders-write-closed-c64 h3@bun-docker            rep 1:  15276 req/s  p50 3.95 ms  p99 7.98 ms  cpu 68.5 µs/req  (1.05 cores)  rss 72 MiB  err 0.00%  genELU 0.16
+[ 19m58s] mixed-closed-c64       uwebsockets@node24-docker rep 1:  24887 req/s  p50 2.43 ms  p99 6.13 ms  cpu 40.4 µs/req  (1.01 cores)  rss 117 MiB  err 0.00%  genELU 0.20
+[ 20m40s] health-closed-c64      uwebsockets@node24-docker rep 1: 103840 req/s  p50 0.53 ms  p99 1.58 ms  cpu 9.5 µs/req  (0.98 cores)  rss 84 MiB  err 0.00%  genELU 0.63
+[ 21m22s] auth-closed-c64        uwebsockets@node24-docker rep 1:  61616 req/s  p50 0.92 ms  p99 2.97 ms  cpu 16.2 µs/req  (1.00 cores)  rss 87 MiB  err 0.00%  genELU 0.41
+[ 22m04s] catalog-closed-c64     uwebsockets@node24-docker rep 1:  35437 req/s  p50 1.69 ms  p99 4.05 ms  cpu 28.1 µs/req  (0.99 cores)  rss 89 MiB  err 0.00%  genELU 0.26
+[ 22m47s] orders-read-closed-c64 uwebsockets@node24-docker rep 1:  48608 req/s  p50 1.18 ms  p99 3.13 ms  cpu 20.6 µs/req  (1.00 cores)  rss 89 MiB  err 0.00%  genELU 0.35
+[ 23m29s] orders-write-closed-c64 uwebsockets@node24-docker rep 1:  32559 req/s  p50 1.77 ms  p99 4.50 ms  cpu 32.2 µs/req  (1.05 cores)  rss 118 MiB  err 0.00%  genELU 0.26
+[ 24m37s] mixed-closed-c64       elysia@node24-docker     rep 1:  13522 req/s  p50 4.55 ms  p99 9.41 ms  cpu 75.5 µs/req  (1.02 cores)  rss 147 MiB  err 0.00%  genELU 0.15
+[ 25m19s] health-closed-c64      elysia@node24-docker     rep 1:  55379 req/s  p50 1.03 ms  p99 3.14 ms  cpu 18.0 µs/req  (0.99 cores)  rss 123 MiB  err 0.00%  genELU 0.37
+[ 26m02s] auth-closed-c64        elysia@node24-docker     rep 1:  24894 req/s  p50 2.44 ms  p99 4.92 ms  cpu 40.1 µs/req  (1.00 cores)  rss 128 MiB  err 0.00%  genELU 0.20
+[ 26m44s] catalog-closed-c64     elysia@node24-docker     rep 1:  23724 req/s  p50 2.58 ms  p99 5.28 ms  cpu 42.0 µs/req  (1.00 cores)  rss 128 MiB  err 0.00%  genELU 0.21
+[ 27m26s] orders-read-closed-c64 elysia@node24-docker     rep 1:  19693 req/s  p50 3.07 ms  p99 6.19 ms  cpu 50.7 µs/req  (1.00 cores)  rss 131 MiB  err 0.00%  genELU 0.19
+[ 28m08s] orders-write-closed-c64 elysia@node24-docker     rep 1:  13255 req/s  p50 4.49 ms  p99 9.06 ms  cpu 78.7 µs/req  (1.04 cores)  rss 139 MiB  err 0.00%  genELU 0.15
+[ 29m16s] mixed-closed-c64       fastify@node26-docker    rep 1:  18116 req/s  p50 3.36 ms  p99 7.35 ms  cpu 56.0 µs/req  (1.01 cores)  rss 125 MiB  err 0.00%  genELU 0.17
+[ 29m59s] health-closed-c64      fastify@node26-docker    rep 1:  71782 req/s  p50 0.79 ms  p99 2.08 ms  cpu 13.9 µs/req  (1.00 cores)  rss 109 MiB  err 0.00%  genELU 0.47
+[ 30m41s] auth-closed-c64        fastify@node26-docker    rep 1:  41016 req/s  p50 1.42 ms  p99 3.98 ms  cpu 24.4 µs/req  (1.00 cores)  rss 112 MiB  err 0.00%  genELU 0.28
+[ 31m23s] catalog-closed-c64     fastify@node26-docker    rep 1:  30005 req/s  p50 2.01 ms  p99 4.45 ms  cpu 33.3 µs/req  (1.00 cores)  rss 115 MiB  err 0.00%  genELU 0.24
+[ 32m05s] orders-read-closed-c64 fastify@node26-docker    rep 1:  32148 req/s  p50 1.84 ms  p99 4.26 ms  cpu 31.1 µs/req  (1.00 cores)  rss 115 MiB  err 0.00%  genELU 0.25
+[ 32m48s] orders-write-closed-c64 fastify@node26-docker    rep 1:  18787 req/s  p50 3.12 ms  p99 6.71 ms  cpu 56.4 µs/req  (1.06 cores)  rss 126 MiB  err 0.00%  genELU 0.19
+[ 33m56s] mixed-closed-c64       elysia@node26-docker     rep 1:  13640 req/s  p50 4.46 ms  p99 9.63 ms  cpu 75.0 µs/req  (1.02 cores)  rss 130 MiB  err 0.00%  genELU 0.16
+[ 34m38s] health-closed-c64      elysia@node26-docker     rep 1:  60506 req/s  p50 0.93 ms  p99 2.89 ms  cpu 16.5 µs/req  (1.00 cores)  rss 110 MiB  err 0.00%  genELU 0.40
+[ 35m20s] auth-closed-c64        elysia@node26-docker     rep 1:  27361 req/s  p50 2.20 ms  p99 4.47 ms  cpu 36.6 µs/req  (1.00 cores)  rss 115 MiB  err 0.00%  genELU 0.21
+[ 36m02s] catalog-closed-c64     elysia@node26-docker     rep 1:  25556 req/s  p50 2.38 ms  p99 4.97 ms  cpu 39.1 µs/req  (1.00 cores)  rss 115 MiB  err 0.00%  genELU 0.22
+[ 36m45s] orders-read-closed-c64 elysia@node26-docker     rep 1:  20854 req/s  p50 2.90 ms  p99 5.88 ms  cpu 47.9 µs/req  (1.00 cores)  rss 121 MiB  err 0.00%  genELU 0.20
+[ 37m27s] orders-write-closed-c64 elysia@node26-docker     rep 1:  14257 req/s  p50 4.17 ms  p99 8.64 ms  cpu 73.5 µs/req  (1.05 cores)  rss 129 MiB  err 0.00%  genELU 0.16
+[ 38m35s] mixed-closed-c64       nestjs-express@node26-docker rep 1:  11123 req/s  p50 5.52 ms  p99 11.01 ms  cpu 91.3 µs/req  (1.02 cores)  rss 151 MiB  err 0.00%  genELU 0.13
+[ 39m17s] health-closed-c64      nestjs-express@node26-docker rep 1:  38974 req/s  p50 1.50 ms  p99 3.67 ms  cpu 25.7 µs/req  (1.00 cores)  rss 139 MiB  err 0.00%  genELU 0.26
+[ 40m00s] auth-closed-c64        nestjs-express@node26-docker rep 1:  17276 req/s  p50 3.49 ms  p99 7.16 ms  cpu 58.1 µs/req  (1.00 cores)  rss 142 MiB  err 0.00%  genELU 0.16
+[ 40m42s] catalog-closed-c64     nestjs-express@node26-docker rep 1:  17773 req/s  p50 3.44 ms  p99 6.97 ms  cpu 56.2 µs/req  (1.00 cores)  rss 134 MiB  err 0.00%  genELU 0.17
+[ 41m24s] orders-read-closed-c64 nestjs-express@node26-docker rep 1:  15041 req/s  p50 4.04 ms  p99 8.13 ms  cpu 66.6 µs/req  (1.00 cores)  rss 133 MiB  err 0.00%  genELU 0.15
+[ 42m07s] orders-write-closed-c64 nestjs-express@node26-docker rep 1:   9334 req/s  p50 6.51 ms  p99 13.10 ms  cpu 111.3 µs/req  (1.04 cores)  rss 163 MiB  err 0.00%  genELU 0.12
+[ 43m15s] mixed-closed-c64       ultimate-express@node24-docker rep 1:  15705 req/s  p50 3.86 ms  p99 8.70 ms  cpu 68.2 µs/req  (1.07 cores)  rss 140 MiB  err 0.00%  genELU 0.16
+[ 43m57s] health-closed-c64      ultimate-express@node24-docker rep 1:  56019 req/s  p50 0.82 ms  p99 5.25 ms  cpu 23.3 µs/req  (1.31 cores)  rss 131 MiB  err 0.00%  genELU 0.40
+[ 44m39s] auth-closed-c64        ultimate-express@node24-docker rep 1:  41127 req/s  p50 1.37 ms  p99 4.15 ms  cpu 25.6 µs/req  (1.05 cores)  rss 135 MiB  err 0.00%  genELU 0.31
+[ 45m21s] catalog-closed-c64     ultimate-express@node24-docker rep 1:  27674 req/s  p50 2.18 ms  p99 4.66 ms  cpu 36.5 µs/req  (1.01 cores)  rss 136 MiB  err 0.00%  genELU 0.23
+[ 46m04s] orders-read-closed-c64 ultimate-express@node24-docker rep 1:  30171 req/s  p50 1.95 ms  p99 4.55 ms  cpu 34.3 µs/req  (1.03 cores)  rss 133 MiB  err 0.00%  genELU 0.23
+[ 46m46s] orders-write-closed-c64 ultimate-express@node24-docker rep 1:  14077 req/s  p50 3.84 ms  p99 9.78 ms  cpu 84.0 µs/req  (1.18 cores)  rss 138 MiB  err 0.00%  genELU 0.16
+[ 47m54s] mixed-closed-c64       express@bun-docker       rep 1:  15738 req/s  p50 3.77 ms  p99 9.35 ms  cpu 64.0 µs/req  (1.01 cores)  rss 122 MiB  err 0.00%  genELU 0.18
+[ 48m36s] health-closed-c64      express@bun-docker       rep 1:  60145 req/s  p50 0.92 ms  p99 2.95 ms  cpu 16.6 µs/req  (1.00 cores)  rss 103 MiB  err 0.00%  genELU 0.42
+[ 49m18s] auth-closed-c64        express@bun-docker       rep 1:  42406 req/s  p50 1.32 ms  p99 3.81 ms  cpu 23.6 µs/req  (1.00 cores)  rss 110 MiB  err 0.00%  genELU 0.29
+[ 50m01s] catalog-closed-c64     express@bun-docker       rep 1:  22827 req/s  p50 2.59 ms  p99 5.76 ms  cpu 43.9 µs/req  (1.00 cores)  rss 108 MiB  err 0.00%  genELU 0.20
+[ 50m43s] orders-read-closed-c64 express@bun-docker       rep 1:  33605 req/s  p50 1.68 ms  p99 4.59 ms  cpu 29.8 µs/req  (1.00 cores)  rss 111 MiB  err 0.00%  genELU 0.26
+[ 51m25s] orders-write-closed-c64 express@bun-docker       rep 1:  16916 req/s  p50 3.43 ms  p99 7.83 ms  cpu 59.7 µs/req  (1.01 cores)  rss 111 MiB  err 0.00%  genELU 0.18
+[ 52m33s] mixed-closed-c64       bun-serve@bun-docker     rep 1:  24893 req/s  p50 2.40 ms  p99 6.18 ms  cpu 40.5 µs/req  (1.01 cores)  rss 79 MiB  err 0.00%  genELU 0.21
+[ 53m15s] health-closed-c64      bun-serve@bun-docker     rep 1:  89118 req/s  p50 0.62 ms  p99 1.80 ms  cpu 11.4 µs/req  (1.02 cores)  rss 59 MiB  err 0.00%  genELU 0.54
+[ 53m57s] auth-closed-c64        bun-serve@bun-docker     rep 1:  63516 req/s  p50 0.84 ms  p99 3.13 ms  cpu 15.9 µs/req  (1.01 cores)  rss 60 MiB  err 0.00%  genELU 0.41
+[ 54m40s] catalog-closed-c64     bun-serve@bun-docker     rep 1:  32622 req/s  p50 1.80 ms  p99 4.48 ms  cpu 30.7 µs/req  (1.00 cores)  rss 62 MiB  err 0.00%  genELU 0.24
+[ 55m22s] orders-read-closed-c64 bun-serve@bun-docker     rep 1:  53132 req/s  p50 1.04 ms  p99 2.96 ms  cpu 19.0 µs/req  (1.01 cores)  rss 62 MiB  err 0.00%  genELU 0.36
+[ 56m04s] orders-write-closed-c64 bun-serve@bun-docker     rep 1:  33266 req/s  p50 1.68 ms  p99 4.70 ms  cpu 30.8 µs/req  (1.02 cores)  rss 72 MiB  err 0.00%  genELU 0.25
+[ 57m12s] mixed-closed-c64       fastify@bun-docker       rep 1:  20012 req/s  p50 3.01 ms  p99 7.21 ms  cpu 50.3 µs/req  (1.01 cores)  rss 127 MiB  err 0.00%  genELU 0.19
+[ 57m54s] health-closed-c64      fastify@bun-docker       rep 1:  71972 req/s  p50 0.77 ms  p99 2.67 ms  cpu 13.8 µs/req  (0.99 cores)  rss 107 MiB  err 0.00%  genELU 0.48
+[ 58m36s] auth-closed-c64        fastify@bun-docker       rep 1:  52299 req/s  p50 1.06 ms  p99 3.38 ms  cpu 19.1 µs/req  (1.00 cores)  rss 111 MiB  err 0.00%  genELU 0.36
+[ 59m19s] catalog-closed-c64     fastify@bun-docker       rep 1:  28878 req/s  p50 2.06 ms  p99 4.79 ms  cpu 34.6 µs/req  (1.00 cores)  rss 106 MiB  err 0.00%  genELU 0.23
+[ 60m01s] orders-read-closed-c64 fastify@bun-docker       rep 1:  41180 req/s  p50 1.34 ms  p99 4.14 ms  cpu 24.2 µs/req  (1.00 cores)  rss 116 MiB  err 0.00%  genELU 0.31
+[ 60m43s] orders-write-closed-c64 fastify@bun-docker       rep 1:  25142 req/s  p50 2.27 ms  p99 5.95 ms  cpu 40.3 µs/req  (1.01 cores)  rss 116 MiB  err 0.00%  genELU 0.23
+[ 61m51s] mixed-closed-c64       nestjs-node@node26-docker rep 1:  12647 req/s  p50 4.84 ms  p99 9.88 ms  cpu 80.7 µs/req  (1.02 cores)  rss 142 MiB  err 0.00%  genELU 0.14
+[ 62m34s] health-closed-c64      nestjs-node@node26-docker rep 1:  57438 req/s  p50 0.98 ms  p99 3.06 ms  cpu 17.4 µs/req  (1.00 cores)  rss 127 MiB  err 0.00%  genELU 0.38
+[ 63m16s] auth-closed-c64        nestjs-node@node26-docker rep 1:  26759 req/s  p50 2.25 ms  p99 4.70 ms  cpu 37.5 µs/req  (1.00 cores)  rss 130 MiB  err 0.00%  genELU 0.21
+[ 63m59s] catalog-closed-c64     nestjs-node@node26-docker rep 1:  23645 req/s  p50 2.57 ms  p99 5.37 ms  cpu 42.3 µs/req  (1.00 cores)  rss 131 MiB  err 0.00%  genELU 0.21
+[ 64m41s] orders-read-closed-c64 nestjs-node@node26-docker rep 1:  18002 req/s  p50 3.34 ms  p99 6.89 ms  cpu 55.7 µs/req  (1.00 cores)  rss 142 MiB  err 0.00%  genELU 0.17
+[ 65m23s] orders-write-closed-c64 nestjs-node@node26-docker rep 1:  12038 req/s  p50 4.94 ms  p99 10.38 ms  cpu 87.4 µs/req  (1.05 cores)  rss 159 MiB  err 0.00%  genELU 0.14
+[ 66m31s] mixed-closed-c64       nestjs-express@bun-docker rep 1:  12938 req/s  p50 4.74 ms  p99 9.66 ms  cpu 78.0 µs/req  (1.01 cores)  rss 152 MiB  err 0.00%  genELU 0.14
+[ 67m13s] health-closed-c64      nestjs-express@bun-docker rep 1:  47729 req/s  p50 1.19 ms  p99 3.37 ms  cpu 20.9 µs/req  (1.00 cores)  rss 124 MiB  err 0.00%  genELU 0.31
+[ 67m56s] auth-closed-c64        nestjs-express@bun-docker rep 1:  31199 req/s  p50 1.84 ms  p99 4.84 ms  cpu 32.1 µs/req  (1.00 cores)  rss 134 MiB  err 0.00%  genELU 0.23
+[ 68m38s] catalog-closed-c64     nestjs-express@bun-docker rep 1:  19607 req/s  p50 3.04 ms  p99 6.37 ms  cpu 51.0 µs/req  (1.00 cores)  rss 126 MiB  err 0.00%  genELU 0.19
+[ 69m20s] orders-read-closed-c64 nestjs-express@bun-docker rep 1:  23585 req/s  p50 2.46 ms  p99 5.56 ms  cpu 42.5 µs/req  (1.00 cores)  rss 136 MiB  err 0.00%  genELU 0.21
+[ 70m03s] orders-write-closed-c64 nestjs-express@bun-docker rep 1:  12381 req/s  p50 4.75 ms  p99 9.80 ms  cpu 81.5 µs/req  (1.01 cores)  rss 146 MiB  err 0.00%  genELU 0.14
+[ 71m10s] mixed-closed-c64       node-http@node24-docker  rep 1:  16812 req/s  p50 3.66 ms  p99 7.66 ms  cpu 59.8 µs/req  (1.01 cores)  rss 133 MiB  err 0.00%  genELU 0.17
+[ 71m52s] health-closed-c64      node-http@node24-docker  rep 1:  64008 req/s  p50 0.89 ms  p99 2.39 ms  cpu 15.5 µs/req  (0.99 cores)  rss 117 MiB  err 0.00%  genELU 0.42
+[ 72m35s] auth-closed-c64        node-http@node24-docker  rep 1:  33467 req/s  p50 1.79 ms  p99 4.10 ms  cpu 29.9 µs/req  (1.00 cores)  rss 120 MiB  err 0.00%  genELU 0.24
+[ 73m17s] catalog-closed-c64     node-http@node24-docker  rep 1:  24554 req/s  p50 2.47 ms  p99 5.24 ms  cpu 40.6 µs/req  (1.00 cores)  rss 117 MiB  err 0.00%  genELU 0.21
+[ 73m59s] orders-read-closed-c64 node-http@node24-docker  rep 1:  25236 req/s  p50 2.39 ms  p99 4.98 ms  cpu 39.6 µs/req  (1.00 cores)  rss 120 MiB  err 0.00%  genELU 0.21
+[ 74m41s] orders-write-closed-c64 node-http@node24-docker  rep 1:  17238 req/s  p50 3.47 ms  p99 6.99 ms  cpu 59.9 µs/req  (1.03 cores)  rss 140 MiB  err 0.00%  genELU 0.19
+[ 75m49s] mixed-closed-c64       nestjs-node@node24-docker rep 1:  12344 req/s  p50 4.99 ms  p99 9.85 ms  cpu 82.1 µs/req  (1.01 cores)  rss 158 MiB  err 0.00%  genELU 0.14
+[ 76m32s] health-closed-c64      nestjs-node@node24-docker rep 1:  50532 req/s  p50 1.13 ms  p99 3.47 ms  cpu 19.7 µs/req  (1.00 cores)  rss 139 MiB  err 0.00%  genELU 0.34
+[ 77m14s] auth-closed-c64        nestjs-node@node24-docker rep 1:  22260 req/s  p50 2.72 ms  p99 5.51 ms  cpu 44.9 µs/req  (1.00 cores)  rss 146 MiB  err 0.00%  genELU 0.19
+[ 77m56s] catalog-closed-c64     nestjs-node@node24-docker rep 1:  19836 req/s  p50 3.07 ms  p99 6.36 ms  cpu 50.2 µs/req  (1.00 cores)  rss 148 MiB  err 0.00%  genELU 0.19
+[ 78m39s] orders-read-closed-c64 nestjs-node@node24-docker rep 1:  17792 req/s  p50 3.41 ms  p99 6.83 ms  cpu 56.1 µs/req  (1.00 cores)  rss 148 MiB  err 0.00%  genELU 0.17
+[ 79m21s] orders-write-closed-c64 nestjs-node@node24-docker rep 1:  11196 req/s  p50 5.35 ms  p99 11.05 ms  cpu 93.5 µs/req  (1.05 cores)  rss 184 MiB  err 0.00%  genELU 0.13
+[ 80m29s] mixed-closed-c64       express@node26-docker    rep 1:  13564 req/s  p50 4.38 ms  p99 9.98 ms  cpu 74.6 µs/req  (1.01 cores)  rss 125 MiB  err 0.00%  genELU 0.15
+[ 81m12s] health-closed-c64      express@node26-docker    rep 1:  53862 req/s  p50 1.05 ms  p99 3.22 ms  cpu 18.5 µs/req  (1.00 cores)  rss 112 MiB  err 0.00%  genELU 0.36
+[ 81m54s] auth-closed-c64        express@node26-docker    rep 1:  29281 req/s  p50 2.04 ms  p99 4.42 ms  cpu 34.2 µs/req  (1.00 cores)  rss 112 MiB  err 0.00%  genELU 0.22
+[ 82m36s] catalog-closed-c64     express@node26-docker    rep 1:  21743 req/s  p50 2.81 ms  p99 5.73 ms  cpu 46.0 µs/req  (1.00 cores)  rss 121 MiB  err 0.00%  genELU 0.19
+[ 83m18s] orders-read-closed-c64 express@node26-docker    rep 1:  19915 req/s  p50 3.04 ms  p99 6.18 ms  cpu 50.3 µs/req  (1.00 cores)  rss 120 MiB  err 0.00%  genELU 0.19
+[ 84m01s] orders-write-closed-c64 express@node26-docker    rep 1:  12238 req/s  p50 4.88 ms  p99 10.05 ms  cpu 85.4 µs/req  (1.04 cores)  rss 129 MiB  err 0.00%  genELU 0.14
+[ 85m09s] mixed-closed-c64       nestjs-fastify@node26-docker rep 1:  13285 req/s  p50 4.60 ms  p99 9.41 ms  cpu 76.9 µs/req  (1.02 cores)  rss 153 MiB  err 0.00%  genELU 0.15
+[ 85m51s] health-closed-c64      nestjs-fastify@node26-docker rep 1:  52944 req/s  p50 1.07 ms  p99 3.28 ms  cpu 18.9 µs/req  (1.00 cores)  rss 135 MiB  err 0.00%  genELU 0.37
+[ 86m34s] auth-closed-c64        nestjs-fastify@node26-docker rep 1:  23990 req/s  p50 2.50 ms  p99 5.33 ms  cpu 41.8 µs/req  (1.00 cores)  rss 139 MiB  err 0.00%  genELU 0.20
+[ 87m16s] catalog-closed-c64     nestjs-fastify@node26-docker rep 1:  21727 req/s  p50 2.79 ms  p99 5.80 ms  cpu 46.0 µs/req  (1.00 cores)  rss 137 MiB  err 0.00%  genELU 0.19
+[ 87m58s] orders-read-closed-c64 nestjs-fastify@node26-docker rep 1:  18779 req/s  p50 3.21 ms  p99 6.62 ms  cpu 53.3 µs/req  (1.00 cores)  rss 138 MiB  err 0.00%  genELU 0.18
+[ 88m41s] orders-write-closed-c64 nestjs-fastify@node26-docker rep 1:  11699 req/s  p50 5.09 ms  p99 10.62 ms  cpu 90.0 µs/req  (1.05 cores)  rss 171 MiB  err 0.00%  genELU 0.14
+[ 89m49s] mixed-closed-c64       nestjs-node@bun-docker   rep 1:  15488 req/s  p50 3.91 ms  p99 8.69 ms  cpu 65.1 µs/req  (1.01 cores)  rss 150 MiB  err 0.00%  genELU 0.16
+[ 90m31s] health-closed-c64      nestjs-node@bun-docker   rep 1:  61094 req/s  p50 0.92 ms  p99 2.71 ms  cpu 16.3 µs/req  (1.00 cores)  rss 123 MiB  err 0.00%  genELU 0.39
+[ 91m13s] auth-closed-c64        nestjs-node@bun-docker   rep 1:  38490 req/s  p50 1.48 ms  p99 4.37 ms  cpu 25.9 µs/req  (1.00 cores)  rss 143 MiB  err 0.00%  genELU 0.28
+[ 91m56s] catalog-closed-c64     nestjs-node@bun-docker   rep 1:  24430 req/s  p50 2.44 ms  p99 5.45 ms  cpu 40.9 µs/req  (1.00 cores)  rss 130 MiB  err 0.00%  genELU 0.21
+[ 92m38s] orders-read-closed-c64 nestjs-node@bun-docker   rep 1:  28954 req/s  p50 1.98 ms  p99 5.01 ms  cpu 34.5 µs/req  (1.00 cores)  rss 136 MiB  err 0.00%  genELU 0.23
+[ 93m20s] orders-write-closed-c64 nestjs-node@bun-docker   rep 1:  15895 req/s  p50 3.69 ms  p99 7.94 ms  cpu 63.6 µs/req  (1.01 cores)  rss 143 MiB  err 0.00%  genELU 0.18
+[ 94m28s] mixed-closed-c64       nestjs-fastify@bun-docker rep 1:  14675 req/s  p50 4.16 ms  p99 8.92 ms  cpu 68.6 µs/req  (1.01 cores)  rss 152 MiB  err 0.00%  genELU 0.15
+[ 95m11s] health-closed-c64      nestjs-fastify@bun-docker rep 1:  53484 req/s  p50 1.04 ms  p99 3.52 ms  cpu 18.7 µs/req  (1.00 cores)  rss 128 MiB  err 0.00%  genELU 0.36
+[ 95m53s] auth-closed-c64        nestjs-fastify@bun-docker rep 1:  34178 req/s  p50 1.67 ms  p99 4.68 ms  cpu 29.3 µs/req  (1.00 cores)  rss 148 MiB  err 0.00%  genELU 0.25
+[ 96m35s] catalog-closed-c64     nestjs-fastify@bun-docker rep 1:  22354 req/s  p50 2.65 ms  p99 5.76 ms  cpu 44.7 µs/req  (1.00 cores)  rss 131 MiB  err 0.00%  genELU 0.20
+[ 97m18s] orders-read-closed-c64 nestjs-fastify@bun-docker rep 1:  26303 req/s  p50 2.20 ms  p99 5.27 ms  cpu 37.9 µs/req  (1.00 cores)  rss 144 MiB  err 0.00%  genELU 0.22
+[ 98m00s] orders-write-closed-c64 nestjs-fastify@bun-docker rep 1:  14469 req/s  p50 4.03 ms  p99 9.05 ms  cpu 70.0 µs/req  (1.01 cores)  rss 151 MiB  err 0.00%  genELU 0.16
+[ 99m08s] mixed-closed-c64       hono@bun-docker          rep 1:  21777 req/s  p50 2.77 ms  p99 6.74 ms  cpu 46.4 µs/req  (1.01 cores)  rss 85 MiB  err 0.00%  genELU 0.19
+[ 99m50s] health-closed-c64      hono@bun-docker          rep 1:  78874 req/s  p50 0.70 ms  p99 2.09 ms  cpu 12.8 µs/req  (1.01 cores)  rss 63 MiB  err 0.00%  genELU 0.49
+[100m32s] auth-closed-c64        hono@bun-docker          rep 1:  54586 req/s  p50 0.99 ms  p99 3.42 ms  cpu 18.5 µs/req  (1.01 cores)  rss 64 MiB  err 0.00%  genELU 0.36
+[101m14s] catalog-closed-c64     hono@bun-docker          rep 1:  29695 req/s  p50 2.00 ms  p99 4.55 ms  cpu 33.8 µs/req  (1.00 cores)  rss 74 MiB  err 0.00%  genELU 0.22
+[101m57s] orders-read-closed-c64 hono@bun-docker          rep 1:  43508 req/s  p50 1.27 ms  p99 3.52 ms  cpu 23.1 µs/req  (1.01 cores)  rss 67 MiB  err 0.00%  genELU 0.29
+[102m39s] orders-write-closed-c64 hono@bun-docker          rep 1:  25952 req/s  p50 2.18 ms  p99 5.43 ms  cpu 39.4 µs/req  (1.02 cores)  rss 78 MiB  err 0.00%  genELU 0.21
+[103m47s] mixed-closed-c64       node-http@bun-docker     rep 1:  20730 req/s  p50 2.92 ms  p99 7.15 ms  cpu 48.5 µs/req  (1.01 cores)  rss 103 MiB  err 0.00%  genELU 0.19
+[104m29s] health-closed-c64      node-http@bun-docker     rep 1:  69758 req/s  p50 0.79 ms  p99 2.82 ms  cpu 14.3 µs/req  (0.99 cores)  rss 85 MiB  err 0.00%  genELU 0.47
+[105m11s] auth-closed-c64        node-http@bun-docker     rep 1:  51285 req/s  p50 1.06 ms  p99 3.27 ms  cpu 19.4 µs/req  (1.00 cores)  rss 98 MiB  err 0.00%  genELU 0.36
+[105m53s] catalog-closed-c64     node-http@bun-docker     rep 1:  27583 req/s  p50 2.13 ms  p99 5.00 ms  cpu 36.2 µs/req  (1.00 cores)  rss 87 MiB  err 0.00%  genELU 0.23
+[106m35s] orders-read-closed-c64 node-http@bun-docker     rep 1:  40880 req/s  p50 1.36 ms  p99 3.86 ms  cpu 24.5 µs/req  (1.00 cores)  rss 99 MiB  err 0.00%  genELU 0.31
+[107m18s] orders-write-closed-c64 node-http@bun-docker     rep 1:  26444 req/s  p50 2.13 ms  p99 5.43 ms  cpu 38.4 µs/req  (1.02 cores)  rss 97 MiB  err 0.00%  genELU 0.23
+[108m25s] mixed-closed-c64       elysia@bun-docker        rep 1:  23954 req/s  p50 2.48 ms  p99 6.35 ms  cpu 42.1 µs/req  (1.01 cores)  rss 90 MiB  err 0.00%  genELU 0.20
+[109m08s] health-closed-c64      elysia@bun-docker        rep 1:  84118 req/s  p50 0.66 ms  p99 2.14 ms  cpu 12.0 µs/req  (1.01 cores)  rss 70 MiB  err 0.00%  genELU 0.51
+[109m50s] auth-closed-c64        elysia@bun-docker        rep 1:  59391 req/s  p50 0.92 ms  p99 3.12 ms  cpu 17.0 µs/req  (1.01 cores)  rss 69 MiB  err 0.00%  genELU 0.38
+[110m32s] catalog-closed-c64     elysia@bun-docker        rep 1:  33372 req/s  p50 1.78 ms  p99 4.09 ms  cpu 30.1 µs/req  (1.00 cores)  rss 70 MiB  err 0.00%  genELU 0.25
+[111m14s] orders-read-closed-c64 elysia@bun-docker        rep 1:  49387 req/s  p50 1.11 ms  p99 3.52 ms  cpu 20.4 µs/req  (1.01 cores)  rss 71 MiB  err 0.00%  genELU 0.34
+[111m57s] orders-write-closed-c64 elysia@bun-docker        rep 1:  32957 req/s  p50 1.69 ms  p99 4.68 ms  cpu 31.0 µs/req  (1.02 cores)  rss 82 MiB  err 0.00%  genELU 0.26
+[113m04s] mixed-closed-c64       h3@node26-docker         rep 1:  13466 req/s  p50 4.55 ms  p99 9.36 ms  cpu 76.0 µs/req  (1.02 cores)  rss 131 MiB  err 0.00%  genELU 0.15
+[113m47s] health-closed-c64      h3@node26-docker         rep 1:  60558 req/s  p50 0.93 ms  p99 2.89 ms  cpu 16.5 µs/req  (1.00 cores)  rss 110 MiB  err 0.00%  genELU 0.40
+[114m29s] auth-closed-c64        h3@node26-docker         rep 1:  31543 req/s  p50 1.89 ms  p99 4.42 ms  cpu 31.7 µs/req  (1.00 cores)  rss 112 MiB  err 0.00%  genELU 0.23
+[115m11s] catalog-closed-c64     h3@node26-docker         rep 1:  24745 req/s  p50 2.45 ms  p99 5.15 ms  cpu 40.4 µs/req  (1.00 cores)  rss 115 MiB  err 0.00%  genELU 0.21
+[115m53s] orders-read-closed-c64 h3@node26-docker         rep 1:  22598 req/s  p50 2.69 ms  p99 5.39 ms  cpu 44.3 µs/req  (1.00 cores)  rss 113 MiB  err 0.00%  genELU 0.20
+[116m35s] orders-write-closed-c64 h3@node26-docker         rep 1:  10421 req/s  p50 5.46 ms  p99 11.81 ms  cpu 109.7 µs/req  (1.14 cores)  rss 139 MiB  err 0.00%  genELU 0.13
+[117m43s] mixed-closed-c64       nestjs-express@node24-docker rep 1:  10430 req/s  p50 5.91 ms  p99 11.57 ms  cpu 97.1 µs/req  (1.01 cores)  rss 165 MiB  err 0.00%  genELU 0.13
+[118m26s] health-closed-c64      nestjs-express@node24-docker rep 1:  35893 req/s  p50 1.66 ms  p99 3.91 ms  cpu 27.8 µs/req  (1.00 cores)  rss 141 MiB  err 0.00%  genELU 0.25
+[119m08s] auth-closed-c64        nestjs-express@node24-docker rep 1:  17389 req/s  p50 3.49 ms  p99 6.98 ms  cpu 57.4 µs/req  (1.00 cores)  rss 146 MiB  err 0.00%  genELU 0.17
+[119m50s] catalog-closed-c64     nestjs-express@node24-docker rep 1:  15757 req/s  p50 3.90 ms  p99 7.79 ms  cpu 63.3 µs/req  (1.00 cores)  rss 150 MiB  err 0.00%  genELU 0.16
+[120m33s] orders-read-closed-c64 nestjs-express@node24-docker rep 1:  14014 req/s  p50 4.35 ms  p99 8.69 ms  cpu 71.3 µs/req  (1.00 cores)  rss 149 MiB  err 0.00%  genELU 0.15
+[121m15s] orders-write-closed-c64 nestjs-express@node24-docker rep 1:   9263 req/s  p50 6.51 ms  p99 13.02 ms  cpu 112.5 µs/req  (1.04 cores)  rss 190 MiB  err 0.00%  genELU 0.11
+[122m23s] mixed-closed-c64       h3@node24-docker         rep 1:  12691 req/s  p50 4.83 ms  p99 9.74 ms  cpu 81.9 µs/req  (1.04 cores)  rss 145 MiB  err 0.00%  genELU 0.14
+[123m05s] health-closed-c64      h3@node24-docker         rep 1:  55218 req/s  p50 1.04 ms  p99 2.73 ms  cpu 18.0 µs/req  (0.99 cores)  rss 127 MiB  err 0.00%  genELU 0.37
+[123m47s] auth-closed-c64        h3@node24-docker         rep 1:  28684 req/s  p50 2.10 ms  p99 4.52 ms  cpu 34.9 µs/req  (1.00 cores)  rss 126 MiB  err 0.00%  genELU 0.22
+[124m29s] catalog-closed-c64     h3@node24-docker         rep 1:  22626 req/s  p50 2.69 ms  p99 5.55 ms  cpu 44.0 µs/req  (1.00 cores)  rss 131 MiB  err 0.00%  genELU 0.21
+[125m12s] orders-read-closed-c64 h3@node24-docker         rep 1:  20887 req/s  p50 2.89 ms  p99 5.84 ms  cpu 47.8 µs/req  (1.00 cores)  rss 130 MiB  err 0.00%  genELU 0.19
+[125m54s] orders-write-closed-c64 h3@node24-docker         rep 1:  10155 req/s  p50 5.63 ms  p99 12.50 ms  cpu 108.9 µs/req  (1.11 cores)  rss 159 MiB  err 0.00%  genELU 0.12
+[127m02s] mixed-closed-c64       node-http@node26-docker  rep 1:  18067 req/s  p50 3.37 ms  p99 7.16 ms  cpu 56.1 µs/req  (1.01 cores)  rss 122 MiB  err 0.00%  genELU 0.17
+[127m44s] health-closed-c64      node-http@node26-docker  rep 1:  70763 req/s  p50 0.79 ms  p99 2.55 ms  cpu 14.1 µs/req  (0.99 cores)  rss 105 MiB  err 0.00%  genELU 0.47
+[128m26s] auth-closed-c64        node-http@node26-docker  rep 1:  40299 req/s  p50 1.45 ms  p99 3.85 ms  cpu 24.9 µs/req  (1.00 cores)  rss 104 MiB  err 0.00%  genELU 0.28
+[129m08s] catalog-closed-c64     node-http@node26-docker  rep 1:  28621 req/s  p50 2.11 ms  p99 4.55 ms  cpu 34.9 µs/req  (1.00 cores)  rss 108 MiB  err 0.00%  genELU 0.23
+[129m51s] orders-read-closed-c64 node-http@node26-docker  rep 1:  30759 req/s  p50 1.94 ms  p99 4.21 ms  cpu 32.6 µs/req  (1.00 cores)  rss 110 MiB  err 0.00%  genELU 0.23
+[130m33s] orders-write-closed-c64 node-http@node26-docker  rep 1:  19301 req/s  p50 3.02 ms  p99 6.67 ms  cpu 54.8 µs/req  (1.06 cores)  rss 125 MiB  err 0.00%  genELU 0.19
+[131m41s] mixed-closed-c64       fastify@node24-docker    rep 1:  17239 req/s  p50 3.57 ms  p99 7.51 ms  cpu 58.6 µs/req  (1.01 cores)  rss 138 MiB  err 0.00%  genELU 0.17
+[132m23s] health-closed-c64      fastify@node24-docker    rep 1:  65982 req/s  p50 0.85 ms  p99 2.79 ms  cpu 15.1 µs/req  (0.99 cores)  rss 123 MiB  err 0.00%  genELU 0.44
+[133m05s] auth-closed-c64        fastify@node24-docker    rep 1:  36035 req/s  p50 1.64 ms  p99 4.08 ms  cpu 27.8 µs/req  (1.00 cores)  rss 126 MiB  err 0.00%  genELU 0.26
+[133m48s] catalog-closed-c64     fastify@node24-docker    rep 1:  27511 req/s  p50 2.19 ms  p99 4.83 ms  cpu 36.2 µs/req  (1.00 cores)  rss 129 MiB  err 0.00%  genELU 0.23
+[134m30s] orders-read-closed-c64 fastify@node24-docker    rep 1:  28158 req/s  p50 2.14 ms  p99 4.42 ms  cpu 35.5 µs/req  (1.00 cores)  rss 129 MiB  err 0.00%  genELU 0.23
+[135m12s] orders-write-closed-c64 fastify@node24-docker    rep 1:  17462 req/s  p50 3.38 ms  p99 6.91 ms  cpu 60.3 µs/req  (1.05 cores)  rss 141 MiB  err 0.00%  genELU 0.19
+[136m20s] mixed-closed-c64       hono@node26-docker       rep 1:  12923 req/s  p50 4.71 ms  p99 9.89 ms  cpu 80.5 µs/req  (1.04 cores)  rss 138 MiB  err 0.00%  genELU 0.14
+[137m02s] health-closed-c64      hono@node26-docker       rep 1:  57858 req/s  p50 0.98 ms  p99 2.71 ms  cpu 17.3 µs/req  (1.00 cores)  rss 111 MiB  err 0.00%  genELU 0.39
+[137m44s] auth-closed-c64        hono@node26-docker       rep 1:  30796 req/s  p50 1.94 ms  p99 4.33 ms  cpu 32.5 µs/req  (1.00 cores)  rss 111 MiB  err 0.00%  genELU 0.23
+[138m26s] catalog-closed-c64     hono@node26-docker       rep 1:  22798 req/s  p50 2.67 ms  p99 5.54 ms  cpu 43.8 µs/req  (1.00 cores)  rss 113 MiB  err 0.00%  genELU 0.21
+[139m09s] orders-read-closed-c64 hono@node26-docker       rep 1:  21959 req/s  p50 2.77 ms  p99 5.65 ms  cpu 45.6 µs/req  (1.00 cores)  rss 114 MiB  err 0.00%  genELU 0.20
+[139m51s] orders-write-closed-c64 hono@node26-docker       rep 1:   7960 req/s  p50 7.71 ms  p99 16.18 ms  cpu 143.3 µs/req  (1.14 cores)  rss 146 MiB  err 0.00%  genELU 0.10
+[140m58s] mixed-closed-c64       hono@node24-docker       rep 1:  11955 req/s  p50 5.12 ms  p99 10.48 ms  cpu 87.7 µs/req  (1.05 cores)  rss 154 MiB  err 0.00%  genELU 0.13
+[141m41s] health-closed-c64      hono@node24-docker       rep 1:  55444 req/s  p50 1.05 ms  p99 2.67 ms  cpu 18.0 µs/req  (1.00 cores)  rss 125 MiB  err 0.00%  genELU 0.36
+[142m23s] auth-closed-c64        hono@node24-docker       rep 1:  27963 req/s  p50 2.15 ms  p99 4.54 ms  cpu 35.8 µs/req  (1.00 cores)  rss 129 MiB  err 0.00%  genELU 0.21
+[143m05s] catalog-closed-c64     hono@node24-docker       rep 1:  21386 req/s  p50 2.86 ms  p99 5.83 ms  cpu 46.7 µs/req  (1.00 cores)  rss 142 MiB  err 0.00%  genELU 0.20
+[143m47s] orders-read-closed-c64 hono@node24-docker       rep 1:  20203 req/s  p50 3.00 ms  p99 6.05 ms  cpu 49.4 µs/req  (1.00 cores)  rss 129 MiB  err 0.00%  genELU 0.19
+[144m30s] orders-write-closed-c64 hono@node24-docker       rep 1:   7842 req/s  p50 7.24 ms  p99 15.51 ms  cpu 146.5 µs/req  (1.15 cores)  rss 169 MiB  err 0.00%  genELU 0.10
+[145m37s] mixed-closed-c64       nestjs-fastify@node24-docker rep 1:  11769 req/s  p50 5.24 ms  p99 10.25 ms  cpu 86.1 µs/req  (1.01 cores)  rss 168 MiB  err 0.00%  genELU 0.13
+[146m20s] health-closed-c64      nestjs-fastify@node24-docker rep 1:  43590 req/s  p50 1.34 ms  p99 3.63 ms  cpu 22.8 µs/req  (1.00 cores)  rss 150 MiB  err 0.00%  genELU 0.30
+[147m02s] auth-closed-c64        nestjs-fastify@node24-docker rep 1:  20872 req/s  p50 2.90 ms  p99 5.86 ms  cpu 47.9 µs/req  (1.00 cores)  rss 155 MiB  err 0.00%  genELU 0.19
+[147m45s] catalog-closed-c64     nestjs-fastify@node24-docker rep 1:  19375 req/s  p50 3.15 ms  p99 6.41 ms  cpu 51.5 µs/req  (1.00 cores)  rss 155 MiB  err 0.00%  genELU 0.18
+[148m28s] orders-read-closed-c64 nestjs-fastify@node24-docker rep 1:  16772 req/s  p50 3.61 ms  p99 7.20 ms  cpu 59.5 µs/req  (1.00 cores)  rss 155 MiB  err 0.00%  genELU 0.17
+[149m10s] orders-write-closed-c64 nestjs-fastify@node24-docker rep 1:  10917 req/s  p50 5.49 ms  p99 11.19 ms  cpu 95.7 µs/req  (1.05 cores)  rss 192 MiB  err 0.00%  genELU 0.13
+[150m18s] mixed-closed-c64       ultimate-express@node26-docker rep 1:  14523 req/s  p50 4.06 ms  p99 9.54 ms  cpu 79.8 µs/req  (1.16 cores)  rss 121 MiB  err 0.00%  genELU 0.15
+[151m00s] health-closed-c64      ultimate-express@node26-docker rep 1:  56628 req/s  p50 0.81 ms  p99 4.25 ms  cpu 23.3 µs/req  (1.32 cores)  rss 116 MiB  err 0.00%  genELU 0.40
+[151m42s] auth-closed-c64        ultimate-express@node26-docker rep 1:  35099 req/s  p50 1.45 ms  p99 5.02 ms  cpu 35.4 µs/req  (1.24 cores)  rss 119 MiB  err 0.00%  genELU 0.25
+[152m25s] catalog-closed-c64     ultimate-express@node26-docker rep 1:  23309 req/s  p50 2.35 ms  p99 6.37 ms  cpu 50.8 µs/req  (1.18 cores)  rss 116 MiB  err 0.00%  genELU 0.20
+[153m07s] orders-read-closed-c64 ultimate-express@node26-docker rep 1:  25491 req/s  p50 2.06 ms  p99 5.98 ms  cpu 47.3 µs/req  (1.20 cores)  rss 118 MiB  err 0.00%  genELU 0.21
+[153m49s] orders-write-closed-c64 ultimate-express@node26-docker rep 1:  13782 req/s  p50 3.98 ms  p99 9.58 ms  cpu 86.2 µs/req  (1.19 cores)  rss 123 MiB  err 0.00%  genELU 0.16
+[154m57s] mixed-closed-c64       express@node24-docker    rep 1:  12664 req/s  p50 4.72 ms  p99 10.45 ms  cpu 79.7 µs/req  (1.01 cores)  rss 137 MiB  err 0.00%  genELU 0.14
+[155m39s] health-closed-c64      express@node24-docker    rep 1:  48708 req/s  p50 1.19 ms  p99 3.35 ms  cpu 20.4 µs/req  (1.00 cores)  rss 122 MiB  err 0.00%  genELU 0.32
+[156m22s] auth-closed-c64        express@node24-docker    rep 1:  25866 req/s  p50 2.36 ms  p99 4.74 ms  cpu 38.6 µs/req  (1.00 cores)  rss 127 MiB  err 0.00%  genELU 0.20
+[157m04s] catalog-closed-c64     express@node24-docker    rep 1:  19296 req/s  p50 3.17 ms  p99 6.41 ms  cpu 51.6 µs/req  (1.00 cores)  rss 129 MiB  err 0.00%  genELU 0.18
+[157m46s] orders-read-closed-c64 express@node24-docker    rep 1:  18099 req/s  p50 3.35 ms  p99 6.71 ms  cpu 55.2 µs/req  (1.00 cores)  rss 130 MiB  err 0.00%  genELU 0.18
+[158m29s] orders-write-closed-c64 express@node24-docker    rep 1:  11711 req/s  p50 5.12 ms  p99 10.19 ms  cpu 88.6 µs/req  (1.04 cores)  rss 152 MiB  err 0.00%  genELU 0.14
+[159m36s] mixed-closed-c64       nestjs-node@bun-docker   rep 2:  15620 req/s  p50 3.89 ms  p99 8.38 ms  cpu 64.5 µs/req  (1.01 cores)  rss 153 MiB  err 0.00%  genELU 0.16
+[160m44s] mixed-closed-c64       h3@node26-docker         rep 2:  13686 req/s  p50 4.46 ms  p99 9.34 ms  cpu 74.9 µs/req  (1.02 cores)  rss 131 MiB  err 0.00%  genELU 0.15
+[161m51s] mixed-closed-c64       node-http@node26-docker  rep 2:  18486 req/s  p50 3.31 ms  p99 7.19 ms  cpu 54.8 µs/req  (1.01 cores)  rss 119 MiB  err 0.00%  genELU 0.18
+[162m59s] mixed-closed-c64       nestjs-fastify@bun-docker rep 2:  14743 req/s  p50 4.12 ms  p99 8.90 ms  cpu 68.2 µs/req  (1.01 cores)  rss 158 MiB  err 0.00%  genELU 0.16
+[164m07s] mixed-closed-c64       nestjs-node@node26-docker rep 2:  13241 req/s  p50 4.63 ms  p99 9.49 ms  cpu 77.0 µs/req  (1.02 cores)  rss 149 MiB  err 0.00%  genELU 0.15
+[165m15s] mixed-closed-c64       nestjs-node@node24-docker rep 2:  11953 req/s  p50 5.16 ms  p99 10.18 ms  cpu 84.7 µs/req  (1.01 cores)  rss 160 MiB  err 0.00%  genELU 0.14
+[166m23s] mixed-closed-c64       express@node26-docker    rep 2:  13594 req/s  p50 4.36 ms  p99 10.00 ms  cpu 74.4 µs/req  (1.01 cores)  rss 121 MiB  err 0.00%  genELU 0.16
+[167m31s] mixed-closed-c64       nestjs-fastify@node24-docker rep 2:  12175 req/s  p50 5.08 ms  p99 9.96 ms  cpu 83.3 µs/req  (1.01 cores)  rss 161 MiB  err 0.00%  genELU 0.14
+[168m38s] mixed-closed-c64       hono@node26-docker       rep 2:  12788 req/s  p50 4.74 ms  p99 10.01 ms  cpu 81.2 µs/req  (1.04 cores)  rss 135 MiB  err 0.00%  genELU 0.14
+[169m46s] mixed-closed-c64       fastify@node24-docker    rep 2:  17235 req/s  p50 3.55 ms  p99 7.63 ms  cpu 58.7 µs/req  (1.01 cores)  rss 143 MiB  err 0.00%  genELU 0.17
+[170m54s] mixed-closed-c64       ultimate-express@node26-docker rep 2:  14290 req/s  p50 4.13 ms  p99 9.77 ms  cpu 81.4 µs/req  (1.16 cores)  rss 122 MiB  err 0.00%  genELU 0.15
+[172m01s] mixed-closed-c64       fastify@bun-docker       rep 2:  20168 req/s  p50 2.96 ms  p99 7.29 ms  cpu 49.9 µs/req  (1.01 cores)  rss 128 MiB  err 0.00%  genELU 0.19
+[173m09s] mixed-closed-c64       hono@bun-docker          rep 2:  21493 req/s  p50 2.83 ms  p99 6.72 ms  cpu 47.1 µs/req  (1.01 cores)  rss 87 MiB  err 0.00%  genELU 0.19
+[174m17s] mixed-closed-c64       nestjs-express@bun-docker rep 2:  12901 req/s  p50 4.74 ms  p99 9.79 ms  cpu 78.2 µs/req  (1.01 cores)  rss 154 MiB  err 0.00%  genELU 0.14
+[175m24s] mixed-closed-c64       node-http@node24-docker  rep 2:  16772 req/s  p50 3.66 ms  p99 7.79 ms  cpu 60.2 µs/req  (1.01 cores)  rss 133 MiB  err 0.00%  genELU 0.17
+[176m32s] mixed-closed-c64       elysia@bun-docker        rep 2:  23463 req/s  p50 2.54 ms  p99 6.47 ms  cpu 43.0 µs/req  (1.01 cores)  rss 91 MiB  err 0.00%  genELU 0.20
+[177m40s] mixed-closed-c64       elysia@node26-docker     rep 2:  14023 req/s  p50 4.36 ms  p99 8.99 ms  cpu 73.1 µs/req  (1.03 cores)  rss 131 MiB  err 0.00%  genELU 0.16
+[178m47s] mixed-closed-c64       nestjs-express@node26-docker rep 2:  10904 req/s  p50 5.64 ms  p99 11.24 ms  cpu 93.1 µs/req  (1.02 cores)  rss 152 MiB  err 0.00%  genELU 0.13
+[179m55s] mixed-closed-c64       ultimate-express@node24-docker rep 2:  13974 req/s  p50 4.17 ms  p99 10.09 ms  cpu 82.2 µs/req  (1.15 cores)  rss 139 MiB  err 0.00%  genELU 0.16
+[181m03s] mixed-closed-c64       elysia@node24-docker     rep 2:  13585 req/s  p50 4.54 ms  p99 9.17 ms  cpu 75.1 µs/req  (1.02 cores)  rss 149 MiB  err 0.00%  genELU 0.15
+[182m10s] mixed-closed-c64       hono@node24-docker       rep 2:  12277 req/s  p50 5.00 ms  p99 10.24 ms  cpu 85.4 µs/req  (1.05 cores)  rss 155 MiB  err 0.00%  genELU 0.14
+[183m18s] mixed-closed-c64       nestjs-fastify@node26-docker rep 2:  13037 req/s  p50 4.70 ms  p99 9.55 ms  cpu 78.3 µs/req  (1.02 cores)  rss 154 MiB  err 0.00%  genELU 0.14
+[184m26s] mixed-closed-c64       bun-serve@bun-docker     rep 2:  24977 req/s  p50 2.38 ms  p99 6.12 ms  cpu 40.4 µs/req  (1.01 cores)  rss 78 MiB  err 0.00%  genELU 0.21
+[185m33s] mixed-closed-c64       h3@node24-docker         rep 2:  12861 req/s  p50 4.78 ms  p99 9.58 ms  cpu 80.7 µs/req  (1.04 cores)  rss 147 MiB  err 0.00%  genELU 0.14
+[186m41s] mixed-closed-c64       uwebsockets@node24-docker rep 2:  24938 req/s  p50 2.45 ms  p99 6.05 ms  cpu 40.5 µs/req  (1.01 cores)  rss 118 MiB  err 0.00%  genELU 0.21
+[187m49s] mixed-closed-c64       express@node24-docker    rep 2:  12807 req/s  p50 4.65 ms  p99 10.32 ms  cpu 78.9 µs/req  (1.01 cores)  rss 137 MiB  err 0.00%  genELU 0.15
+[188m57s] mixed-closed-c64       uwebsockets@node26-docker rep 2:  25392 req/s  p50 2.38 ms  p99 5.85 ms  cpu 39.8 µs/req  (1.01 cores)  rss 103 MiB  err 0.00%  genELU 0.21
+[190m04s] mixed-closed-c64       fastify@node26-docker    rep 2:  18352 req/s  p50 3.32 ms  p99 7.17 ms  cpu 55.3 µs/req  (1.01 cores)  rss 123 MiB  err 0.00%  genELU 0.18
+[191m12s] mixed-closed-c64       node-http@bun-docker     rep 2:  20163 req/s  p50 3.00 ms  p99 7.16 ms  cpu 49.9 µs/req  (1.01 cores)  rss 105 MiB  err 0.00%  genELU 0.19
+[192m20s] mixed-closed-c64       nestjs-express@node24-docker rep 2:  10459 req/s  p50 5.92 ms  p99 11.53 ms  cpu 97.0 µs/req  (1.01 cores)  rss 162 MiB  err 0.00%  genELU 0.12
+[193m28s] mixed-closed-c64       express@bun-docker       rep 2:  15648 req/s  p50 3.80 ms  p99 9.18 ms  cpu 64.3 µs/req  (1.01 cores)  rss 122 MiB  err 0.00%  genELU 0.18
+[194m35s] mixed-closed-c64       h3@bun-docker            rep 2:  18034 req/s  p50 3.33 ms  p99 7.33 ms  cpu 56.3 µs/req  (1.01 cores)  rss 80 MiB  err 0.00%  genELU 0.18
+[195m43s] mixed-closed-c64       hono@node26-docker       rep 3:  12934 req/s  p50 4.70 ms  p99 9.79 ms  cpu 80.4 µs/req  (1.04 cores)  rss 138 MiB  err 0.00%  genELU 0.14
+[196m51s] mixed-closed-c64       nestjs-node@node26-docker rep 3:  13615 req/s  p50 4.50 ms  p99 9.25 ms  cpu 75.1 µs/req  (1.02 cores)  rss 148 MiB  err 0.00%  genELU 0.15
+[197m58s] mixed-closed-c64       express@node26-docker    rep 3:  13495 req/s  p50 4.41 ms  p99 10.02 ms  cpu 75.0 µs/req  (1.01 cores)  rss 124 MiB  err 0.00%  genELU 0.15
+[199m06s] mixed-closed-c64       ultimate-express@node24-docker rep 3:  15899 req/s  p50 3.84 ms  p99 8.57 ms  cpu 67.1 µs/req  (1.07 cores)  rss 140 MiB  err 0.00%  genELU 0.16
+[200m14s] mixed-closed-c64       ultimate-express@node26-docker rep 3:  14347 req/s  p50 4.11 ms  p99 9.63 ms  cpu 81.2 µs/req  (1.16 cores)  rss 119 MiB  err 0.00%  genELU 0.15
+[201m21s] mixed-closed-c64       node-http@node24-docker  rep 3:  16797 req/s  p50 3.65 ms  p99 7.66 ms  cpu 60.1 µs/req  (1.01 cores)  rss 134 MiB  err 0.00%  genELU 0.17
+[202m29s] mixed-closed-c64       nestjs-express@node24-docker rep 3:  10365 req/s  p50 5.97 ms  p99 11.70 ms  cpu 97.8 µs/req  (1.01 cores)  rss 160 MiB  err 0.00%  genELU 0.13
+[203m37s] mixed-closed-c64       express@bun-docker       rep 3:  15970 req/s  p50 3.71 ms  p99 9.15 ms  cpu 63.0 µs/req  (1.01 cores)  rss 122 MiB  err 0.00%  genELU 0.18
+[204m45s] mixed-closed-c64       fastify@node26-docker    rep 3:  18038 req/s  p50 3.37 ms  p99 7.34 ms  cpu 56.2 µs/req  (1.01 cores)  rss 126 MiB  err 0.00%  genELU 0.17
+[205m52s] mixed-closed-c64       node-http@bun-docker     rep 3:  20478 req/s  p50 2.94 ms  p99 7.19 ms  cpu 49.2 µs/req  (1.01 cores)  rss 105 MiB  err 0.00%  genELU 0.19
+[207m00s] mixed-closed-c64       fastify@bun-docker       rep 3:  19712 req/s  p50 3.04 ms  p99 7.49 ms  cpu 51.0 µs/req  (1.00 cores)  rss 128 MiB  err 0.00%  genELU 0.18
+[208m08s] mixed-closed-c64       nestjs-fastify@node26-docker rep 3:  13149 req/s  p50 4.66 ms  p99 9.57 ms  cpu 77.5 µs/req  (1.02 cores)  rss 156 MiB  err 0.00%  genELU 0.15
+[209m16s] mixed-closed-c64       nestjs-node@bun-docker   rep 3:  15704 req/s  p50 3.86 ms  p99 8.42 ms  cpu 64.1 µs/req  (1.01 cores)  rss 152 MiB  err 0.00%  genELU 0.16
+[210m24s] mixed-closed-c64       nestjs-fastify@node24-docker rep 3:  11832 req/s  p50 5.20 ms  p99 10.46 ms  cpu 85.6 µs/req  (1.01 cores)  rss 160 MiB  err 0.00%  genELU 0.14
+[211m31s] mixed-closed-c64       h3@bun-docker            rep 3:  17530 req/s  p50 3.39 ms  p99 7.86 ms  cpu 57.9 µs/req  (1.02 cores)  rss 79 MiB  err 0.00%  genELU 0.16
+[212m39s] mixed-closed-c64       fastify@node24-docker    rep 3:  16934 req/s  p50 3.62 ms  p99 7.76 ms  cpu 59.7 µs/req  (1.01 cores)  rss 141 MiB  err 0.00%  genELU 0.17
+[213m46s] mixed-closed-c64       h3@node26-docker         rep 3:  13535 req/s  p50 4.51 ms  p99 9.25 ms  cpu 75.6 µs/req  (1.02 cores)  rss 131 MiB  err 0.00%  genELU 0.15
+[214m54s] mixed-closed-c64       uwebsockets@node24-docker rep 3:  25381 req/s  p50 2.40 ms  p99 5.85 ms  cpu 39.6 µs/req  (1.01 cores)  rss 117 MiB  err 0.00%  genELU 0.21
+[216m02s] mixed-closed-c64       hono@bun-docker          rep 3:  21283 req/s  p50 2.85 ms  p99 6.71 ms  cpu 47.5 µs/req  (1.01 cores)  rss 94 MiB  err 0.00%  genELU 0.18
+[217m09s] mixed-closed-c64       bun-serve@bun-docker     rep 3:  24844 req/s  p50 2.40 ms  p99 6.13 ms  cpu 40.7 µs/req  (1.01 cores)  rss 80 MiB  err 0.00%  genELU 0.20
+[218m17s] mixed-closed-c64       hono@node24-docker       rep 3:  12083 req/s  p50 5.07 ms  p99 10.18 ms  cpu 86.8 µs/req  (1.05 cores)  rss 158 MiB  err 0.00%  genELU 0.13
+[219m25s] mixed-closed-c64       node-http@node26-docker  rep 3:  18833 req/s  p50 3.22 ms  p99 7.25 ms  cpu 53.8 µs/req  (1.01 cores)  rss 120 MiB  err 0.00%  genELU 0.18
+[220m32s] mixed-closed-c64       elysia@node24-docker     rep 3:  13423 req/s  p50 4.59 ms  p99 9.30 ms  cpu 75.9 µs/req  (1.02 cores)  rss 146 MiB  err 0.00%  genELU 0.15
+[221m40s] mixed-closed-c64       nestjs-node@node24-docker rep 3:  12265 req/s  p50 5.06 ms  p99 9.87 ms  cpu 82.8 µs/req  (1.02 cores)  rss 167 MiB  err 0.00%  genELU 0.14
+[222m48s] mixed-closed-c64       express@node24-docker    rep 3:  12891 req/s  p50 4.64 ms  p99 10.26 ms  cpu 78.3 µs/req  (1.01 cores)  rss 138 MiB  err 0.00%  genELU 0.15
+[223m56s] mixed-closed-c64       uwebsockets@node26-docker rep 3:  25182 req/s  p50 2.39 ms  p99 6.01 ms  cpu 40.2 µs/req  (1.01 cores)  rss 101 MiB  err 0.00%  genELU 0.21
+[225m03s] mixed-closed-c64       elysia@bun-docker        rep 3:  23920 req/s  p50 2.50 ms  p99 6.14 ms  cpu 42.2 µs/req  (1.01 cores)  rss 89 MiB  err 0.00%  genELU 0.20
+[226m11s] mixed-closed-c64       h3@node24-docker         rep 3:  12692 req/s  p50 4.85 ms  p99 9.88 ms  cpu 81.8 µs/req  (1.04 cores)  rss 141 MiB  err 0.00%  genELU 0.14
+[227m19s] mixed-closed-c64       nestjs-fastify@bun-docker rep 3:  14404 req/s  p50 4.21 ms  p99 9.15 ms  cpu 69.7 µs/req  (1.00 cores)  rss 160 MiB  err 0.00%  genELU 0.15
+[228m27s] mixed-closed-c64       nestjs-express@node26-docker rep 3:  11088 req/s  p50 5.54 ms  p99 11.11 ms  cpu 91.6 µs/req  (1.02 cores)  rss 146 MiB  err 0.00%  genELU 0.13
+[229m34s] mixed-closed-c64       nestjs-express@bun-docker rep 3:  12799 req/s  p50 4.79 ms  p99 9.84 ms  cpu 78.7 µs/req  (1.01 cores)  rss 153 MiB  err 0.00%  genELU 0.14
+[230m42s] mixed-closed-c64       elysia@node26-docker     rep 3:  14129 req/s  p50 4.33 ms  p99 9.05 ms  cpu 72.6 µs/req  (1.03 cores)  rss 127 MiB  err 0.00%  genELU 0.16
+[231m50s] mixed-closed-c64       node-http@node26-docker  rep 4:  17970 req/s  p50 3.40 ms  p99 7.37 ms  cpu 56.3 µs/req  (1.01 cores)  rss 121 MiB  err 0.00%  genELU 0.17
+[232m57s] mixed-closed-c64       h3@node24-docker         rep 4:  12612 req/s  p50 4.88 ms  p99 9.89 ms  cpu 82.3 µs/req  (1.04 cores)  rss 144 MiB  err 0.00%  genELU 0.14
+[234m05s] mixed-closed-c64       node-http@bun-docker     rep 4:  20301 req/s  p50 2.97 ms  p99 7.12 ms  cpu 49.6 µs/req  (1.01 cores)  rss 105 MiB  err 0.00%  genELU 0.19
+[235m13s] mixed-closed-c64       express@node26-docker    rep 4:  13669 req/s  p50 4.36 ms  p99 9.83 ms  cpu 74.1 µs/req  (1.01 cores)  rss 127 MiB  err 0.00%  genELU 0.15
+[236m20s] mixed-closed-c64       fastify@node24-docker    rep 4:  17152 req/s  p50 3.57 ms  p99 7.65 ms  cpu 58.9 µs/req  (1.01 cores)  rss 140 MiB  err 0.00%  genELU 0.17
+[237m28s] mixed-closed-c64       express@bun-docker       rep 4:  15792 req/s  p50 3.77 ms  p99 9.18 ms  cpu 63.8 µs/req  (1.01 cores)  rss 124 MiB  err 0.00%  genELU 0.17
+[238m36s] mixed-closed-c64       hono@node26-docker       rep 4:  12735 req/s  p50 4.76 ms  p99 10.02 ms  cpu 81.6 µs/req  (1.04 cores)  rss 143 MiB  err 0.00%  genELU 0.14
+[239m43s] mixed-closed-c64       elysia@node26-docker     rep 4:  14014 req/s  p50 4.37 ms  p99 9.05 ms  cpu 73.1 µs/req  (1.02 cores)  rss 131 MiB  err 0.00%  genELU 0.15
+[240m51s] mixed-closed-c64       hono@bun-docker          rep 4:  21461 req/s  p50 2.82 ms  p99 6.84 ms  cpu 47.0 µs/req  (1.01 cores)  rss 85 MiB  err 0.00%  genELU 0.19
+[241m59s] mixed-closed-c64       nestjs-node@bun-docker   rep 4:  15403 req/s  p50 3.92 ms  p99 8.65 ms  cpu 65.5 µs/req  (1.01 cores)  rss 155 MiB  err 0.00%  genELU 0.16
+[243m06s] mixed-closed-c64       nestjs-fastify@bun-docker rep 4:  14306 req/s  p50 4.24 ms  p99 8.94 ms  cpu 70.6 µs/req  (1.01 cores)  rss 156 MiB  err 0.00%  genELU 0.15
+[244m14s] mixed-closed-c64       nestjs-node@node24-docker rep 4:  12246 req/s  p50 5.05 ms  p99 9.94 ms  cpu 82.7 µs/req  (1.01 cores)  rss 166 MiB  err 0.00%  genELU 0.14
+[245m22s] mixed-closed-c64       bun-serve@bun-docker     rep 4:  25015 req/s  p50 2.38 ms  p99 6.18 ms  cpu 40.5 µs/req  (1.01 cores)  rss 83 MiB  err 0.00%  genELU 0.20
+[246m30s] mixed-closed-c64       nestjs-fastify@node26-docker rep 4:  13060 req/s  p50 4.69 ms  p99 9.49 ms  cpu 78.1 µs/req  (1.02 cores)  rss 149 MiB  err 0.00%  genELU 0.14
+[247m37s] mixed-closed-c64       fastify@bun-docker       rep 4:  20511 req/s  p50 2.93 ms  p99 6.87 ms  cpu 49.0 µs/req  (1.01 cores)  rss 129 MiB  err 0.00%  genELU 0.19
+[248m45s] mixed-closed-c64       ultimate-express@node24-docker rep 4:  14405 req/s  p50 4.04 ms  p99 9.92 ms  cpu 79.5 µs/req  (1.15 cores)  rss 140 MiB  err 0.00%  genELU 0.15
+[249m53s] mixed-closed-c64       h3@bun-docker            rep 4:  17758 req/s  p50 3.36 ms  p99 7.59 ms  cpu 57.2 µs/req  (1.01 cores)  rss 78 MiB  err 0.00%  genELU 0.17
+[251m00s] mixed-closed-c64       node-http@node24-docker  rep 4:  16452 req/s  p50 3.71 ms  p99 8.04 ms  cpu 61.2 µs/req  (1.01 cores)  rss 130 MiB  err 0.00%  genELU 0.17
+[252m08s] mixed-closed-c64       nestjs-express@bun-docker rep 4:  12977 req/s  p50 4.71 ms  p99 9.78 ms  cpu 77.7 µs/req  (1.01 cores)  rss 154 MiB  err 0.00%  genELU 0.14
+[253m16s] mixed-closed-c64       fastify@node26-docker    rep 4:  18346 req/s  p50 3.31 ms  p99 7.38 ms  cpu 55.3 µs/req  (1.01 cores)  rss 126 MiB  err 0.00%  genELU 0.18
+[254m23s] mixed-closed-c64       h3@node26-docker         rep 4:  13416 req/s  p50 4.57 ms  p99 9.36 ms  cpu 76.4 µs/req  (1.02 cores)  rss 126 MiB  err 0.00%  genELU 0.15
+[255m31s] mixed-closed-c64       nestjs-express@node24-docker rep 4:  10534 req/s  p50 5.86 ms  p99 11.50 ms  cpu 96.2 µs/req  (1.01 cores)  rss 158 MiB  err 0.00%  genELU 0.13
+[256m39s] mixed-closed-c64       uwebsockets@node24-docker rep 4:  25906 req/s  p50 2.33 ms  p99 5.66 ms  cpu 38.9 µs/req  (1.01 cores)  rss 117 MiB  err 0.00%  genELU 0.21
+[257m46s] mixed-closed-c64       elysia@bun-docker        rep 4:  23836 req/s  p50 2.49 ms  p99 6.47 ms  cpu 42.4 µs/req  (1.01 cores)  rss 91 MiB  err 0.00%  genELU 0.20
+[258m54s] mixed-closed-c64       elysia@node24-docker     rep 4:  13489 req/s  p50 4.56 ms  p99 9.37 ms  cpu 75.6 µs/req  (1.02 cores)  rss 143 MiB  err 0.00%  genELU 0.16
+[260m02s] mixed-closed-c64       uwebsockets@node26-docker rep 4:  25469 req/s  p50 2.36 ms  p99 5.93 ms  cpu 39.7 µs/req  (1.01 cores)  rss 104 MiB  err 0.00%  genELU 0.21
+[261m09s] mixed-closed-c64       nestjs-fastify@node24-docker rep 4:  11794 req/s  p50 5.23 ms  p99 10.30 ms  cpu 85.9 µs/req  (1.01 cores)  rss 173 MiB  err 0.00%  genELU 0.13
+[262m17s] mixed-closed-c64       nestjs-express@node26-docker rep 4:  11262 req/s  p50 5.44 ms  p99 10.97 ms  cpu 90.1 µs/req  (1.01 cores)  rss 144 MiB  err 0.00%  genELU 0.13
+[263m25s] mixed-closed-c64       ultimate-express@node26-docker rep 4:  14411 req/s  p50 4.09 ms  p99 9.70 ms  cpu 80.7 µs/req  (1.16 cores)  rss 121 MiB  err 0.00%  genELU 0.15
+[264m33s] mixed-closed-c64       express@node24-docker    rep 4:  12771 req/s  p50 4.68 ms  p99 10.38 ms  cpu 79.1 µs/req  (1.01 cores)  rss 137 MiB  err 0.00%  genELU 0.15
+[265m40s] mixed-closed-c64       nestjs-node@node26-docker rep 4:  13369 req/s  p50 4.58 ms  p99 9.36 ms  cpu 76.4 µs/req  (1.02 cores)  rss 150 MiB  err 0.00%  genELU 0.15
+[266m48s] mixed-closed-c64       hono@node24-docker       rep 4:  12334 req/s  p50 4.97 ms  p99 10.18 ms  cpu 85.0 µs/req  (1.05 cores)  rss 148 MiB  err 0.00%  genELU 0.14
+[267m40s] mixed-open-5k          uwebsockets@node26-docker rep 1:   5000 req/s  p50 0.09 ms  p99 1.23 ms  cpu 65.6 µs/req  (0.33 cores)  rss 98 MiB  err 0.00%  genLag p99 17 µs
+[268m33s] mixed-open-70pct       uwebsockets@node26-docker rep 1:  17733 req/s  p50 0.16 ms  p99 10.99 ms  cpu 48.2 µs/req  (0.86 cores)  rss 101 MiB  err 0.00%  genLag p99 154 µs
+[269m26s] mixed-open-5k          h3@bun-docker            rep 1:   5000 req/s  p50 0.11 ms  p99 1.38 ms  cpu 87.5 µs/req  (0.44 cores)  rss 78 MiB  err 0.00%  genLag p99 12 µs
+[270m19s] mixed-open-70pct       h3@bun-docker            rep 1:  12351 req/s  p50 0.17 ms  p99 4.93 ms  cpu 68.6 µs/req  (0.85 cores)  rss 77 MiB  err 0.00%  genLag p99 43 µs
+[271m11s] mixed-open-5k          uwebsockets@node24-docker rep 1:   5000 req/s  p50 0.09 ms  p99 1.19 ms  cpu 63.5 µs/req  (0.32 cores)  rss 110 MiB  err 0.00%  genLag p99 8 µs
+[272m04s] mixed-open-70pct       uwebsockets@node24-docker rep 1:  17612 req/s  p50 0.10 ms  p99 4.92 ms  cpu 47.3 µs/req  (0.83 cores)  rss 113 MiB  err 0.00%  genLag p99 198 µs
+[272m56s] mixed-open-5k          elysia@node24-docker     rep 1:   5000 req/s  p50 0.17 ms  p99 1.33 ms  cpu 96.8 µs/req  (0.48 cores)  rss 136 MiB  err 0.00%  genLag p99 12 µs
+[273m49s] mixed-open-70pct       elysia@node24-docker     rep 1:   9454 req/s  p50 0.15 ms  p99 3.49 ms  cpu 89.5 µs/req  (0.85 cores)  rss 136 MiB  err 0.00%  genLag p99 37 µs
+[274m42s] mixed-open-5k          fastify@node26-docker    rep 1:   5000 req/s  p50 0.11 ms  p99 1.15 ms  cpu 83.9 µs/req  (0.42 cores)  rss 116 MiB  err 0.00%  genLag p99 10 µs
+[275m35s] mixed-open-70pct       fastify@node26-docker    rep 1:  12762 req/s  p50 0.12 ms  p99 7.59 ms  cpu 65.3 µs/req  (0.83 cores)  rss 119 MiB  err 0.00%  genLag p99 48 µs
+[276m27s] mixed-open-5k          elysia@node26-docker     rep 1:   5000 req/s  p50 0.13 ms  p99 1.43 ms  cpu 98.9 µs/req  (0.49 cores)  rss 123 MiB  err 0.00%  genLag p99 11 µs
+[277m20s] mixed-open-70pct       elysia@node26-docker     rep 1:   9813 req/s  p50 0.13 ms  p99 3.32 ms  cpu 85.9 µs/req  (0.84 cores)  rss 128 MiB  err 0.00%  genLag p99 32 µs
+[278m13s] mixed-open-5k          nestjs-express@node26-docker rep 1:   5000 req/s  p50 0.14 ms  p99 1.33 ms  cpu 116.9 µs/req  (0.58 cores)  rss 133 MiB  err 0.00%  genLag p99 15 µs
+[279m06s] mixed-open-70pct       nestjs-express@node26-docker rep 1:   7774 req/s  p50 0.16 ms  p99 3.40 ms  cpu 104.3 µs/req  (0.81 cores)  rss 145 MiB  err 0.00%  genLag p99 26 µs
+[279m58s] mixed-open-5k          ultimate-express@node24-docker rep 1:   5000 req/s  p50 0.12 ms  p99 1.65 ms  cpu 97.5 µs/req  (0.49 cores)  rss 135 MiB  err 0.00%  genLag p99 16 µs
+[280m51s] mixed-open-70pct       ultimate-express@node24-docker rep 1:  10539 req/s  p50 0.14 ms  p99 6.89 ms  cpu 80.4 µs/req  (0.85 cores)  rss 140 MiB  err 0.00%  genLag p99 32 µs
+[281m44s] mixed-open-5k          express@bun-docker       rep 1:   5000 req/s  p50 0.11 ms  p99 1.46 ms  cpu 90.3 µs/req  (0.45 cores)  rss 106 MiB  err 0.00%  genLag p99 13 µs
+[282m37s] mixed-open-70pct       express@bun-docker       rep 1:  11036 req/s  p50 0.14 ms  p99 3.58 ms  cpu 74.3 µs/req  (0.82 cores)  rss 117 MiB  err 0.00%  genLag p99 38 µs
+[283m29s] mixed-open-5k          bun-serve@bun-docker     rep 1:   5000 req/s  p50 0.09 ms  p99 1.28 ms  cpu 65.5 µs/req  (0.33 cores)  rss 78 MiB  err 0.00%  genLag p99 9 µs
+[284m22s] mixed-open-70pct       bun-serve@bun-docker     rep 1:  17454 req/s  p50 0.16 ms  p99 6.01 ms  cpu 47.4 µs/req  (0.83 cores)  rss 79 MiB  err 0.00%  genLag p99 118 µs
+[285m14s] mixed-open-5k          fastify@bun-docker       rep 1:   5000 req/s  p50 0.10 ms  p99 1.35 ms  cpu 77.3 µs/req  (0.39 cores)  rss 110 MiB  err 0.00%  genLag p99 13 µs
+[286m07s] mixed-open-70pct       fastify@bun-docker       rep 1:  14063 req/s  p50 0.15 ms  p99 6.13 ms  cpu 60.8 µs/req  (0.86 cores)  rss 124 MiB  err 0.00%  genLag p99 62 µs
+[287m00s] mixed-open-5k          nestjs-node@node26-docker rep 1:   5000 req/s  p50 0.12 ms  p99 1.35 ms  cpu 103.9 µs/req  (0.52 cores)  rss 136 MiB  err 0.00%  genLag p99 17 µs
+[287m53s] mixed-open-70pct       nestjs-node@node26-docker rep 1:   9313 req/s  p50 0.14 ms  p99 3.90 ms  cpu 88.1 µs/req  (0.82 cores)  rss 145 MiB  err 0.00%  genLag p99 32 µs
+[288m46s] mixed-open-5k          nestjs-express@bun-docker rep 1:   5000 req/s  p50 0.14 ms  p99 1.87 ms  cpu 105.1 µs/req  (0.53 cores)  rss 139 MiB  err 0.00%  genLag p99 14 µs
+[289m39s] mixed-open-70pct       nestjs-express@bun-docker rep 1:   9044 req/s  p50 0.15 ms  p99 5.31 ms  cpu 92.6 µs/req  (0.84 cores)  rss 147 MiB  err 0.00%  genLag p99 37 µs
+[290m31s] mixed-open-5k          node-http@node24-docker  rep 1:   5000 req/s  p50 0.11 ms  p99 1.17 ms  cpu 87.1 µs/req  (0.44 cores)  rss 121 MiB  err 0.00%  genLag p99 13 µs
+[291m24s] mixed-open-70pct       node-http@node24-docker  rep 1:  11749 req/s  p50 0.15 ms  p99 4.06 ms  cpu 70.2 µs/req  (0.82 cores)  rss 133 MiB  err 0.00%  genLag p99 39 µs
+[292m17s] mixed-open-5k          nestjs-node@node24-docker rep 1:   5000 req/s  p50 0.14 ms  p99 1.32 ms  cpu 107.2 µs/req  (0.54 cores)  rss 153 MiB  err 0.00%  genLag p99 12 µs
+[293m10s] mixed-open-70pct       nestjs-node@node24-docker rep 1:   8579 req/s  p50 0.14 ms  p99 3.62 ms  cpu 94.7 µs/req  (0.81 cores)  rss 159 MiB  err 0.00%  genLag p99 30 µs
+[294m02s] mixed-open-5k          express@node26-docker    rep 1:   5000 req/s  p50 0.12 ms  p99 1.22 ms  cpu 101.5 µs/req  (0.51 cores)  rss 121 MiB  err 0.00%  genLag p99 12 µs
+[294m55s] mixed-open-70pct       express@node26-docker    rep 1:   9505 req/s  p50 0.13 ms  p99 2.69 ms  cpu 86.6 µs/req  (0.82 cores)  rss 119 MiB  err 0.00%  genLag p99 29 µs
+[295m48s] mixed-open-5k          nestjs-fastify@node26-docker rep 1:   5000 req/s  p50 0.13 ms  p99 1.34 ms  cpu 102.9 µs/req  (0.51 cores)  rss 140 MiB  err 0.00%  genLag p99 11 µs
+[296m41s] mixed-open-70pct       nestjs-fastify@node26-docker rep 1:   9173 req/s  p50 0.16 ms  p99 6.17 ms  cpu 88.6 µs/req  (0.81 cores)  rss 153 MiB  err 0.00%  genLag p99 31 µs
+[297m33s] mixed-open-5k          nestjs-node@bun-docker   rep 1:   5000 req/s  p50 0.12 ms  p99 1.75 ms  cpu 96.5 µs/req  (0.48 cores)  rss 134 MiB  err 0.00%  genLag p99 13 µs
+[298m27s] mixed-open-70pct       nestjs-node@bun-docker   rep 1:  10888 req/s  p50 0.16 ms  p99 4.98 ms  cpu 77.1 µs/req  (0.84 cores)  rss 145 MiB  err 0.00%  genLag p99 37 µs
+[299m19s] mixed-open-5k          nestjs-fastify@bun-docker rep 1:   5000 req/s  p50 0.12 ms  p99 1.73 ms  cpu 100.4 µs/req  (0.50 cores)  rss 135 MiB  err 0.00%  genLag p99 15 µs
+[300m12s] mixed-open-70pct       nestjs-fastify@bun-docker rep 1:  10178 req/s  p50 0.20 ms  p99 5.85 ms  cpu 81.6 µs/req  (0.83 cores)  rss 148 MiB  err 0.00%  genLag p99 33 µs
+[301m05s] mixed-open-5k          hono@bun-docker          rep 1:   5000 req/s  p50 0.10 ms  p99 1.32 ms  cpu 73.5 µs/req  (0.37 cores)  rss 82 MiB  err 0.00%  genLag p99 7 µs
+[301m58s] mixed-open-70pct       hono@bun-docker          rep 1:  15034 req/s  p50 0.12 ms  p99 4.71 ms  cpu 56.2 µs/req  (0.84 cores)  rss 82 MiB  err 0.00%  genLag p99 61 µs
+[302m50s] mixed-open-5k          node-http@bun-docker     rep 1:   5000 req/s  p50 0.10 ms  p99 1.35 ms  cpu 74.5 µs/req  (0.37 cores)  rss 95 MiB  err 0.00%  genLag p99 18 µs
+[303m43s] mixed-open-70pct       node-http@bun-docker     rep 1:  14273 req/s  p50 0.14 ms  p99 4.66 ms  cpu 58.5 µs/req  (0.84 cores)  rss 102 MiB  err 0.00%  genLag p99 65 µs
+[304m35s] mixed-open-5k          elysia@bun-docker        rep 1:   5000 req/s  p50 0.09 ms  p99 1.32 ms  cpu 71.0 µs/req  (0.36 cores)  rss 85 MiB  err 0.00%  genLag p99 5 µs
+[305m28s] mixed-open-70pct       elysia@bun-docker        rep 1:  16715 req/s  p50 0.20 ms  p99 6.88 ms  cpu 50.9 µs/req  (0.85 cores)  rss 87 MiB  err 0.00%  genLag p99 89 µs
+[306m21s] mixed-open-5k          h3@node26-docker         rep 1:   5000 req/s  p50 0.12 ms  p99 1.69 ms  cpu 106.3 µs/req  (0.53 cores)  rss 122 MiB  err 0.00%  genLag p99 18 µs
+[307m14s] mixed-open-70pct       h3@node26-docker         rep 1:   9450 req/s  p50 0.14 ms  p99 4.96 ms  cpu 88.5 µs/req  (0.84 cores)  rss 126 MiB  err 0.00%  genLag p99 32 µs
+[308m06s] mixed-open-5k          nestjs-express@node24-docker rep 1:   5000 req/s  p50 0.15 ms  p99 1.70 ms  cpu 122.5 µs/req  (0.61 cores)  rss 155 MiB  err 0.00%  genLag p99 14 µs
+[308m59s] mixed-open-70pct       nestjs-express@node24-docker rep 1:   7311 req/s  p50 0.17 ms  p99 2.89 ms  cpu 111.4 µs/req  (0.81 cores)  rss 163 MiB  err 0.00%  genLag p99 26 µs
+[309m52s] mixed-open-5k          h3@node24-docker         rep 1:   5000 req/s  p50 0.13 ms  p99 1.68 ms  cpu 110.1 µs/req  (0.55 cores)  rss 139 MiB  err 0.00%  genLag p99 15 µs
+[310m45s] mixed-open-70pct       h3@node24-docker         rep 1:   8884 req/s  p50 0.14 ms  p99 5.06 ms  cpu 94.5 µs/req  (0.84 cores)  rss 145 MiB  err 0.00%  genLag p99 33 µs
+[311m37s] mixed-open-5k          node-http@node26-docker  rep 1:   5000 req/s  p50 0.11 ms  p99 1.25 ms  cpu 83.0 µs/req  (0.42 cores)  rss 114 MiB  err 0.00%  genLag p99 12 µs
+[312m30s] mixed-open-70pct       node-http@node26-docker  rep 1:  12794 req/s  p50 0.12 ms  p99 4.09 ms  cpu 67.1 µs/req  (0.86 cores)  rss 117 MiB  err 0.00%  genLag p99 49 µs
+[313m22s] mixed-open-5k          fastify@node24-docker    rep 1:   5000 req/s  p50 0.11 ms  p99 1.08 ms  cpu 84.5 µs/req  (0.42 cores)  rss 131 MiB  err 0.00%  genLag p99 11 µs
+[314m15s] mixed-open-70pct       fastify@node24-docker    rep 1:  12035 req/s  p50 0.13 ms  p99 4.93 ms  cpu 68.5 µs/req  (0.82 cores)  rss 136 MiB  err 0.00%  genLag p99 41 µs
+[315m08s] mixed-open-5k          hono@node26-docker       rep 1:   5000 req/s  p50 0.14 ms  p99 1.75 ms  cpu 108.3 µs/req  (0.54 cores)  rss 124 MiB  err 0.00%  genLag p99 15 µs
+[316m01s] mixed-open-70pct       hono@node26-docker       rep 1:   8999 req/s  p50 0.17 ms  p99 7.85 ms  cpu 94.5 µs/req  (0.85 cores)  rss 135 MiB  err 0.00%  genLag p99 31 µs
+[316m53s] mixed-open-5k          hono@node24-docker       rep 1:   5000 req/s  p50 0.13 ms  p99 1.63 ms  cpu 111.6 µs/req  (0.56 cores)  rss 142 MiB  err 0.00%  genLag p99 13 µs
+[317m46s] mixed-open-70pct       hono@node24-docker       rep 1:   8526 req/s  p50 0.17 ms  p99 4.17 ms  cpu 98.2 µs/req  (0.84 cores)  rss 144 MiB  err 0.00%  genLag p99 32 µs
+[318m39s] mixed-open-5k          nestjs-fastify@node24-docker rep 1:   5000 req/s  p50 0.13 ms  p99 1.52 ms  cpu 113.7 µs/req  (0.57 cores)  rss 162 MiB  err 0.00%  genLag p99 11 µs
+[319m32s] mixed-open-70pct       nestjs-fastify@node24-docker rep 1:   8269 req/s  p50 0.14 ms  p99 3.92 ms  cpu 99.4 µs/req  (0.82 cores)  rss 155 MiB  err 0.00%  genLag p99 31 µs
+[320m24s] mixed-open-5k          ultimate-express@node26-docker rep 1:   5000 req/s  p50 0.14 ms  p99 2.60 ms  cpu 111.0 µs/req  (0.55 cores)  rss 115 MiB  err 0.00%  genLag p99 18 µs
+[321m17s] mixed-open-70pct       ultimate-express@node26-docker rep 1:  10065 req/s  p50 0.21 ms  p99 13.12 ms  cpu 95.1 µs/req  (0.96 cores)  rss 118 MiB  err 0.00%  genLag p99 37 µs
+[322m10s] mixed-open-5k          express@node24-docker    rep 1:   5000 req/s  p50 0.13 ms  p99 1.14 ms  cpu 105.5 µs/req  (0.53 cores)  rss 132 MiB  err 0.00%  genLag p99 15 µs
+[323m03s] mixed-open-70pct       express@node24-docker    rep 1:   8952 req/s  p50 0.17 ms  p99 3.33 ms  cpu 90.4 µs/req  (0.81 cores)  rss 135 MiB  err 0.00%  genLag p99 32 µs
+[323m56s] mixed-open-70pct       nestjs-node@bun-docker   rep 2:  10888 req/s  p50 0.15 ms  p99 4.65 ms  cpu 75.1 µs/req  (0.82 cores)  rss 150 MiB  err 0.00%  genLag p99 36 µs
+[324m48s] mixed-open-70pct       h3@node26-docker         rep 2:   9450 req/s  p50 0.13 ms  p99 6.45 ms  cpu 87.4 µs/req  (0.83 cores)  rss 128 MiB  err 0.00%  genLag p99 32 µs
+[325m41s] mixed-open-70pct       node-http@node26-docker  rep 2:  12794 req/s  p50 0.13 ms  p99 4.80 ms  cpu 66.6 µs/req  (0.85 cores)  rss 115 MiB  err 0.00%  genLag p99 47 µs
+[326m34s] mixed-open-70pct       nestjs-fastify@bun-docker rep 2:  10178 req/s  p50 0.15 ms  p99 4.48 ms  cpu 80.7 µs/req  (0.82 cores)  rss 148 MiB  err 0.00%  genLag p99 36 µs
+[327m27s] mixed-open-70pct       nestjs-node@node26-docker rep 2:   9313 req/s  p50 0.18 ms  p99 4.21 ms  cpu 86.9 µs/req  (0.81 cores)  rss 144 MiB  err 0.00%  genLag p99 32 µs
+[328m20s] mixed-open-70pct       nestjs-node@node24-docker rep 2:   8579 req/s  p50 0.17 ms  p99 4.04 ms  cpu 94.3 µs/req  (0.81 cores)  rss 151 MiB  err 0.00%  genLag p99 31 µs
+[329m13s] mixed-open-70pct       express@node26-docker    rep 2:   9505 req/s  p50 0.14 ms  p99 2.15 ms  cpu 86.1 µs/req  (0.82 cores)  rss 119 MiB  err 0.00%  genLag p99 27 µs
+[330m06s] mixed-open-70pct       nestjs-fastify@node24-docker rep 2:   8269 req/s  p50 0.17 ms  p99 4.03 ms  cpu 101.9 µs/req  (0.84 cores)  rss 154 MiB  err 0.00%  genLag p99 30 µs
+[330m59s] mixed-open-70pct       hono@node26-docker       rep 2:   8999 req/s  p50 0.17 ms  p99 7.57 ms  cpu 94.0 µs/req  (0.85 cores)  rss 131 MiB  err 0.00%  genLag p99 34 µs
+[331m52s] mixed-open-70pct       fastify@node24-docker    rep 2:  12035 req/s  p50 0.14 ms  p99 4.96 ms  cpu 69.4 µs/req  (0.84 cores)  rss 135 MiB  err 0.00%  genLag p99 37 µs
+[332m45s] mixed-open-70pct       ultimate-express@node26-docker rep 2:  10065 req/s  p50 0.18 ms  p99 8.95 ms  cpu 96.6 µs/req  (0.97 cores)  rss 118 MiB  err 0.00%  genLag p99 40 µs
+[333m38s] mixed-open-70pct       fastify@bun-docker       rep 2:  14063 req/s  p50 0.13 ms  p99 4.32 ms  cpu 58.2 µs/req  (0.82 cores)  rss 125 MiB  err 0.00%  genLag p99 69 µs
+[334m31s] mixed-open-70pct       hono@bun-docker          rep 2:  15034 req/s  p50 0.13 ms  p99 5.41 ms  cpu 56.9 µs/req  (0.86 cores)  rss 82 MiB  err 0.00%  genLag p99 59 µs
+[335m23s] mixed-open-70pct       nestjs-express@bun-docker rep 2:   9044 req/s  p50 0.14 ms  p99 4.37 ms  cpu 90.6 µs/req  (0.82 cores)  rss 157 MiB  err 0.00%  genLag p99 33 µs
+[336m16s] mixed-open-70pct       node-http@node24-docker  rep 2:  11749 req/s  p50 0.16 ms  p99 4.40 ms  cpu 70.7 µs/req  (0.83 cores)  rss 130 MiB  err 0.00%  genLag p99 43 µs
+[337m09s] mixed-open-70pct       elysia@bun-docker        rep 2:  16715 req/s  p50 0.18 ms  p99 5.85 ms  cpu 51.5 µs/req  (0.86 cores)  rss 88 MiB  err 0.00%  genLag p99 87 µs
+[338m02s] mixed-open-70pct       elysia@node26-docker     rep 2:   9813 req/s  p50 0.15 ms  p99 4.78 ms  cpu 84.9 µs/req  (0.83 cores)  rss 128 MiB  err 0.00%  genLag p99 36 µs
+[338m55s] mixed-open-70pct       nestjs-express@node26-docker rep 2:   7774 req/s  p50 0.16 ms  p99 3.71 ms  cpu 104.0 µs/req  (0.81 cores)  rss 142 MiB  err 0.00%  genLag p99 27 µs
+[339m48s] mixed-open-70pct       ultimate-express@node24-docker rep 2:  10539 req/s  p50 0.14 ms  p99 7.18 ms  cpu 82.6 µs/req  (0.87 cores)  rss 139 MiB  err 0.00%  genLag p99 37 µs
+[340m41s] mixed-open-70pct       elysia@node24-docker     rep 2:   9454 req/s  p50 0.14 ms  p99 3.63 ms  cpu 87.5 µs/req  (0.83 cores)  rss 142 MiB  err 0.00%  genLag p99 36 µs
+[341m34s] mixed-open-70pct       hono@node24-docker       rep 2:   8526 req/s  p50 0.17 ms  p99 4.97 ms  cpu 100.4 µs/req  (0.86 cores)  rss 144 MiB  err 0.00%  genLag p99 32 µs
+[342m27s] mixed-open-70pct       nestjs-fastify@node26-docker rep 2:   9173 req/s  p50 0.18 ms  p99 4.07 ms  cpu 87.6 µs/req  (0.80 cores)  rss 152 MiB  err 0.00%  genLag p99 31 µs
+[343m20s] mixed-open-70pct       bun-serve@bun-docker     rep 2:  17454 req/s  p50 0.13 ms  p99 5.30 ms  cpu 48.2 µs/req  (0.84 cores)  rss 80 MiB  err 0.00%  genLag p99 138 µs
+[344m13s] mixed-open-70pct       h3@node24-docker         rep 2:   8884 req/s  p50 0.15 ms  p99 9.41 ms  cpu 93.8 µs/req  (0.83 cores)  rss 137 MiB  err 0.00%  genLag p99 31 µs
+[345m06s] mixed-open-70pct       uwebsockets@node24-docker rep 2:  17612 req/s  p50 0.13 ms  p99 6.00 ms  cpu 48.1 µs/req  (0.85 cores)  rss 114 MiB  err 0.00%  genLag p99 167 µs
+[345m58s] mixed-open-70pct       express@node24-docker    rep 2:   8952 req/s  p50 0.14 ms  p99 2.69 ms  cpu 90.3 µs/req  (0.81 cores)  rss 132 MiB  err 0.00%  genLag p99 31 µs
+[346m51s] mixed-open-70pct       uwebsockets@node26-docker rep 2:  17733 req/s  p50 0.15 ms  p99 6.73 ms  cpu 47.0 µs/req  (0.83 cores)  rss 100 MiB  err 0.00%  genLag p99 166 µs
+[347m44s] mixed-open-70pct       fastify@node26-docker    rep 2:  12762 req/s  p50 0.14 ms  p99 2.82 ms  cpu 62.3 µs/req  (0.79 cores)  rss 122 MiB  err 0.00%  genLag p99 41 µs
+[348m37s] mixed-open-70pct       node-http@bun-docker     rep 2:  14273 req/s  p50 0.13 ms  p99 4.75 ms  cpu 58.4 µs/req  (0.83 cores)  rss 108 MiB  err 0.00%  genLag p99 59 µs
+[349m30s] mixed-open-70pct       nestjs-express@node24-docker rep 2:   7311 req/s  p50 0.16 ms  p99 4.39 ms  cpu 112.9 µs/req  (0.83 cores)  rss 150 MiB  err 0.00%  genLag p99 28 µs
+[350m23s] mixed-open-70pct       express@bun-docker       rep 2:  11036 req/s  p50 0.13 ms  p99 4.82 ms  cpu 75.6 µs/req  (0.83 cores)  rss 118 MiB  err 0.00%  genLag p99 39 µs
+[351m15s] mixed-open-70pct       h3@bun-docker            rep 2:  12351 req/s  p50 0.14 ms  p99 3.85 ms  cpu 67.3 µs/req  (0.83 cores)  rss 77 MiB  err 0.00%  genLag p99 40 µs
+[351m15s] done. summary → results/2026-12-02-amd-ryzen/docker/summary.md
+===== exit 0

@@ -2,7 +2,24 @@
   "name": "nodejs-bun-backend-benchmark",
   "version": "0.1.0",
   "private": true,
-  "description": "Reproducible engineering benchmark of TypeScript backend frameworks on Node.js and Bun",
+  "description": "Reproducible performance study of 12 TypeScript HTTP backends (Express, Fastify, Hono, Elysia, h3, NestJS \u00d7 3 adapters, ultimate-express, uWebSockets.js, node:http, Bun.serve) on Node.js 24, Node.js 26 and Bun, on ARM64 and x86-64",
+  "author": "Igor Filimonov",
+  "license": "(MIT AND CC-BY-4.0)",
+  "keywords": [
+    "benchmark",
+    "nodejs",
+    "bun",
+    "typescript",
+    "http-framework",
+    "express",
+    "fastify",
+    "hono",
+    "elysia",
+    "nestjs",
+    "h3",
+    "uwebsockets",
+    "performance"
+  ],
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "engines": {
@@ -18,7 +35,12 @@
     "bench": "node bench/src/harness/run.ts",
     "report": "node bench/src/report/summarize.ts",
     "metrics:static": "node bench/src/metrics/static.ts",
-    "test:equivalence": "node bench/src/equivalence/check.ts"
+    "test:equivalence": "node bench/src/equivalence/check.ts",
+    "report:analysis": "node bench/src/report/analyze.ts --study results/2026-12-01-m4max && node bench/src/report/analyze.ts --study results/2026-12-02-amd-ryzen",
+    "report:comparison": "node bench/src/report/compare.ts --extras results/2026-12-02-amd-ryzen && node bench/src/report/compare.ts --compare results/2026-12-01-m4max results/2026-12-02-amd-ryzen --out results/comparison-m4max-vs-amd-ryzen",
+    "report:pages": "node bench/src/report/pages.ts --mac results/2026-12-01-m4max --amd results/2026-12-02-amd-ryzen --out comparisons",
+    "report:stats": "node bench/src/report/study-stats.ts results/2026-12-01-m4max results/2026-12-02-amd-ryzen --out results",
+    "report:all": "pnpm report:analysis && pnpm report:comparison && pnpm report:pages && pnpm report:stats"
   },
   "devDependencies": {
     "@types/node": "24.19.4",

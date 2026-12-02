@@ -52,7 +52,11 @@ export async function captureEnvironment(plan: Plan): Promise<Record<string, unk
                 ((await tryRun('sh', ['-c', 'grep -H . /sys/devices/system/cpu/vulnerabilities/* 2>/dev/null'])) ?? '')
                   .split('\n')
                   .filter((line) => line.includes(':') && !/:Not affected$/.test(line))
-                  .map((line) => [line.slice(line.lastIndexOf('/') + 1, line.indexOf(':')), line.slice(line.indexOf(':') + 1)]),
+                  .map((line) => {
+                    // "<dir>/vulnerabilities/<name>:<status>" — the status itself may contain ':' and '/'
+                    const rest = line.slice(line.indexOf('/vulnerabilities/') + '/vulnerabilities/'.length);
+                    return [rest.slice(0, rest.indexOf(':')), rest.slice(rest.indexOf(':') + 1)];
+                  }),
               ),
             },
     },

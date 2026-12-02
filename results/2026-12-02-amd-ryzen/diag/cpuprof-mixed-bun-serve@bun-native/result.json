@@ -1,0 +1,174 @@
+{
+ "id": "cpuprof-mixed-bun-serve@bun-native",
+ "kind": "cpu-prof",
+ "target": "bun-serve@bun-native",
+ "scenario": "mixed",
+ "rate": 5000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?",
+ "finishedAt": "2026-12-02T06:09:19.708Z",
+ "throughput": 5000,
+ "errors": 0,
+ "latencyMs": {
+  "count": 100000,
+  "mean": 0.154,
+  "stdev": 0.262,
+  "min": 0.034,
+  "p50": 0.082,
+  "p90": 0.198,
+  "p95": 0.746,
+  "p99": 1.35,
+  "p999": 2.253,
+  "max": 4.163
+ },
+ "profile": {
+  "sampledMs": 30723,
+  "busyMs": 30723,
+  "idlePercentOfSampled": 0,
+  "byCategory": [
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 51.2
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 40.3
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 6.8
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 1.6
+   },
+   {
+    "name": "node-core",
+    "percentOfBusy": 0.1
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "getAdminStats shared/dist/service.js:204",
+    "percentOfBusy": 23.2
+   },
+   {
+    "fn": "json :0",
+    "percentOfBusy": 16.9
+   },
+   {
+    "fn": "listProducts shared/dist/service.js:80",
+    "percentOfBusy": 16.6
+   },
+   {
+    "fn": "(anonymous) :0",
+    "percentOfBusy": 4.6
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 4.1
+   },
+   {
+    "fn": "sort :0",
+    "percentOfBusy": 2.5
+   },
+   {
+    "fn": "runChecks zod/v4/core/schemas.js:34",
+    "percentOfBusy": 2
+   },
+   {
+    "fn": "visit shared/dist/service.js:117",
+    "percentOfBusy": 1.9
+   },
+   {
+    "fn": "parse :0",
+    "percentOfBusy": 1.9
+   },
+   {
+    "fn": "Hmac :0",
+    "percentOfBusy": 1.8
+   },
+   {
+    "fn": "(anonymous) shared/dist/service.js:220",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "listOrders shared/dist/service.js:109",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "toProductSummary shared/dist/service.js:281",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "Buffer :0",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "toString :0",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "verify shared/dist/auth.js:26",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "performIteration :1",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "toOrderSummary shared/dist/service.js:304",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "validate shared/dist/validation.js:2",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "fromEntries :1",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "digest :0",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "(anonymous) zod/v4/core/schemas.js:2303",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "update :0",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "next :0",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "handleCatchall zod/v4/core/schemas.js:951",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "URLSearchParams :0",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "queryOf backend-bun-serve/dist/http/request.js:2",
+    "percentOfBusy": 0.4
+   },
+   {
+    "fn": "finalizeIssue zod/v4/core/util.js:573",
+    "percentOfBusy": 0.3
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 0.3
+   },
+   {
+    "fn": "Error :0",
+    "percentOfBusy": 0.3
+   }
+  ]
+ }
+}

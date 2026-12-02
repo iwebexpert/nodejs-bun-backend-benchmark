@@ -146,22 +146,35 @@ not part of this repository; the findings that shaped the method are:
 - **Generator cross-check.** On identical single-URL runs the generator agreed with autocannon 9.0.0
   within ±1 % natively and ±1–3 % in Docker on a heavier endpoint; on a light endpoint autocannon itself
   was the bottleneck (≈ 60 k vs. 67 k req/s).
-- The macOS loopback ceiling, the memory-limit effect on V8 sizing and the constant generator
-  configuration (above and in §8) were also found in the pilot.
+- The native macOS ceiling observed in calibration, the memory-limit effect on V8 sizing and the constant
+  generator configuration (above and in §8) were also found in the pilot.
 
 ## 8. Known limitations
 
 Platform-specific differences of the second study (AMD Ryzen 7 H 255 in a Proxmox KVM guest) and its
 hypotheses are documented in [amd-study-plan.md](amd-study-plan.md).
 
+- **Statistical interpretation.** Results are medians of 3–5 interleaved repetitions with the between-run
+  coefficient of variation; no confidence intervals or formal tests are computed. Differences below 5 % are
+  reported as *not distinguishable* — a practical threshold derived from the observed run-to-run variation,
+  not a formal equivalence test (equal medians do not prove equal performance, and equal throughput does not
+  mean equal cost: compare CPU per request at equal load). Endpoint classes are single repetitions and are
+  interpreted only for differences above about 10 %; tail percentiles near saturation (p99.9 at 70 %) only for
+  differences of 1.5× or more.
+- **Diagnostics are not causal proof.** CPU profiles and GC traces (separate experiments, never part of the
+  comparison tables) show where time is spent under a profiler at one load level; they can make a hypothesis
+  more or less plausible. Causal statements would require interventions that change the implementations.
+- **Saturation behaviour is setup-specific.** The latency knee observed between 70 and 85 % of a process's own
+  closed-model maximum applies to one process, 64 connections and this workload — not to every backend.
 - One process per server (no clustering), by design of this study.
 - Shared business logic and validation: the study isolates the cost of the HTTP layer, routing,
   middleware/DI and error handling. Framework-native validators/serialisers (TypeBox/Ajv,
   class-validator, response schemas) are a possible separate track, not part of the main comparison.
-- **macOS loopback ceiling:** natively on macOS a trivial single-process server saturates at
-  ≈ 47 k req/s while neither server nor generator is CPU-bound (the same generator reaches ≈ 319 k
-  req/s in Docker). Native macOS is therefore a secondary "workstation" view and excludes
-  light-endpoint scenarios; Linux (Docker, or bare metal with `taskset` pinning via `plan.native`)
+- **Native macOS ceiling (observed in calibration):** in the pilot's calibration on the Mac Studio a trivial
+  single-process server reached ≈ 47 k req/s natively while neither the server nor the generator was CPU-bound
+  (the same generator reached ≈ 319 k req/s in Docker). This is the observed limit of that setup — the macOS
+  network path with this generator configuration — not a general limit of macOS. Native macOS is therefore a
+  secondary "workstation" view and excludes light-endpoint scenarios; Linux (Docker, or bare metal with `taskset` pinning via `plan.native`)
   is the primary environment.
 - macOS cannot pin CPUs; native results include OS scheduling noise and P/E-core placement.
 - Container memory limits change V8 heap sizing (lower RSS in Docker than natively).

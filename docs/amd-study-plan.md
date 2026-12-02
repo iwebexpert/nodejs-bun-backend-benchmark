@@ -1,5 +1,7 @@
 # AMD Ryzen study plan (second platform)
 
+> **Results:** [results/2026-12-02-amd-ryzen/REPORT.md](../results/2026-12-02-amd-ryzen/REPORT.md) · cross-platform analysis: [results/comparison-m4max-vs-amd-ryzen/REPORT.md](../results/comparison-m4max-vs-amd-ryzen/REPORT.md). This page documents the design as planned and as run.
+
 The second study runs on a GMKtec mini PC with an **AMD Ryzen 7 H 255** (Zen 4, 8 cores / 16 threads,
 AVX-512) inside a dedicated Proxmox VE KVM guest (Ubuntu 24.04, kernel 6.8, 14 vCPU of CPU type `host`,
 32 GiB, ballooning and KSM off). Its purpose is not only to repeat the Apple M4 Max measurements on x86-64,
@@ -19,15 +21,20 @@ Different, by design or by necessity — every comparison across machines uses r
 |---|---|---|---|
 | Docker | Docker Desktop: Linux VM on macOS | Docker Engine directly in the Linux guest | no extra VM layer in the AMD Docker path |
 | CPU | 10 P + 4 E cores, vCPUs float over P/E cores | 14 vCPU threads float over 8 cores / 16 SMT threads of the host | an SMT sibling may be shared; measured as steal and run-to-run variance |
-| Native | macOS, unpinned, 15 targets, reduced scenarios (loopback ceiling) | Linux, pinned with `taskset`, all 21 targets, same windows as Docker | Linux native is a full environment, not a secondary view |
-| Mixed closed repetitions | 3 (+2 supplementary when unstable) | 5 Docker / 3 native (+2 supplementary when unstable) | narrower intervals on AMD |
+| Native | macOS, unpinned, 15 targets, reduced scenarios (≈ 47k req/s ceiling observed natively in calibration) | Linux, pinned with `taskset`, all 21 targets, same windows as Docker | Linux native is a full environment, not a secondary view |
+| Mixed closed repetitions | 3 (+2 supplementary when unstable) | 4 Docker / 3 native (+2 supplementary when unstable) | narrower intervals on AMD |
 | Docker images | rebuilt per stage (image IDs changed: BuildKit attestations) | built once, attestations off, bases pinned by digest, IDs verified before every stage | identical images all night |
 | Base images | tags resolved at build time | the same tags pinned by index digest (`docker/base-images.json`) | Debian base layers may differ from the M4 Max images; runtime versions are identical |
 | Bun build | native `1.4.5+826ef2a6f` on macOS | `1.4.5+a7733435c` natively and in the image | different build revisions of the same release |
 | Interference metrics | load average, macOS thermal state | per-run steal/busy per vCPU group, per-minute steal, memory, disk | runs with steal > 2 % are flagged |
 | Temperature / frequency | thermal warnings only | not visible inside the guest | host-side observation recommended (read-only) |
 
-## Night plan (≈ 11 h expected, hard deadline 12 h; optional stages are budget-gated)
+## Night plan (as run on 2026-12-02: ≈ 9.3 h expected, budget 10.5 h; optional stages are budget-gated)
+
+Adjusted at the start of the night so that the analysis could be finished the same morning: Docker mixed × 4
+(planned × 5), open 5 000 req/s × 1 in Docker and natively (planned × 2), load curves 4 targets × 3 levels
+(planned 6 × 4). All 53 targets and all scenario types were kept. vCPU pinning was not applied (the Proxmox
+host was not reachable from the workstation); see `results/2026-12-02-amd-ryzen/host-notes.txt`.
 
 | Stage | Content | Runs | ≈ min |
 |---|---|---|---|
@@ -35,10 +42,10 @@ Different, by design or by necessity — every comparison across machines uses r
 | ready-check (gate) | 7 targets, one per runtime/environment incl. first-time native Elysia, h3, ultimate-express | 14 | 5 |
 | calibration | generator headroom: health and mixed on uWebSockets.js and Bun.serve, Docker and native | 8 | 4 |
 | sentinel start / mid / end | node:http@Node 24 and Bun.serve in Docker, mixed closed — session drift | 6 | 7 |
-| **Docker series** | 32 targets: mixed closed × 5, five endpoint classes × 1, open 5 000 req/s × 2, open 70 % × 2 | 448 | 416 |
-| **native series** | 21 targets: mixed closed × 3, health × 1, orders-write × 1, open 5 000 req/s × 2 | 147 | 146 |
+| **Docker series** | 32 targets: mixed closed × 4, five endpoint classes × 1, open 5 000 req/s × 1, open 70 % × 2 | 384 | 352 |
+| **native series** | 21 targets: mixed closed × 3, health × 1, orders-write × 1, open 5 000 req/s × 1 | 126 | 127 |
 | supplement | +2 mixed repetitions where CV > 5 % (Docker) / 3 % (native), drift > 5 % or errors | ≤ ~20 | ≤ 25 |
-| load curves | 6 targets × open 30 / 50 / 85 / 95 % of own maximum (5 000 req/s and 70 % come from the main series) | 24 | 21 |
+| load curves | 4 targets × open 50 / 85 / 95 % of own maximum (5 000 req/s and 70 % come from the main series) | 12 | 11 |
 | diagnostics | 27 experiments: CPU profiles, GC traces, heap configuration | 26 load + 1 | 20 |
 | static, report | static metrics, summaries, tables, charts (10 min are always reserved before the deadline) | — | 5 |
 | reserve | interference pauses and re-measurements | — | ≈ 60 |

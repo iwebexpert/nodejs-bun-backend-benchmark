@@ -1,0 +1,186 @@
+{
+ "id": "cpuprof-mixed-hono@node24-native",
+ "kind": "cpu-prof",
+ "target": "hono@node24-native",
+ "scenario": "mixed",
+ "rate": 5000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?",
+ "finishedAt": "2026-12-02T06:08:15.749Z",
+ "throughput": 5000,
+ "errors": 0,
+ "latencyMs": {
+  "count": 100000,
+  "mean": 0.249,
+  "stdev": 0.496,
+  "min": 0.046,
+  "p50": 0.115,
+  "p90": 0.511,
+  "p95": 1.083,
+  "p99": 2.183,
+  "p999": 7.119,
+  "max": 12.135
+ },
+ "profile": {
+  "sampledMs": 31481,
+  "busyMs": 13894,
+  "idlePercentOfSampled": 55.9,
+  "byCategory": [
+   {
+    "name": "node-core",
+    "percentOfBusy": 24.3
+   },
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 23.3
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 22.3
+   },
+   {
+    "name": "hono",
+    "percentOfBusy": 15.4
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 4.5
+   },
+   {
+    "name": "@hono/node-server",
+    "percentOfBusy": 3.6
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 3.5
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 3.1
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "writeUtf8String :0",
+    "percentOfBusy": 13.6
+   },
+   {
+    "fn": "getAdminStats shared/dist/service.js:204",
+    "percentOfBusy": 12.6
+   },
+   {
+    "fn": "json hono/dist/context.js:336",
+    "percentOfBusy": 7.5
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 4.3
+   },
+   {
+    "fn": "Hmac node:internal/crypto/hash:215",
+    "percentOfBusy": 3.4
+   },
+   {
+    "fn": "(anonymous) backend-hono/dist/routes/products.js:5",
+    "percentOfBusy": 3.1
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 3.1
+   },
+   {
+    "fn": "listProducts shared/dist/service.js:80",
+    "percentOfBusy": 2.4
+   },
+   {
+    "fn": "digest node:internal/crypto/hash:234",
+    "percentOfBusy": 2.2
+   },
+   {
+    "fn": "dispatch hono/dist/compose.js:24",
+    "percentOfBusy": 1.9
+   },
+   {
+    "fn": "decodeSegment shared/dist/auth.js:63",
+    "percentOfBusy": 1.9
+   },
+   {
+    "fn": "(anonymous) hono/dist/validator/validator.js:8",
+    "percentOfBusy": 1.8
+   },
+   {
+    "fn": "listOrders shared/dist/service.js:109",
+    "percentOfBusy": 1.6
+   },
+   {
+    "fn": "AppError shared/dist/errors.js:9",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "(anonymous) shared/dist/service.js:220",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "inst._zod.run zod/v4/core/schemas.js:97",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "parserOnHeadersComplete node:_http_common:77",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "_addHeaderLine node:_http_incoming:453",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "(anonymous) hono/dist/request.js:105",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "parserOnIncoming node:_http_server:1167",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "base64urlWrite :0",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "set node:internal/deps/undici/undici:11554",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "inst._zod.parse zod/v4/core/schemas.js:1199",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "buildOutgoingHttpHeaders @hono/node-server/dist/index.mjs:822",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "verify shared/dist/auth.js:26",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "resOnFinish node:_http_server:1096",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "runMicrotasks :0",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "_Request node:internal/deps/undici/undici:12180",
+    "percentOfBusy": 0.5
+   }
+  ]
+ }
+}

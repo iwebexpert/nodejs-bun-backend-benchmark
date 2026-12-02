@@ -37,7 +37,7 @@ pnpm bench --plan bench/plans/amd/full-native.json --out results/<id>/native
 If a run is interrupted, repeat the same command with `--resume`: completed contract,
 equivalence, cold-start and load-run records are kept and skipped.
 
-Each harness run writes `<out>/progress-<plan name>.json` (status, runs planned/measured/resumed/failed,
+Each harness run writes `<out>/progress-<plan name>.json` (local operational state, not published with a study; the orchestrator keeps the same record in `study-state.json`: status, runs planned/measured/resumed/failed,
 excluded targets, current run, resume command). The file is per plan, so a supplementary plan written into
 the same `--out` directory does not overwrite the main plan's record.
 
@@ -95,6 +95,16 @@ pnpm metrics:static --backend all --out results/<run-id>       # LOC, dependenci
 pnpm report results/<run-id>                                   # regenerate including static metrics
 ```
 
+Derived analysis for the published studies (deterministic, regenerated from the stored raw records):
+
+```bash
+pnpm report:analysis     # results/<study>/analysis/tables.md, analysis.json, charts/ (bench/src/report/analyze.ts)
+pnpm report:comparison   # AMD extras + cross-study tables and charts (bench/src/report/compare.ts)
+pnpm report:pages        # comparisons/*.md and their charts (bench/src/report/pages.ts)
+pnpm report:stats        # results/STATISTICS.md, results/statistics.json (bench/src/report/study-stats.ts)
+pnpm report:all          # all of the above
+```
+
 Check `summary.md` → "Validity flags" first. Flagged rows (not server-bound, generator saturated,
 drift, errors, overload) must be explained or re-run before any comparison is published.
 
@@ -102,7 +112,7 @@ drift, errors, overload) must be explained or re-run before any comparison is pu
 
 | | macOS native (Mac Studio) | Docker Desktop (Mac Studio) | Linux guest on Proxmox (AMD Ryzen 7 H 255) |
 |---|---|---|---|
-| Kernel / network path | XNU loopback; caps a single-process server at ≈ 47k req/s | Linux kernel in a VM, bridge network inside the VM | Linux kernel in a KVM guest: loopback (native) or Docker bridge (containers, no extra VM layer) |
+| Kernel / network path | XNU loopback; a trivial single-process server reached ≈ 47k req/s in the pilot's calibration (observed limit of that setup) | Linux kernel in a VM, bridge network inside the VM | Linux kernel in a KVM guest: loopback (native) or Docker bridge (containers, no extra VM layer) |
 | CPU isolation | none (no affinity API); P/E-core placement by the scheduler | `--cpuset-cpus` on VM vCPUs (host threads, placement on P/E cores not controlled) | `taskset` / `--cpuset-cpus` on guest vCPUs; vCPU threads float over 8 cores / 16 SMT threads of the host unless pinned in Proxmox; interference measured as steal |
 | Memory accounting | macOS RSS (includes shared pages) | cgroup + `/proc` VmRSS/VmHWM; 1 GiB limit changes V8 heap sizing | cgroup + `/proc` (Docker), `/proc` (native, no memory limit) |
 | Role | secondary "developer workstation" view | primary environment on the Mac | primary (Docker) and full native matrix (21 targets) on Linux |

@@ -1,0 +1,46 @@
+{
+  "name": "supplement-docker",
+  "description": "Two extra mixed-closed repetitions for configurations above the noise budget: elysia@bun-docker, ultimate-express@node24-docker",
+  "targets": [
+    {
+      "backend": "elysia",
+      "runtime": "bun",
+      "env": "docker"
+    },
+    {
+      "backend": "ultimate-express",
+      "runtime": "node24",
+      "env": "docker"
+    }
+  ],
+  "contractTests": false,
+  "coldStarts": 0,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+    "workers": 4,
+    "timeoutSeconds": 30
+  },
+  "docker": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11",
+    "serverMemory": "1g"
+  },
+  "native": {
+    "serverCpus": "2-3",
+    "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261211,
+  "runs": [
+    {
+      "key": "mixed-closed-c64",
+      "scenario": "mixed",
+      "model": "closed",
+      "connections": 64,
+      "warmup": 30,
+      "duration": 30,
+      "repetitions": 2
+    }
+  ],
+  "repetitionOffset": 4
+}

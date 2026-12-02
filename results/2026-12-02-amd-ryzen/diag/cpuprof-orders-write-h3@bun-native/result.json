@@ -1,0 +1,186 @@
+{
+ "id": "cpuprof-orders-write-h3@bun-native",
+ "kind": "cpu-prof",
+ "target": "h3@bun-native",
+ "scenario": "orders-write",
+ "rate": 3000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime.",
+ "finishedAt": "2026-12-02T06:06:39.963Z",
+ "throughput": 3000.05,
+ "errors": 0,
+ "latencyMs": {
+  "count": 60001,
+  "mean": 0.155,
+  "stdev": 0.158,
+  "min": 0.081,
+  "p50": 0.13,
+  "p90": 0.183,
+  "p95": 0.22,
+  "p99": 0.727,
+  "p999": 2.093,
+  "max": 6.775
+ },
+ "profile": {
+  "sampledMs": 30750,
+  "busyMs": 30750,
+  "idlePercentOfSampled": 0,
+  "byCategory": [
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 70.9
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 10
+   },
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 7.7
+   },
+   {
+    "name": "h3",
+    "percentOfBusy": 5.6
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 3.6
+   },
+   {
+    "name": "srvx",
+    "percentOfBusy": 1.7
+   },
+   {
+    "name": "rou3",
+    "percentOfBusy": 0.5
+   },
+   {
+    "name": "node-core",
+    "percentOfBusy": 0
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "(anonymous) :0",
+    "percentOfBusy": 23.1
+   },
+   {
+    "fn": "onRSDefaultControllerStartFulfilled :0",
+    "percentOfBusy": 7.2
+   },
+   {
+    "fn": "parse :0",
+    "percentOfBusy": 5.1
+   },
+   {
+    "fn": "stringify :0",
+    "percentOfBusy": 3.3
+   },
+   {
+    "fn": "Buffer :0",
+    "percentOfBusy": 3.2
+   },
+   {
+    "fn": "runChecks zod/v4/core/schemas.js:34",
+    "percentOfBusy": 3.2
+   },
+   {
+    "fn": "Response :0",
+    "percentOfBusy": 3
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 2.9
+   },
+   {
+    "fn": "Hmac :0",
+    "percentOfBusy": 2.2
+   },
+   {
+    "fn": "getReader :0",
+    "percentOfBusy": 2
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 1.9
+   },
+   {
+    "fn": "(anonymous) backend-h3/dist/middleware/request-id.js:3",
+    "percentOfBusy": 1.9
+   },
+   {
+    "fn": "assertBodySize h3/dist/h3.mjs:255",
+    "percentOfBusy": 1.9
+   },
+   {
+    "fn": "text :0",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "(anonymous) zod/v4/core/doc.js:26",
+    "percentOfBusy": 1.6
+   },
+   {
+    "fn": "next :0",
+    "percentOfBusy": 1.5
+   },
+   {
+    "fn": "(anonymous) zod/v4/core/schemas.js:1199",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "handleCatchall zod/v4/core/schemas.js:951",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "verify shared/dist/auth.js:26",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "toString :0",
+    "percentOfBusy": 1.3
+   },
+   {
+    "fn": "#storeCreatedOrder shared/dist/service.js:235",
+    "percentOfBusy": 1.3
+   },
+   {
+    "fn": "onIntoArrayReadFulfilled :0",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "get :0",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "set :0",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "onRSDefaultControllerPullFulfilled :0",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "(anonymous) backend-h3/dist/routes/orders.js:17",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "digest :0",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "Headers :0",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "(anonymous) zod/v4/core/schemas.js:856",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "extractBearerToken shared/dist/auth.js:74",
+    "percentOfBusy": 0.8
+   }
+  ]
+ }
+}

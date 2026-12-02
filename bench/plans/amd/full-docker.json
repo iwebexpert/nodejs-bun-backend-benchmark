@@ -1,6 +1,6 @@
 {
   "name": "amd-full-docker",
-  "description": "Primary study on AMD Ryzen 7 H 255 (Proxmox KVM guest, 14 vCPU, no SMT visible). Same 32 Docker targets, scenarios, connections and window lengths as the Apple M4 Max study (results/2026-12-01-m4max) for comparability; mixed closed raised from 3 to 5 repetitions. Server: 2 vCPU (cpuset 2-3) / 1 GiB; load generator: cpuset 6-11, 4 workers; vCPUs 0,1,4,5,12,13 for OS, dockerd and the harness. Images are built once per night and verified against images.lock.json before every stage.",
+  "description": "Primary study on AMD Ryzen 7 H 255 (Proxmox KVM guest, 14 vCPU, no SMT visible). Same 32 Docker targets, scenarios, connections and window lengths as the Apple M4 Max study (results/2026-12-01-m4max) for comparability; mixed closed raised from 3 to 4 repetitions, open 5 000 req/s 1 repetition (CPU per request varied little on the M4 Max; time budget of the night). Server: 2 vCPU (cpuset 2-3) / 1 GiB; load generator: cpuset 6-11, 4 workers; vCPUs 0,1,4,5,12,13 for OS, dockerd and the harness. Images are built once per night and verified against images.lock.json before every stage.",
   "targets": [
     "all-docker"
   ],
@@ -30,7 +30,7 @@
       "connections": 64,
       "warmup": 30,
       "duration": 30,
-      "repetitions": 5
+      "repetitions": 4
     },
     {
       "key": "health-closed-c64",
@@ -85,7 +85,7 @@
       "warmup": 15,
       "duration": 30,
       "rate": "5000",
-      "repetitions": 2
+      "repetitions": 1
     },
     {
       "key": "mixed-open-70pct",

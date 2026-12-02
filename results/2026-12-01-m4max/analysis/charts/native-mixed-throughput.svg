@@ -1,59 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="396" viewBox="0 0 900 396" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="16" y="26" font-size="16" font-weight="600" fill="#191919">Throughput, mixed workload (Native macOS)</text>
-<text x="16" y="46" font-size="12" fill="#666666">secondary environment: the macOS loopback path caps ≈ 47k req/s; mixed, 64 connections, median of 3 repetitions</text>
-<rect x="16" y="58" width="10" height="10" rx="2" fill="#257de0"/>
-<text x="30" y="67" font-size="12" fill="#191919">Node 24</text>
-<rect x="106" y="58" width="10" height="10" rx="2" fill="#00b894"/>
-<text x="120" y="67" font-size="12" fill="#191919">Bun</text>
-<line x1="150" y1="72" x2="150" y2="370" stroke="#e6e6e6" stroke-width="1"/>
-<text x="150" y="386" font-size="10" fill="#666666" text-anchor="middle">0</text>
-<line x1="315" y1="72" x2="315" y2="370" stroke="#e6e6e6" stroke-width="1"/>
-<text x="315" y="386" font-size="10" fill="#666666" text-anchor="middle">10,000</text>
-<line x1="480" y1="72" x2="480" y2="370" stroke="#e6e6e6" stroke-width="1"/>
-<text x="480" y="386" font-size="10" fill="#666666" text-anchor="middle">20,000</text>
-<line x1="645" y1="72" x2="645" y2="370" stroke="#e6e6e6" stroke-width="1"/>
-<text x="645" y="386" font-size="10" fill="#666666" text-anchor="middle">30,000</text>
-<line x1="810" y1="72" x2="810" y2="370" stroke="#e6e6e6" stroke-width="1"/>
-<text x="810" y="386" font-size="10" fill="#666666" text-anchor="middle">40,000</text>
-<text x="142" y="94" font-size="12" fill="#191919" text-anchor="end">node:http</text>
-<rect x="150" y="78" width="425.81286" height="11" rx="2" fill="#257de0"/>
-<text x="579.81286" y="87" font-size="10" fill="#666666" text-anchor="start">25,807</text>
-<rect x="150" y="91" width="500.13743999999997" height="11" rx="2" fill="#00b894"/>
-<text x="654.13744" y="100" font-size="10" fill="#666666" text-anchor="start">30,311</text>
-<text x="142" y="130" font-size="12" fill="#191919" text-anchor="end">Bun.serve</text>
-<text x="154" y="123" font-size="10" fill="#666666">n/a</text>
-<rect x="150" y="127" width="544.3284" height="11" rx="2" fill="#00b894"/>
-<text x="698.3284" y="136" font-size="10" fill="#666666" text-anchor="start">32,990</text>
-<text x="142" y="166" font-size="12" fill="#191919" text-anchor="end">Express</text>
-<rect x="150" y="150" width="367.1863800000001" height="11" rx="2" fill="#257de0"/>
-<text x="521.1863800000001" y="159" font-size="10" fill="#666666" text-anchor="start">22,254</text>
-<rect x="150" y="163" width="450.10547999999994" height="11" rx="2" fill="#00b894"/>
-<text x="604.10548" y="172" font-size="10" fill="#666666" text-anchor="start">27,279</text>
-<text x="142" y="202" font-size="12" fill="#191919" text-anchor="end">Fastify</text>
-<rect x="150" y="186" width="429.88638000000003" height="11" rx="2" fill="#257de0"/>
-<text x="583.88638" y="195" font-size="10" fill="#666666" text-anchor="start">26,054</text>
-<rect x="150" y="199" width="495.11154" height="11" rx="2" fill="#00b894"/>
-<text x="649.11154" y="208" font-size="10" fill="#666666" text-anchor="start">30,007</text>
-<text x="142" y="238" font-size="12" fill="#191919" text-anchor="end">Hono</text>
-<rect x="150" y="222" width="368.39814" height="11" rx="2" fill="#257de0"/>
-<text x="522.39814" y="231" font-size="10" fill="#666666" text-anchor="start">22,327</text>
-<rect x="150" y="235" width="507.07338000000004" height="11" rx="2" fill="#00b894"/>
-<text x="661.07338" y="244" font-size="10" fill="#666666" text-anchor="start">30,732</text>
-<text x="142" y="274" font-size="12" fill="#191919" text-anchor="end">Nest + Express</text>
-<rect x="150" y="258" width="334.31772" height="11" rx="2" fill="#257de0"/>
-<text x="488.31772" y="267" font-size="10" fill="#666666" text-anchor="start">20,262</text>
-<rect x="150" y="271" width="406.20755999999994" height="11" rx="2" fill="#00b894"/>
-<text x="560.20756" y="280" font-size="10" fill="#666666" text-anchor="start">24,619</text>
-<text x="142" y="310" font-size="12" fill="#191919" text-anchor="end">Nest + Fastify</text>
-<rect x="150" y="294" width="370.44744000000003" height="11" rx="2" fill="#257de0"/>
-<text x="524.44744" y="303" font-size="10" fill="#666666" text-anchor="start">22,451</text>
-<rect x="150" y="307" width="426.84972000000005" height="11" rx="2" fill="#00b894"/>
-<text x="580.84972" y="316" font-size="10" fill="#666666" text-anchor="start">25,870</text>
-<text x="142" y="346" font-size="12" fill="#191919" text-anchor="end">Nest + NodeAdapter</text>
-<rect x="150" y="330" width="373.44846000000007" height="11" rx="2" fill="#257de0"/>
-<text x="527.4484600000001" y="339" font-size="10" fill="#666666" text-anchor="start">22,633</text>
-<rect x="150" y="343" width="442.87914" height="11" rx="2" fill="#00b894"/>
-<text x="596.87914" y="352" font-size="10" fill="#666666" text-anchor="start">26,841</text>
-<text x="884" y="386" font-size="10" fill="#666666" text-anchor="end">requests/s</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="584" viewBox="0 0 900 584" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Throughput, mixed workload (Native macOS)">
+<title>Throughput, mixed workload (Native macOS)</title>
+<style>.num{font-variant-numeric:tabular-nums}.bg{fill:#ffffff;stroke:rgba(11,11,11,0.14)}.band{fill:#f6f6f6}.ink{fill:#191919}.ink2{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.ring{stroke:#ffffff}.conn{stroke:#666666}.f-bun{fill:#00b894}.s-bun{stroke:#00b894}.f-node24{fill:#257de0}.s-node24{stroke:#257de0}@media (prefers-color-scheme:dark){.bg{fill:#191919;stroke:rgba(255,255,255,0.14)}.band{fill:#202020}.ink{fill:#efefef}.ink2{fill:#9c9c9c}.grid{stroke:#303030}.axis{stroke:#474747}.ring{stroke:#191919}.conn{stroke:#9c9c9c}.f-bun{fill:#00a888}.s-bun{stroke:#00a888}.f-node24{fill:#338ced}.s-node24{stroke:#338ced}}</style>
+<rect class="bg" x="0.5" y="0.5" width="899" height="583" rx="12" fill="#ffffff" stroke="rgba(11,11,11,0.14)"/>
+<text x="24" y="34" font-size="17" font-weight="600" class="ink" fill="#191919">Throughput, mixed workload (Native macOS)</text>
+<text x="24" y="56" font-size="12.5" class="ink2" fill="#666666">Secondary environment: native macOS processes without CPU pinning. In the calibration of the methodology pilot a trivial server reached</text>
+<text x="24" y="73" font-size="12.5" class="ink2" fill="#666666">only ≈ 47k req/s natively on this machine, so differences between implementations are compressed. Closed model, 64 connections, median of</text>
+<text x="24" y="90" font-size="12.5" class="ink2" fill="#666666">3 repetitions. Higher is better.</text>
+<rect x="24" y="106" width="10" height="10" rx="2" class="f-node24" fill="#257de0"/>
+<text x="39" y="115" font-size="12.5" class="ink" fill="#191919">Node.js 24</text>
+<rect x="121.8" y="106" width="10" height="10" rx="2" class="f-bun" fill="#00b894"/>
+<text x="136.8" y="115" font-size="12.5" class="ink" fill="#191919">Bun</text>
+<line x1="276.5" y1="137" x2="276.5" y2="503" class="grid" stroke="#e7e7e7"/>
+<text x="276.5" y="519" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">0</text>
+<line x1="440.5" y1="137" x2="440.5" y2="503" class="grid" stroke="#e7e7e7"/>
+<text x="440.5" y="519" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">10,000</text>
+<line x1="604.4" y1="137" x2="604.4" y2="503" class="grid" stroke="#e7e7e7"/>
+<text x="604.4" y="519" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">20,000</text>
+<line x1="768.4" y1="137" x2="768.4" y2="503" class="grid" stroke="#e7e7e7"/>
+<text x="768.4" y="519" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">30,000</text>
+<line x1="276.5" y1="137" x2="276.5" y2="503" class="axis" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="42" y="157" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">1</text>
+<text x="52" y="157.5" font-size="12.5" class="ink" fill="#191919">Bun.serve<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,146H813.4A4,4 0 0 1 817.4,150V156A4,4 0 0 1 813.4,160H276.5Z" class="f-bun" fill="#00b894"><title>Bun.serve · Bun: 32,990</title></path>
+<text x="823.4" y="157" font-size="12" class="ink num" fill="#191919">32,990</text>
+<text x="42" y="181" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">2</text>
+<text x="52" y="181.5" font-size="12.5" class="ink" fill="#191919">Hono<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,170H776.4A4,4 0 0 1 780.4,174V180A4,4 0 0 1 776.4,184H276.5Z" class="f-bun" fill="#00b894"><title>Hono · Bun: 30,732</title></path>
+<text x="786.4" y="181" font-size="12" class="ink num" fill="#191919">30,732</text>
+<text x="42" y="205" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">3</text>
+<text x="52" y="205.5" font-size="12.5" class="ink" fill="#191919">node:http<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,194H769.5A4,4 0 0 1 773.5,198V204A4,4 0 0 1 769.5,208H276.5Z" class="f-bun" fill="#00b894"><title>node:http · Bun: 30,311</title></path>
+<text x="779.5" y="205" font-size="12" class="ink num" fill="#191919">30,311</text>
+<text x="42" y="229" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">4</text>
+<text x="52" y="229.5" font-size="12.5" class="ink" fill="#191919">Fastify<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,218H764.5A4,4 0 0 1 768.5,222V228A4,4 0 0 1 764.5,232H276.5Z" class="f-bun" fill="#00b894"><title>Fastify · Bun: 30,007</title></path>
+<text x="774.5" y="229" font-size="12" class="ink num" fill="#191919">30,007</text>
+<text x="42" y="253" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">5</text>
+<text x="52" y="253.5" font-size="12.5" class="ink" fill="#191919">Express<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,242H719.8A4,4 0 0 1 723.8,246V252A4,4 0 0 1 719.8,256H276.5Z" class="f-bun" fill="#00b894"><title>Express · Bun: 27,279</title></path>
+<text x="729.8" y="253" font-size="12" class="ink num" fill="#191919">27,279</text>
+<text x="42" y="277" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">6</text>
+<text x="52" y="277.5" font-size="12.5" class="ink" fill="#191919">NestJS + NodeAdapter<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,266H712.6A4,4 0 0 1 716.6,270V276A4,4 0 0 1 712.6,280H276.5Z" class="f-bun" fill="#00b894"><title>NestJS + NodeAdapter · Bun: 26,841</title></path>
+<text x="722.6" y="277" font-size="12" class="ink num" fill="#191919">26,841</text>
+<text x="42" y="301" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">7</text>
+<text x="52" y="301.5" font-size="12.5" class="ink" fill="#191919">Fastify<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,290H699.7A4,4 0 0 1 703.7,294V300A4,4 0 0 1 699.7,304H276.5Z" class="f-node24" fill="#257de0"><title>Fastify · Node.js 24: 26,054</title></path>
+<text x="709.7" y="301" font-size="12" class="ink num" fill="#191919">26,054</text>
+<text x="42" y="325" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">8</text>
+<text x="52" y="325.5" font-size="12.5" class="ink" fill="#191919">NestJS + Fastify<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,314H696.6A4,4 0 0 1 700.6,318V324A4,4 0 0 1 696.6,328H276.5Z" class="f-bun" fill="#00b894"><title>NestJS + Fastify · Bun: 25,870</title></path>
+<text x="706.6" y="325" font-size="12" class="ink num" fill="#191919">25,870</text>
+<text x="42" y="349" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">9</text>
+<text x="52" y="349.5" font-size="12.5" class="ink" fill="#191919">node:http<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,338H695.6A4,4 0 0 1 699.6,342V348A4,4 0 0 1 695.6,352H276.5Z" class="f-node24" fill="#257de0"><title>node:http · Node.js 24: 25,807</title></path>
+<text x="705.6" y="349" font-size="12" class="ink num" fill="#191919">25,807</text>
+<text x="42" y="373" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">10</text>
+<text x="52" y="373.5" font-size="12.5" class="ink" fill="#191919">NestJS + Express<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,362H676.1A4,4 0 0 1 680.1,366V372A4,4 0 0 1 676.1,376H276.5Z" class="f-bun" fill="#00b894"><title>NestJS + Express · Bun: 24,619</title></path>
+<text x="686.1" y="373" font-size="12" class="ink num" fill="#191919">24,619</text>
+<text x="42" y="397" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">11</text>
+<text x="52" y="397.5" font-size="12.5" class="ink" fill="#191919">NestJS + NodeAdapter<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,386H643.6A4,4 0 0 1 647.6,390V396A4,4 0 0 1 643.6,400H276.5Z" class="f-node24" fill="#257de0"><title>NestJS + NodeAdapter · Node.js 24: 22,633</title></path>
+<text x="653.6" y="397" font-size="12" class="ink num" fill="#191919">22,633</text>
+<text x="42" y="421" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">12</text>
+<text x="52" y="421.5" font-size="12.5" class="ink" fill="#191919">NestJS + Fastify<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,410H640.6A4,4 0 0 1 644.6,414V420A4,4 0 0 1 640.6,424H276.5Z" class="f-node24" fill="#257de0"><title>NestJS + Fastify · Node.js 24: 22,451</title></path>
+<text x="650.6" y="421" font-size="12" class="ink num" fill="#191919">22,451</text>
+<text x="42" y="445" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">13</text>
+<text x="52" y="445.5" font-size="12.5" class="ink" fill="#191919">Hono<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,434H638.6A4,4 0 0 1 642.6,438V444A4,4 0 0 1 638.6,448H276.5Z" class="f-node24" fill="#257de0"><title>Hono · Node.js 24: 22,327</title></path>
+<text x="648.6" y="445" font-size="12" class="ink num" fill="#191919">22,327</text>
+<text x="42" y="469" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">14</text>
+<text x="52" y="469.5" font-size="12.5" class="ink" fill="#191919">Express<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,458H637.4A4,4 0 0 1 641.4,462V468A4,4 0 0 1 637.4,472H276.5Z" class="f-node24" fill="#257de0"><title>Express · Node.js 24: 22,254</title></path>
+<text x="647.4" y="469" font-size="12" class="ink num" fill="#191919">22,254</text>
+<text x="42" y="493" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">15</text>
+<text x="52" y="493.5" font-size="12.5" class="ink" fill="#191919">NestJS + Express<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,482H604.7A4,4 0 0 1 608.7,486V492A4,4 0 0 1 604.7,496H276.5Z" class="f-node24" fill="#257de0"><title>NestJS + Express · Node.js 24: 20,262</title></path>
+<text x="614.7" y="493" font-size="12" class="ink num" fill="#191919">20,262</text>
+<text x="552.4" y="539" font-size="11.5" text-anchor="middle" class="ink2" fill="#666666">requests per second</text>
+<text x="24" y="563" font-size="11" class="ink2" fill="#666666">Data: results/2026-12-01-m4max/native/summary.json; chart generated by bench/src/report/analyze.ts.</text>
 </svg>

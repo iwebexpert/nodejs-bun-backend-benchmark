@@ -1,0 +1,143 @@
+{
+ "createdAt": "2026-12-01T21:40:10.369Z",
+ "baseImages": {
+  "description": "Base images pinned by multi-architecture index digest (the same digest resolves to the native image on linux/amd64 and linux/arm64). Resolved on 2026-12-01 for the AMD Ryzen study; the Apple M4 Max study (2026-12-01-m4max) used the same tags resolved at build time without digest pinning.",
+  "NODE24_IMAGE": "node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4",
+  "NODE26_IMAGE": "node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5",
+  "BUN_IMAGE": "oven/bun:1.4.5-slim@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643"
+ },
+ "images": {
+  "nbb/node-http:node24": {
+   "id": "sha256:3a589b33d6a0b3ccc7a1b8f6ed41a26a9fba93a339ff76c809ac2db9e84ced50",
+   "runtime": "v24.22.3"
+  },
+  "nbb/node-http:node26": {
+   "id": "sha256:546017686476780fbd9b6eaeb56272ee5fccf289cecb4e5a1f25387f0a3d88ef",
+   "runtime": "v26.13.1"
+  },
+  "nbb/node-http:bun": {
+   "id": "sha256:d274dc8f28a663b13a04f1f9bccbaeb8f5e294b91a2cfa9119881a994319f59d",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/bun-serve:bun": {
+   "id": "sha256:c596cd8ecad51cc8e83c9c0f8026dd20cf0e363594ed7c36e2ad2983b20dd2bc",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/express:node24": {
+   "id": "sha256:f202b7cc615acc608b82086a68f3b5d8d706eae778595db23288d760e19739b0",
+   "runtime": "v24.22.3"
+  },
+  "nbb/express:node26": {
+   "id": "sha256:8067986663022a008731589afdee418c51f3a4d6a9e222243bfe8816f6c68a57",
+   "runtime": "v26.13.1"
+  },
+  "nbb/express:bun": {
+   "id": "sha256:8a04700c7d6ec6e710ec8fbd7b2b0f4088ca70e732d653b1a1b64e81765c9fcd",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/fastify:node24": {
+   "id": "sha256:6eecf0c601e70e633ffd478d9ab9d2c3824a32cfefeb4f8c98517be91d7ade97",
+   "runtime": "v24.22.3"
+  },
+  "nbb/fastify:node26": {
+   "id": "sha256:a1cbe039e26f5ce567e5739131f8ff2edf42f48025f64e26b0aa0973e0957200",
+   "runtime": "v26.13.1"
+  },
+  "nbb/fastify:bun": {
+   "id": "sha256:f194688549d593682325720aed20f2454ccaac84762e75ae6a3ed9f178518de7",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/hono:node24": {
+   "id": "sha256:0f968b90e9c51a0bb31265e61ec1f3c393670aa9dfa63945ec3fac266b73241d",
+   "runtime": "v24.22.3"
+  },
+  "nbb/hono:node26": {
+   "id": "sha256:8187d22a11de4114c865ff0b0101222d393d3d8a1e4f8baa191751e81d8b4982",
+   "runtime": "v26.13.1"
+  },
+  "nbb/hono:bun": {
+   "id": "sha256:403eed9a35b4620c93e0d6ef391908c186333f3ae428742a2f4a64e7346a57f4",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/elysia:node24": {
+   "id": "sha256:2a92d7e0f9316f11cbb54b600b1f8646639213bd298d0a517861588c4465f840",
+   "runtime": "v24.22.3"
+  },
+  "nbb/elysia:node26": {
+   "id": "sha256:4e4335df843ae374b50159d9efbad3b5a38f59d256cd194ccc471174c4ca5cb9",
+   "runtime": "v26.13.1"
+  },
+  "nbb/elysia:bun": {
+   "id": "sha256:36008e01ab946a5f1fa9fc5525121bd35849dd2b7de16ebe455d685061a33c3a",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/h3:node24": {
+   "id": "sha256:08e2a1e37688772b5bfa51dee9e98e60d3c2cccacef65d55f4d1dac89f543aab",
+   "runtime": "v24.22.3"
+  },
+  "nbb/h3:node26": {
+   "id": "sha256:fab39f13afc690f779aa67053317e3911c1d59d1d10b6f298c567ad569bf7790",
+   "runtime": "v26.13.1"
+  },
+  "nbb/h3:bun": {
+   "id": "sha256:295f98de30bca7c7615a23afdcff120a399fc6e353c4d191e00dfbedc8aa6faa",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/nestjs-express:node24": {
+   "id": "sha256:dd1cc48cba5b1eddea4b308bd3e40a51fcf6677b0460003d17457b9c671e18be",
+   "runtime": "v24.22.3"
+  },
+  "nbb/nestjs-express:node26": {
+   "id": "sha256:b29dd089a0bd454abc132057efebe7e12798e4cd2d0c31ac43f9920adaa5886e",
+   "runtime": "v26.13.1"
+  },
+  "nbb/nestjs-express:bun": {
+   "id": "sha256:75945b012a8df1b765b1913e1032e939e00bb7563d792bf698284dbfde3fdc17",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/nestjs-fastify:node24": {
+   "id": "sha256:e1673ee6bf3f5347ebd1a9be0771b75c5ff764e564a572d4912087fb1866c197",
+   "runtime": "v24.22.3"
+  },
+  "nbb/nestjs-fastify:node26": {
+   "id": "sha256:0fef6553392f19802d762762e7066d4fbf12e3270b315ec3e99e43b632e8b8be",
+   "runtime": "v26.13.1"
+  },
+  "nbb/nestjs-fastify:bun": {
+   "id": "sha256:3d13e4d1918a72d85bfadc71f8c79b60d498838241be43c006bb2b0519027cd3",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/nestjs-node:node24": {
+   "id": "sha256:f39d470b047e36a7a09bbb16e0aa55baabd34733a0798538534386c9dd413abb",
+   "runtime": "v24.22.3"
+  },
+  "nbb/nestjs-node:node26": {
+   "id": "sha256:2f67ef4a77911c0478639ffdd639b25bfd8a960872154a99561eca0e38d5011d",
+   "runtime": "v26.13.1"
+  },
+  "nbb/nestjs-node:bun": {
+   "id": "sha256:2f736f30d7c8ce16f81cb040957b189233461cdf1e9b46b1b5ebf5ff0f6b263c",
+   "runtime": "1.4.5+a7733435c"
+  },
+  "nbb/ultimate-express:node24": {
+   "id": "sha256:5a1c58452713a37cb7dcbd45bc4a554822c1d5c13d764c34ae7e2771b79abc93",
+   "runtime": "v24.22.3"
+  },
+  "nbb/ultimate-express:node26": {
+   "id": "sha256:99e3832f42a43d3566a0a2447534fc4ab6f236d971da2b41215d1e2a92a9dcf2",
+   "runtime": "v26.13.1"
+  },
+  "nbb/uwebsockets:node24": {
+   "id": "sha256:67ebedfcfee86c001a4a25affef034a724e62f940b542d161afa1f781c26f3ea",
+   "runtime": "v24.22.3"
+  },
+  "nbb/uwebsockets:node26": {
+   "id": "sha256:68ca782e034187d8b1cdd32be89565967e61c28e9e27d20162e128460c075c23",
+   "runtime": "v26.13.1"
+  },
+  "nbb/loadgen:local": {
+   "id": "sha256:6ffd898de2a6233b131571f3d33e9417e8d3f255c6a0e39a793ed81b8c516681",
+   "runtime": "v24.22.3"
+  }
+ }
+}

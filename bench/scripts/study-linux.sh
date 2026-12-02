@@ -19,7 +19,7 @@ case "$cmd" in
     if systemctl is-active --quiet "$UNIT"; then echo "$UNIT is already running" >&2; exit 1; fi
     systemctl reset-failed "$UNIT" 2>/dev/null || true
     systemd-run --unit "$UNIT" --collect --working-directory "$ROOT" \
-      -p KillMode=mixed -p TimeoutStopSec=150 --setenv=PATH="$PATH" \
+      -p KillMode=mixed -p TimeoutStopSec=150 --setenv=PATH="$PATH" --setenv=HOME="${HOME:-/root}" \
       node bench/src/study/run-study.ts --id "$id" --profile "$profile"
     echo "started $UNIT for results/$id (profile $profile)"
     ;;

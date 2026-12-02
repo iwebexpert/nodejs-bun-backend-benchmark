@@ -427,7 +427,7 @@ Last 5 s of the warm-up vs. the mean of the measurement window, and first vs. la
 
 ### Docker and native on the same machine (indicative; environments are not compared directly)
 
-Native macOS is bounded by the OS loopback path (≈ 47k req/s for a trivial server); Docker is Linux in a VM with pinned vCPUs. The ratio shows the effect of the environment, not of the framework.
+Native macOS is the secondary environment: in the calibration of the methodology pilot a trivial server reached only ≈ 47k req/s natively on this machine with neither the server nor the load generator CPU-bound (the observed limit of that setup, not a general limit of macOS); Docker is Linux in a VM with pinned vCPUs. The ratio shows the effect of the environment, not of the framework.
 
 | Configuration | Docker req/s | Native req/s | Native / Docker | CPU @5k Docker | CPU @5k native | p99 @5k Docker | p99 @5k native |
 |---|---|---|---|---|---|---|---|

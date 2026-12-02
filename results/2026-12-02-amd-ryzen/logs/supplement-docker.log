@@ -1,0 +1,22 @@
+
+===== 2026-12-02T05:46:00.897Z node bench/src/harness/run.ts --plan results/2026-12-02-amd-ryzen/plans/supplement-docker.json --out results/2026-12-02-amd-ryzen/docker --resume --skip-build --image-lock results/2026-12-02-amd-ryzen/images/images.lock.json
+[  0m00s] plan "supplement-docker": 2 target(s), 1 run type(s); estimated 4 min
+[  0m00s] results → results/2026-12-02-amd-ryzen/docker
+[  0m00s] FATAL Error: port 39080 is in use; stop the process using it before benchmarking
+    at Server.<anonymous> (file:///srv/nbb/repo/bench/src/harness/run.ts:118:38)
+    at Server.wrapper (node:events:639:12)
+    at Server.emit (node:events:514:28)
+    at emitErrorNT (node:net:2478:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+===== exit 1
+
+===== 2026-12-02T05:46:11.072Z node bench/src/harness/run.ts --plan results/2026-12-02-amd-ryzen/plans/supplement-docker.json --out results/2026-12-02-amd-ryzen/docker --resume --skip-build --image-lock results/2026-12-02-amd-ryzen/images/images.lock.json
+[  0m00s] plan "supplement-docker": 2 target(s), 1 run type(s); estimated 4 min
+[  0m00s] results → results/2026-12-02-amd-ryzen/docker
+[  0m00s] images verified against results/2026-12-02-amd-ryzen/images/images.lock.json (3)
+[  1m08s] mixed-closed-c64       ultimate-express@node24-docker rep 5:  15520 req/s  p50 3.92 ms  p99 8.76 ms  cpu 68.6 µs/req  (1.07 cores)  rss 140 MiB  err 0.00%  genELU 0.16
+[  2m16s] mixed-closed-c64       elysia@bun-docker        rep 5:  23740 req/s  p50 2.50 ms  p99 6.50 ms  cpu 42.5 µs/req  (1.01 cores)  rss 91 MiB  err 0.00%  genELU 0.20
+[  3m24s] mixed-closed-c64       elysia@bun-docker        rep 6:  23754 req/s  p50 2.52 ms  p99 6.34 ms  cpu 42.5 µs/req  (1.01 cores)  rss 90 MiB  err 0.00%  genELU 0.20
+[  4m31s] mixed-closed-c64       ultimate-express@node24-docker rep 6:  14249 req/s  p50 4.12 ms  p99 9.66 ms  cpu 80.7 µs/req  (1.15 cores)  rss 139 MiB  err 0.00%  genELU 0.15
+[  4m31s] done. summary → results/2026-12-02-amd-ryzen/docker/summary.md
+===== exit 0

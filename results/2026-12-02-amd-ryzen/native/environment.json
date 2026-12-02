@@ -1,0 +1,228 @@
+{
+ "capturedAt": "2026-12-02T03:44:27.802Z",
+ "host": {
+  "os": "Linux 6.8.0-151-generic",
+  "macos": null,
+  "arch": "x64",
+  "cpuModel": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+  "logicalCpus": 14,
+  "performanceCores": null,
+  "efficiencyCores": null,
+  "memoryBytes": 33582145536,
+  "powerSource": null,
+  "lowPowerMode": null,
+  "linux": {
+   "distro": "Ubuntu 24.04.5 LTS",
+   "virtualization": "kvm",
+   "threadsPerCore": 1,
+   "cpuFlags": [
+    "aes",
+    "hypervisor",
+    "avx2",
+    "avx512f",
+    "sha_ni",
+    "avx512bw"
+   ],
+   "scalingGovernor": null,
+   "transparentHugePages": "always [madvise] never",
+   "clocksource": "kvm-clock",
+   "mitigations": {
+    "spec_rstack_overflow": "Mitigation: Safe RET",
+    "spec_store_bypass": "Mitigation: Speculative Store Bypass disabled via prctl",
+    "": "Mitigation: Enhanced / Automatic IBRS; IBPB: conditional; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Not affected",
+    "tsa": "Mitigation: Clear CPU buffers"
+   }
+  }
+ },
+ "native": {
+  "node": "v24.22.3",
+  "bun": "1.4.5+a7733435c"
+ },
+ "docker": null,
+ "git": {
+  "commit": null,
+  "dirty": false
+ },
+ "backends": [
+  "node-http",
+  "bun-serve",
+  "express",
+  "fastify",
+  "hono",
+  "elysia",
+  "h3",
+  "nestjs-express",
+  "nestjs-fastify",
+  "nestjs-node",
+  "ultimate-express",
+  "uwebsockets"
+ ],
+ "plan": {
+  "name": "amd-full-native",
+  "description": "Native Linux processes on the same VM (no container, no network namespace, no memory limit): all 21 backend × runtime targets that may run natively (Node.js 24, Bun; Node.js 26 is Docker-only by policy). Server pinned to vCPUs 2-3 and the generator to 6-11 with taskset — the same vCPUs as the Docker series, so Docker vs native isolates container networking and the memory limit. Identical window lengths as Docker for a direct comparison; health and orders-write expose the network-path and body-handling costs.",
+  "targets": [
+   {
+    "backend": "node-http",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "node-http",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "bun-serve",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "express",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "express",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "fastify",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "hono",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "hono",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "elysia",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "elysia",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "h3",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "h3",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-express",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-express",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-fastify",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-fastify",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "nestjs-node",
+    "runtime": "bun",
+    "env": "native"
+   },
+   {
+    "backend": "ultimate-express",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "uwebsockets",
+    "runtime": "node24",
+    "env": "native"
+   }
+  ],
+  "contractTests": true,
+  "coldStarts": 5,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+   "workers": 4,
+   "timeoutSeconds": 30
+  },
+  "docker": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11",
+   "serverMemory": "1g"
+  },
+  "native": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261212,
+  "runs": [
+   {
+    "key": "mixed-closed-c64",
+    "scenario": "mixed",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 30,
+    "duration": 30,
+    "repetitions": 3
+   },
+   {
+    "key": "health-closed-c64",
+    "scenario": "health",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "orders-write-closed-c64",
+    "scenario": "orders-write",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 20,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "mixed-open-5k",
+    "scenario": "mixed",
+    "model": "open",
+    "connections": 64,
+    "warmup": 15,
+    "duration": 30,
+    "rate": "5000",
+    "repetitions": 1
+   }
+  ]
+ }
+}

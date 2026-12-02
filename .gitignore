@@ -22,6 +22,8 @@ coverage/
 *.heapsnapshot
 isolate-*.log
 report.[0-9]*.json
+# ...except the raw CPU profiles of the published diagnostic experiments: they are study data
+!results/*/diag/*/*.cpuprofile
 # Package-manager debug logs (only at the root: run logs under results/ are part of the study)
 /npm-debug.log*
 /pnpm-debug.log*
@@ -42,6 +44,14 @@ results/_tmp/
 # process (the orchestrator writes the same lines to logs/orchestrator.log).
 results/*/orchestrator.pid
 results/*/logs/orchestrator-stdout.log
+# Operational state and repeated output of the study runs, kept locally: progress files duplicate the harness records
+# in study-state.json; report.log and static.log only repeat the generated summaries and docker/static/*.json.
+results/*/*/progress-*.json
+results/*/logs/report.log
+results/*/logs/static.log
+# Local archives of result directories (e.g. created by Finder) are not curated data.
+results/**/*.zip
+__MACOSX/
 
 # --- Secrets and local configuration --------------------------------------------------------------
 .env

@@ -1,0 +1,712 @@
+{
+ "schema": "nbb.run.v1",
+ "target": {
+  "id": "elysia@node26-docker",
+  "backend": "elysia",
+  "runtime": "node26",
+  "env": "docker",
+  "framework": "Elysia",
+  "runtimeVersion": "26.13.1"
+ },
+ "run": {
+  "key": "orders-write-closed-c64",
+  "scenario": "orders-write",
+  "model": "closed",
+  "connections": 64,
+  "warmup": 20,
+  "duration": 15,
+  "repetitions": 1,
+  "repetition": 1,
+  "resolvedRate": null,
+  "loadgenSeed": 1
+ },
+ "startedAt": "2026-12-01T22:28:23.410Z",
+ "server": {
+  "startupWallMs": 388.5671020001173,
+  "inProcessStartupMs": 195.75,
+  "runtimeReported": "node 26.13.1",
+  "idle": {
+   "at": 1796164063562.5,
+   "cpuSeconds": 0.3,
+   "rssBytes": 103796736,
+   "peakRssBytes": 103796736
+  },
+  "measureStart": {
+   "at": 1796164084529.5,
+   "cpuSeconds": 21.6,
+   "rssBytes": 135192576,
+   "peakRssBytes": 135192576
+  },
+  "measureEnd": {
+   "at": 1796164099533,
+   "cpuSeconds": 37.32,
+   "rssBytes": 134733824,
+   "peakRssBytes": 134995968
+  },
+  "post": {
+   "at": 1796164103087,
+   "cpuSeconds": 37.32,
+   "rssBytes": 134733824,
+   "peakRssBytes": 134995968
+  },
+  "timeline": [
+   {
+    "at": 1796164064622,
+    "cpuSeconds": 0.47,
+    "rssBytes": 111517696,
+    "peakRssBytes": 111517696
+   },
+   {
+    "at": 1796164065630.5,
+    "cpuSeconds": 1.65,
+    "rssBytes": 126586880,
+    "peakRssBytes": 126586880
+   },
+   {
+    "at": 1796164066625,
+    "cpuSeconds": 2.8,
+    "rssBytes": 131395584,
+    "peakRssBytes": 131395584
+   },
+   {
+    "at": 1796164067627.5,
+    "cpuSeconds": 3.85,
+    "rssBytes": 131039232,
+    "peakRssBytes": 131469312
+   },
+   {
+    "at": 1796164068626.5,
+    "cpuSeconds": 4.91,
+    "rssBytes": 131776512,
+    "peakRssBytes": 132313088
+   },
+   {
+    "at": 1796164069626.5,
+    "cpuSeconds": 5.95,
+    "rssBytes": 132009984,
+    "peakRssBytes": 132313088
+   },
+   {
+    "at": 1796164070628,
+    "cpuSeconds": 7.01,
+    "rssBytes": 133853184,
+    "peakRssBytes": 133918720
+   },
+   {
+    "at": 1796164071629.5,
+    "cpuSeconds": 8.07,
+    "rssBytes": 133619712,
+    "peakRssBytes": 133918720
+   },
+   {
+    "at": 1796164072630,
+    "cpuSeconds": 9.11,
+    "rssBytes": 134086656,
+    "peakRssBytes": 134086656
+   },
+   {
+    "at": 1796164073631.5,
+    "cpuSeconds": 10.14,
+    "rssBytes": 128401408,
+    "peakRssBytes": 133918720
+   },
+   {
+    "at": 1796164074633.5,
+    "cpuSeconds": 11.2,
+    "rssBytes": 132292608,
+    "peakRssBytes": 133918720
+   },
+   {
+    "at": 1796164075633,
+    "cpuSeconds": 12.26,
+    "rssBytes": 132349952,
+    "peakRssBytes": 133918720
+   },
+   {
+    "at": 1796164076636.5,
+    "cpuSeconds": 13.3,
+    "rssBytes": 132583424,
+    "peakRssBytes": 133918720
+   },
+   {
+    "at": 1796164077634,
+    "cpuSeconds": 14.36,
+    "rssBytes": 134959104,
+    "peakRssBytes": 134979584
+   },
+   {
+    "at": 1796164078635,
+    "cpuSeconds": 15.41,
+    "rssBytes": 134725632,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164079636.5,
+    "cpuSeconds": 16.46,
+    "rssBytes": 134959104,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164080636,
+    "cpuSeconds": 17.51,
+    "rssBytes": 134959104,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164081641.5,
+    "cpuSeconds": 18.59,
+    "rssBytes": 134725632,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164082640.5,
+    "cpuSeconds": 19.62,
+    "rssBytes": 135192576,
+    "peakRssBytes": 135192576
+   },
+   {
+    "at": 1796164083641.5,
+    "cpuSeconds": 20.68,
+    "rssBytes": 134959104,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164084643.5,
+    "cpuSeconds": 21.75,
+    "rssBytes": 134725632,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164085644.5,
+    "cpuSeconds": 22.78,
+    "rssBytes": 130220032,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164086641.5,
+    "cpuSeconds": 23.83,
+    "rssBytes": 132399104,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164087644.5,
+    "cpuSeconds": 24.89,
+    "rssBytes": 133292032,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164088646,
+    "cpuSeconds": 25.93,
+    "rssBytes": 133525504,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164089646.5,
+    "cpuSeconds": 26.98,
+    "rssBytes": 134078464,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164090645.5,
+    "cpuSeconds": 28.04,
+    "rssBytes": 134078464,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164091647.5,
+    "cpuSeconds": 29.07,
+    "rssBytes": 134311936,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164092647,
+    "cpuSeconds": 30.14,
+    "rssBytes": 134516736,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164093651.5,
+    "cpuSeconds": 31.19,
+    "rssBytes": 134283264,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164094651.5,
+    "cpuSeconds": 32.25,
+    "rssBytes": 134049792,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164095653.5,
+    "cpuSeconds": 33.29,
+    "rssBytes": 134516736,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164096653.5,
+    "cpuSeconds": 34.34,
+    "rssBytes": 134283264,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164097654,
+    "cpuSeconds": 35.4,
+    "rssBytes": 132988928,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164098654.5,
+    "cpuSeconds": 36.44,
+    "rssBytes": 134901760,
+    "peakRssBytes": 134995968
+   },
+   {
+    "at": 1796164099653,
+    "cpuSeconds": 37.32,
+    "rssBytes": 134733824,
+    "peakRssBytes": 134995968
+   }
+  ],
+  "peakRssBytes": 135192576,
+  "kernelPeakRssBytes": 134995968,
+  "cpu": {
+   "seconds": 15.719999999999999,
+   "intervalSeconds": 15.0035,
+   "utilizationCores": 1.047755523711134,
+   "perRequestUs": 73.49060277134978
+  },
+  "exitCode": 0,
+  "outputTail": "{\"event\":\"ready\",\"framework\":\"elysia\",\"runtime\":\"node 26.13.1\",\"pid\":1,\"port\":3000,\"startupMs\":195.75}"
+ },
+ "hostCpu": {
+  "server": {
+   "busyPercent": 54.33,
+   "stealPercent": 0.03,
+   "iowaitPercent": 0
+  },
+  "loadgen": {
+   "busyPercent": 12.99,
+   "stealPercent": 0.02,
+   "iowaitPercent": 0.07
+  },
+  "other": {
+   "busyPercent": 0.76,
+   "stealPercent": 0,
+   "iowaitPercent": 0
+  },
+  "all": {
+   "busyPercent": 13.66,
+   "stealPercent": 0.01,
+   "iowaitPercent": 0.03
+  }
+ },
+ "loadgen": {
+  "schema": "nbb.loadgen.v1",
+  "tool": {
+   "name": "nbb-loadgen",
+   "node": "v24.22.3",
+   "cpus": 14
+  },
+  "config": {
+   "target": "http://nbb-server:3000",
+   "scenario": "orders-write",
+   "scenarioDescription": "JSON body parsing, nested strict validation, integer pricing, persistence, 201 + Location",
+   "model": "closed",
+   "connections": 64,
+   "workers": 4,
+   "warmupSeconds": 20,
+   "durationSeconds": 15,
+   "ratePerSecond": null,
+   "timeoutSeconds": 30,
+   "seed": 1,
+   "poolSize": 2000,
+   "customers": 20
+  },
+  "startedAt": "2026-12-01T22:27:44.495Z",
+  "totals": {
+   "requests": 213855,
+   "errors": 0,
+   "errorRate": 0,
+   "throughput": 14257,
+   "completedThroughput": 14257,
+   "bytes": 176696394,
+   "bytesPerResponse": 826.2439222837904,
+   "warmupRequests": 275739,
+   "warmupErrors": 0,
+   "unfinished": 0,
+   "maxBacklog": 0
+  },
+  "latencyMs": {
+   "count": 213855,
+   "mean": 4.487,
+   "stdev": 0.856,
+   "min": 0.745,
+   "p50": 4.171,
+   "p90": 4.995,
+   "p95": 5.919,
+   "p99": 8.639,
+   "p999": 10.999,
+   "max": 17.551
+  },
+  "serviceTimeMs": {
+   "count": 213855,
+   "mean": 4.487,
+   "stdev": 0.856,
+   "min": 0.745,
+   "p50": 4.171,
+   "p90": 4.995,
+   "p95": 5.919,
+   "p99": 8.631,
+   "p999": 10.999,
+   "max": 17.551
+  },
+  "scheduleLagMs": {
+   "count": 213855,
+   "mean": 0.001,
+   "stdev": 0,
+   "min": 0.001,
+   "p50": 0.001,
+   "p90": 0.001,
+   "p95": 0.001,
+   "p99": 0.001,
+   "p999": 0.002,
+   "max": 0.035
+  },
+  "connectionWait": {
+   "share": 0,
+   "waitMs": {
+    "count": 0,
+    "mean": 0,
+    "stdev": 0,
+    "min": 0,
+    "p50": 0,
+    "p90": 0,
+    "p95": 0,
+    "p99": 0,
+    "p999": 0,
+    "max": 0
+   }
+  },
+  "errorKinds": {},
+  "endpoints": [
+   {
+    "endpoint": "POST /orders",
+    "count": 213855,
+    "share": 1,
+    "throughput": 14257,
+    "errors": 0,
+    "errorRate": 0,
+    "statuses": {
+     "201": 213855
+    },
+    "bytesPerResponse": 826.2439222837904,
+    "latencyMs": {
+     "count": 213855,
+     "mean": 4.487,
+     "stdev": 0.856,
+     "min": 0.745,
+     "p50": 4.171,
+     "p90": 4.995,
+     "p95": 5.919,
+     "p99": 8.639,
+     "p999": 10.999,
+     "max": 17.551
+    },
+    "histogram": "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"
+   }
+  ],
+  "perSecond": [
+   {
+    "second": 0,
+    "phase": "warmup",
+    "count": 9356,
+    "errors": 0,
+    "p50Ms": 5.663,
+    "p99Ms": 15.807
+   },
+   {
+    "second": 1,
+    "phase": "warmup",
+    "count": 12111,
+    "errors": 0,
+    "p50Ms": 4.991,
+    "p99Ms": 10.559
+   },
+   {
+    "second": 2,
+    "phase": "warmup",
+    "count": 13700,
+    "errors": 0,
+    "p50Ms": 4.319,
+    "p99Ms": 8.831
+   },
+   {
+    "second": 3,
+    "phase": "warmup",
+    "count": 13696,
+    "errors": 0,
+    "p50Ms": 4.287,
+    "p99Ms": 9.087
+   },
+   {
+    "second": 4,
+    "phase": "warmup",
+    "count": 13938,
+    "errors": 0,
+    "p50Ms": 4.255,
+    "p99Ms": 8.831
+   },
+   {
+    "second": 5,
+    "phase": "warmup",
+    "count": 14300,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.639
+   },
+   {
+    "second": 6,
+    "phase": "warmup",
+    "count": 14210,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.703
+   },
+   {
+    "second": 7,
+    "phase": "warmup",
+    "count": 14266,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.511
+   },
+   {
+    "second": 8,
+    "phase": "warmup",
+    "count": 14060,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 9.727
+   },
+   {
+    "second": 9,
+    "phase": "warmup",
+    "count": 14125,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.767
+   },
+   {
+    "second": 10,
+    "phase": "warmup",
+    "count": 14239,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.511
+   },
+   {
+    "second": 11,
+    "phase": "warmup",
+    "count": 14348,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.383
+   },
+   {
+    "second": 12,
+    "phase": "warmup",
+    "count": 14006,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.831
+   },
+   {
+    "second": 13,
+    "phase": "warmup",
+    "count": 14451,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.383
+   },
+   {
+    "second": 14,
+    "phase": "warmup",
+    "count": 14037,
+    "errors": 0,
+    "p50Ms": 4.223,
+    "p99Ms": 8.959
+   },
+   {
+    "second": 15,
+    "phase": "warmup",
+    "count": 14080,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.511
+   },
+   {
+    "second": 16,
+    "phase": "warmup",
+    "count": 14406,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.447
+   },
+   {
+    "second": 17,
+    "phase": "warmup",
+    "count": 14072,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 9.023
+   },
+   {
+    "second": 18,
+    "phase": "warmup",
+    "count": 13936,
+    "errors": 0,
+    "p50Ms": 4.223,
+    "p99Ms": 8.511
+   },
+   {
+    "second": 19,
+    "phase": "warmup",
+    "count": 14402,
+    "errors": 0,
+    "p50Ms": 4.159,
+    "p99Ms": 8.511
+   },
+   {
+    "second": 20,
+    "phase": "measure",
+    "count": 13998,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 9.023
+   },
+   {
+    "second": 21,
+    "phase": "measure",
+    "count": 14322,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.639
+   },
+   {
+    "second": 22,
+    "phase": "measure",
+    "count": 14361,
+    "errors": 0,
+    "p50Ms": 4.159,
+    "p99Ms": 8.383
+   },
+   {
+    "second": 23,
+    "phase": "measure",
+    "count": 14314,
+    "errors": 0,
+    "p50Ms": 4.159,
+    "p99Ms": 8.639
+   },
+   {
+    "second": 24,
+    "phase": "measure",
+    "count": 14343,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.575
+   },
+   {
+    "second": 25,
+    "phase": "measure",
+    "count": 14294,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.447
+   },
+   {
+    "second": 26,
+    "phase": "measure",
+    "count": 14283,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.447
+   },
+   {
+    "second": 27,
+    "phase": "measure",
+    "count": 14165,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.639
+   },
+   {
+    "second": 28,
+    "phase": "measure",
+    "count": 14340,
+    "errors": 0,
+    "p50Ms": 4.159,
+    "p99Ms": 8.319
+   },
+   {
+    "second": 29,
+    "phase": "measure",
+    "count": 14259,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.575
+   },
+   {
+    "second": 30,
+    "phase": "measure",
+    "count": 14194,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.959
+   },
+   {
+    "second": 31,
+    "phase": "measure",
+    "count": 14162,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.703
+   },
+   {
+    "second": 32,
+    "phase": "measure",
+    "count": 14421,
+    "errors": 0,
+    "p50Ms": 4.159,
+    "p99Ms": 8.447
+   },
+   {
+    "second": 33,
+    "phase": "measure",
+    "count": 14169,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.895
+   },
+   {
+    "second": 34,
+    "phase": "measure",
+    "count": 14230,
+    "errors": 0,
+    "p50Ms": 4.191,
+    "p99Ms": 8.575
+   }
+  ],
+  "generator": {
+   "cpuSeconds": 11.820525,
+   "wallSeconds": 14.998608124000002,
+   "cpuCores": 0.7881081299194292,
+   "maxEventLoopUtilization": 0.1593263162875258,
+   "meanEventLoopUtilization": 0.15678966914756118
+  },
+  "histograms": {
+   "latency": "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",
+   "service": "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"
+  }
+ }
+}

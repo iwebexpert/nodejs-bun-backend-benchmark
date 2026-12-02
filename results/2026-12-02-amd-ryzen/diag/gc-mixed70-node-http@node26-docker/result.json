@@ -1,0 +1,48 @@
+{
+ "id": "gc-mixed70-node-http@node26-docker",
+ "kind": "trace-gc",
+ "target": "node-http@node26-docker",
+ "scenario": "mixed",
+ "rateFraction": 0.7,
+ "warmup": 15,
+ "duration": 45,
+ "question": "NestJS on Node.js 24 had p99.9 of 12-16 ms at 70 % load (4-5 ms on Node.js 26): are the tails GC pauses? Also heap growth behind the lower Node.js 26 RSS.",
+ "finishedAt": "2026-12-02T06:18:17.864Z",
+ "rate": 12940,
+ "throughput": 12940,
+ "errors": 0,
+ "latencyMs": {
+  "count": 582300,
+  "mean": 0.455,
+  "stdev": 0.71,
+  "min": 0.036,
+  "p50": 0.124,
+  "p90": 1.193,
+  "p95": 1.678,
+  "p99": 2.837,
+  "p999": 8.943,
+  "max": 16.655
+ },
+ "gc": {
+  "events": 2102,
+  "totalPauseMs": 625.2,
+  "p50Ms": 0.28,
+  "p99Ms": 1.03,
+  "maxMs": 3.1,
+  "over5Ms": 0,
+  "over10Ms": 0,
+  "heapAfterMaxMB": 27.3,
+  "byType": {
+   "Scavenge": {
+    "count": 2082,
+    "totalMs": 586.61,
+    "maxMs": 1.3
+   },
+   "Incremental Mark-Compact": {
+    "count": 20,
+    "totalMs": 38.59,
+    "maxMs": 3.1
+   }
+  }
+ }
+}

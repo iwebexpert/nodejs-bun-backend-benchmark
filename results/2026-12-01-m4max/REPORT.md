@@ -6,6 +6,8 @@ Study ID: `2026-12-01-m4max`. Every number in this report comes from the files i
 
 The raw data of the Express methodology pilot (30 Nov 2026) are not part of the repository; its findings are described in [docs/methodology.md](../../docs/methodology.md).
 
+The follow-up study on x86-64 is [../2026-12-02-amd-ryzen/REPORT.md](../2026-12-02-amd-ryzen/REPORT.md); the cross-platform analysis and the final recommendations are in [../comparison-m4max-vs-amd-ryzen/REPORT.md](../comparison-m4max-vs-amd-ryzen/REPORT.md).
+
 **How to read this report.** Statements are labelled:
 - **Measured** — a measured value or a direct consequence of the tables;
 - **Interpretation** — an explanation consistent with the data but not tested by a separate experiment;
@@ -30,19 +32,19 @@ The raw data of the Express methodology pilot (30 Nov 2026) are not part of the 
 3. **Measured.** On identical code Bun is ×1.22–1.65 faster than Node.js 24 and uses 10–28 % less CPU per request.
    - The largest gains are for the Web-standard frameworks: Hono ×1.65, Elysia ×1.59.
    - Node.js 26 vs. Node.js 24: ×1.02–1.08, i.e. around the interpretation threshold. Exception: ultimate-express (×0.95).
-4. **Measured.** Fastify delivers the same throughput as node:http on every runtime (0 to −2 %).
+4. **Measured.** Fastify delivers the same throughput as node:http on every runtime (−0.4 to −2.4 %). Its CPU per request at 5,000 req/s is 0.5–5.7 % higher; the largest gap, on Node.js 26, is within the 6 % run-to-run variation of that node:http measurement.
    - Its measured cost is comparable to the cost of the minimal hand-written HTTP layer that the node:http implementation itself contains; it is not "zero overhead".
    - Express costs −25…−28 % throughput and +6…+10 µs of CPU per request.
 5. **Measured.** NestJS costs −18…−32 % relative to node:http.
    - The NodeAdapter and Fastify adapters differ by ≤ 2 % on Node.js (within the threshold); the Express adapter is 8–13 % slower than both.
    - The NestJS layer itself adds +5…+11 µs of CPU per request with any adapter.
-6. **Measured.** At an equal moderate load (5,000 req/s ≈ 10–20 % of capacity) all 32 Docker configurations keep p99 ≤ 0.88 ms.
+6. **Measured.** At an equal moderate load (5,000 req/s ≈ 10–20 % of capacity) all 32 Docker configurations keep p99 within 0.48–0.88 ms on this machine. *Follow-up:* on the AMD guest the same load gave 1.08–2.60 ms, so the sub-millisecond range is specific to the M4 Max.
    - The p99 spread between the best and the worst is 0.41 ms.
-   - **Interpretation:** for services far from saturation the framework choice hardly matters for latency; what matters is CPU cost (≈ infrastructure cost) and behaviour near saturation.
+   - **Interpretation:** for services far from saturation the framework choice changes p99 on this machine only by tenths of a millisecond; what matters is CPU cost (≈ infrastructure cost) and behaviour near saturation.
 7. **Unexpected.**
    - Hono on Node.js handles POST /orders at half the speed of node:http (−47…−49 %); on Bun it is on par with node:http.
    - h3 is slow on writes on every runtime (−33…−44 %).
-   - NestJS on Node.js 24 shows p99.9 tails of 12–16 ms at 70 % load (4–5 ms on Node.js 26).
+   - NestJS on Node.js 24 shows p99.9 tails of 12–16 ms at 70 % load (4–5 ms on Node.js 26). *Follow-up:* the AMD study did not reproduce the Node.js 26 improvement, and GC pauses as the main explanation were not supported there ([AMD report § 8.4](../2026-12-02-amd-ryzen/REPORT.md#84-nestjs-tails-on-nodejs-24)).
 8. **Native macOS** is a secondary environment.
    - Differences between frameworks are compressed 1.5–2× there: the cost of the OS network path is added to every request.
    - Native macOS numbers must not be read as the limit of a framework or a runtime.
@@ -86,7 +88,7 @@ The raw data of the Express methodology pilot (30 Nov 2026) are not part of the 
   - these are vCPUs of the Docker Desktop VM; their placement on performance or efficiency cores of the host is not controlled.
 - Native macOS: no CPU pinning (macOS has no affinity API).
 - Full environment description, including image IDs: [docker/environment.json](docker/environment.json), [native/environment.json](native/environment.json). Base images were resolved from tags at build time (no digest pinning in this study).
-- Source provenance: this study ran before the first commit of the repository (`git.commit` is `null` in `environment.json`).
+- Source provenance: this study ran before the first commit of the repository (`git.commit` is `null` in `environment.json`); see [docs/reproducibility.md](../../docs/reproducibility.md).
 
 ## 3. Scope and completeness
 
@@ -100,7 +102,7 @@ The raw data of the Express methodology pilot (30 Nov 2026) are not part of the 
 | Cold-start samples (5 per configuration) | 160 | 75 | 235 |
 | Requests in measurement windows / in warm-ups | | | 369,148,663 / 385,409,955 |
 
-Auxiliary runs: 10 ready-check runs (797,822 requests), not part of any comparison table.
+Auxiliary runs: 10 ready-check runs (797,822 requests), not part of any comparison table. Unified definitions and totals for both studies: [results/STATISTICS.md](../STATISTICS.md).
 
 - **Docker scenarios** (per configuration):
   - mixed, closed model, warm-up 30 s, window 30 s, 3 repetitions;
@@ -198,7 +200,7 @@ The pilot values come from its summary; the pilot's raw data are not published, 
   - **Interpretation.** All numbers are the capacity of one process. Clustering, multi-threading and replicas were out of scope.
 - **Docker Desktop.** Linux runs in a VM; network and CPU are virtualised; the host's performance and efficiency cores are not pinned. Absolute numbers on bare-metal Linux will differ.
 - **Native macOS.**
-  - **Measured (methodology pilot, [docs/methodology.md](../../docs/methodology.md)).** A trivial server is capped at ≈ 47 k req/s on the macOS loopback path.
+  - **Measured (methodology pilot, [docs/methodology.md](../../docs/methodology.md)).** In the pilot's calibration a trivial server reached ≈ 47 k req/s natively on this machine while neither the server nor the load generator was CPU-bound — the observed limit of that setup, not a general limit of macOS.
   - **Interpretation.** The best native result here (33 k req/s, Bun.serve) is below the cap, but the cost of the OS network path is part of every request and compresses the differences (§ 10). Native macOS results are **not** the limit of a framework or a runtime.
 - **No I/O.** The workload is CPU-bound and in-memory: no database, cache or external calls. In a real service with I/O the HTTP layer is a smaller share of the request time, and so are the differences between frameworks.
 
@@ -291,7 +293,7 @@ CPU per request was measured at 5,000 req/s.
   - **Measured.** ultimate-express is the only regression: ×0.95 in mixed; −21 % on health (1 repetition).
   - **Measured.** Peak RSS on Node.js 26 is lower than on Node.js 24 for all 11 implementations, by 6–14 % (§ 8.9).
   - **Interpretation.** Node.js 26 brings a small, consistent gain — not a reason to migrate on performance grounds alone.
-  - **Hypothesis.** The ultimate-express regression comes from an interaction of its native uWS layer with V8 or N-API changes in Node.js 26.
+  - **Hypothesis (at the time).** The ultimate-express regression comes from an interaction of its native uWS layer with V8 or N-API changes in Node.js 26. *Outcome in the AMD study:* the regression reproduced and correlates with the frequency of mark-compact GC cycles; the young-generation hypothesis was not supported; the exact mechanism remains open ([AMD report § 8.3](../2026-12-02-amd-ryzen/REPORT.md#83-ultimate-express-slower-on-nodejs-26)).
 - **Bun vs. Node.js 24.**
   - **Measured.** ×1.22–1.65 faster; 10–28 % less CPU per request.
   - **Measured.** The smallest gains are for Fastify (×1.22) and node:http (×1.25), which run on Bun's `node:http` compatibility layer.
@@ -320,7 +322,7 @@ CPU per request was measured at 5,000 req/s.
 - ΔCPU is the difference in CPU µs per request at 5,000 req/s; node:http itself costs 42–47 µs.
 
 **Interpretation:**
-- Fastify is the only full-featured framework whose measured cost on Node.js matches the minimal hand-written node:http layer (within the threshold). This is not "zero overhead": the node:http baseline contains its own routing, serialisation and error handling.
+- Fastify is the only full-featured framework whose measured cost on Node.js matches the minimal hand-written node:http layer in throughput (within the threshold); its CPU per request at 5,000 req/s is 2–6 % higher on Node.js. This is not "zero overhead": the node:http baseline contains its own routing, serialisation and error handling.
 - Express 5 costs about 9–10 µs per request: −30 % on light endpoints, less on heavy ones.
 - On Bun the fairer baseline is Bun.serve; Elysia (−3 %, within the threshold) and Hono (−9 %) are closest to it.
 
@@ -338,7 +340,7 @@ CPU per request was measured at 5,000 req/s.
 
 - **Measured.** NodeAdapter has the highest medians on every runtime, but on Node.js it differs from the Fastify adapter by only 1–2 % (within the threshold); on Bun it leads by 5 % (at the threshold).
 - **Measured.** The Express adapter is 8–13 % slower than both and costs 4–6 µs more CPU per request.
-- **Measured.** The NestJS cost on top of Express is only −4…−5 %, on top of Fastify and node:http −18…−23 %. In absolute CPU the NestJS layer costs +5…+11 µs with any adapter.
+- **Measured.** The NestJS cost on top of Express is only −4…−5 %, on top of Fastify and node:http −18…−23 %. In absolute CPU the NestJS layer costs +5…+11 µs with any adapter. *Follow-up:* on the AMD platform the NestJS cost on top of Express was −18 %, so "almost free on top of Express" is platform-specific ([comparison § 5](../comparison-m4max-vs-amd-ryzen/REPORT.md#5-nestjs-three-http-adapters)).
 - **Interpretation.** The NestJS layer (request-scoped DI context, guards, pipes, interceptors, exception filter) costs roughly a constant number of microseconds; on top of slow Express it is barely visible, on top of fast Fastify and node:http it is. The Fastify adapter gives NestJS no advantage over NodeAdapter here, because routing and validation are done by NestJS rather than Fastify.
 
 ### 8.6. Latency at an equal load (5,000 req/s) and near saturation (70 %)
@@ -377,7 +379,7 @@ CPU per request was measured at 5,000 req/s.
 - **Measured.** p99.9 of NestJS + Express and NestJS + NodeAdapter on Node.js 24: 16.2 and 12.0 ms; on Node.js 26: 4.2–4.8 ms.
 - **Measured.** Express has the lowest p99 at 70 %, but it uses only 0.77–0.80 cores there vs. 0.81–1.00 for the others.
 - **Interpretation.** "70 % of the closed-model maximum" means different actual CPU utilisation for different frameworks: the open model does not batch requests the way the closed model does. p99 at 70 % is an indicator of behaviour near saturation, not a precise ranking.
-- **Hypothesis.** The NestJS tails on Node.js 24 are major GC pauses reduced in Node.js 26.
+- **Hypothesis (at the time).** The NestJS tails on Node.js 24 are major GC pauses reduced in Node.js 26. *Outcome in the AMD study:* the Node.js 26 improvement did not reproduce, and GC pauses (≤ 6.8 ms) were not supported as the main explanation of the observed tails ([AMD report § 8.4](../2026-12-02-amd-ryzen/REPORT.md#84-nestjs-tails-on-nodejs-24)).
 
 ### 8.7. CPU efficiency
 
@@ -475,7 +477,7 @@ Mixed, closed model, req/s; CV 0.2–0.6 %.
 - **Interpretation.**
   - A model of "a fixed per-request cost of the network path + the cost of the framework" explains both patterns: the general loss and the compression of the differences.
   - In Docker Desktop the network path goes through the Linux kernel inside the VM, which is cheaper than the macOS loopback path in this setup.
-  - Native macOS is a valid environment for "how it feels locally", not for ranking runtimes and frameworks.
+  - Native macOS is a valid environment for "how it feels locally", not for ranking runtimes and frameworks. On Linux the sign is reversed: native is 6–15 % faster than Docker ([comparison § 9](../comparison-m4max-vs-amd-ryzen/REPORT.md#9-docker-vs-native)).
 
 ## 11. Complexity and dependencies
 
@@ -510,46 +512,50 @@ Mixed, closed model, req/s; CV 0.2–0.6 %.
 
 ## 12. Unexpected results
 
-| # | Observation (measured) | Hypothesis | Proposed test |
-|---|---|---|---|
-| 1 | Hono on Node.js: orders-write 21.7–22.4 k req/s, −47…−49 % vs. node:http; on Bun 61.5 k, on par. Confirmed natively (−33 % on Node.js 24, −1 % on Bun). p99 at 70 % 3–4 ms | Reading the request body in `@hono/node-server` 2.1.11: `IncomingMessage` → Web `ReadableStream` → `Request.json()` | `--cpu-prof` on orders-write; a micro-benchmark of reading a 1–2 KiB body |
-| 2 | h3 2.0.8: orders-write −33…−36 % on Node.js and −44 % on Bun vs. node:http; errors ×1.32–1.35 of successes | The `readValidatedBody` / error path of h3 v2 (`srvx`), independent of the runtime | Profile of orders-write; a variant with manual `req.text()` + `JSON.parse` |
-| 3 | ultimate-express slower on Node.js 26 (mixed ×0.95, health −21 %); at 70 % p99 2.4–2.6 ms and the highest CPU utilisation (1.00 core) | Interaction of native uWS with V8 / N-API of Node.js 26; an expensive Express-compatibility path without batching | Profiles of health and mixed on Node.js 24 and 26; 5 repetitions of health |
-| 4 | NestJS tails on Node.js 24 at 70 %: p99.9 12–16 ms (4–5 ms on Node.js 26), CV of p99 up to 25 % | Major GC in V8 (Node.js 24) | `--trace-gc`, comparing pauses on Node.js 24 and 26 |
-| 5 | node:http on Bun (compatibility layer) is 25 % faster than node:http on Node.js 24 | Bun implements `node:http` on top of its native server | — (consistent with Bun's documentation) |
-| 6 | Elysia on Node.js (via `@elysiajs/node`) is faster than Hono and h3 on Node.js (−13 % vs. −17…−21 % vs. node:http) | Elysia's ahead-of-time handler compilation compensates for the adapter | Profile |
-| 7 | Natively the Express ↔ node:http gap is half of that in Docker | The fixed cost of the macOS loopback path | Repeat on Linux |
-| 8 | Peak RSS on Node.js 26 lower than on Node.js 24 for all 11 implementations | Changed V8 heap heuristics | `--trace-gc` / `process.memoryUsage()` over time |
+The last column records what the follow-up study on AMD found ([AMD report § 8](../2026-12-02-amd-ryzen/REPORT.md#8-anomalies-and-diagnostics)).
 
-## 13. Recommendations (single platform)
+| # | Observation (measured) | Hypothesis | Proposed test | Outcome in the AMD study |
+|---|---|---|---|---|
+| 1 | Hono on Node.js: orders-write 21.7–22.4 k req/s, −47…−49 % vs. node:http; on Bun 61.5 k, on par. Confirmed natively (−33 % on Node.js 24, −1 % on Bun). p99 at 70 % 3–4 ms | Reading the request body in `@hono/node-server` 2.1.11: `IncomingMessage` → Web `ReadableStream` → `Request.json()` | `--cpu-prof` on orders-write; a micro-benchmark of reading a 1–2 KiB body | Reproduced; profile consistent with the hypothesis (`undici` Request/Response 12 % and Web Streams ≈ 5 % of busy CPU); causation not proven |
+| 2 | h3 2.0.8: orders-write −33…−36 % on Node.js and −44 % on Bun vs. node:http; errors ×1.32–1.35 of successes | The `readValidatedBody` / error path of h3 v2 (`srvx`), independent of the runtime | Profile of orders-write; a variant with manual `req.text()` + `JSON.parse` | Reproduced on all runtimes; profiles consistent with Web Streams body reading; causation not proven |
+| 3 | ultimate-express slower on Node.js 26 (mixed ×0.95, health −21 %); at 70 % p99 2.4–2.6 ms and the highest CPU utilisation (1.00 core) | Interaction of native uWS with V8 / N-API of Node.js 26; an expensive Express-compatibility path without batching | Profiles of health and mixed on Node.js 24 and 26; 5 repetitions of health | Reproduced; correlates with 8× more mark-compact GC cycles; the young-generation hypothesis was not supported; mechanism open |
+| 4 | NestJS tails on Node.js 24 at 70 %: p99.9 12–16 ms (4–5 ms on Node.js 26), CV of p99 up to 25 % | Major GC in V8 (Node.js 24) | `--trace-gc`, comparing pauses on Node.js 24 and 26 | Node.js 26 improvement not reproduced; GC pauses ≤ 6.8 ms — not supported as the main explanation |
+| 5 | node:http on Bun (compatibility layer) is 25 % faster than node:http on Node.js 24 | Bun implements `node:http` on top of its native server | — (consistent with Bun's documentation) | Reproduced (×1.21) |
+| 6 | Elysia on Node.js (via `@elysiajs/node`) is faster than Hono and h3 on Node.js (−13 % vs. −17…−21 % vs. node:http) | Elysia's ahead-of-time handler compilation compensates for the adapter | Profile | Reproduced (−20 % vs. −24…−27 %) |
+| 7 | Natively the Express ↔ node:http gap is half of that in Docker | The fixed cost of the macOS loopback path | Repeat on Linux | On Linux native vs. Docker differ by 6–15 %, and the framework gaps are similar in both |
+| 8 | Peak RSS on Node.js 26 lower than on Node.js 24 for all 11 implementations | Changed V8 heap heuristics | `--trace-gc` / `process.memoryUsage()` over time | Reproduced 11/11; Node.js 26 starts with a smaller young generation and runs ≈ 2× more scavenges; not tested by intervention |
 
-These recommendations are based on one environment only (Docker Desktop on Apple M4 Max, one process, a CPU-bound in-memory API). Non-functional factors (maturity, ecosystem, hiring, support) were assessed by expert judgement and not measured.
+## 13. Preliminary recommendations (single platform)
+
+These recommendations were based on one environment only (Docker Desktop on Apple M4 Max, one process, a CPU-bound in-memory API). The final, cross-platform recommendations are in the [comparison report § 12](../comparison-m4max-vs-amd-ryzen/REPORT.md#12-practical-recommendations). Non-functional factors (maturity, ecosystem, hiring, support) were assessed by expert judgement and not measured.
 
 | Application type | Recommendation | Basis in the measurements | Caveats |
 |---|---|---|---|
-| Typical REST/JSON service on Node.js | **Fastify** | ≈ node:http in throughput and CPU on every runtime; 49 packages | Express 5 is acceptable far from saturation: at 5k req/s p99 is the same; the difference is CPU (+9 µs/request, −27 % capacity) |
+| Typical REST/JSON service on Node.js | **Fastify** | ≈ node:http in throughput on every runtime (CPU per request +0.5…+5.7 %); 49 packages | Express 5 is acceptable far from saturation: at 5k req/s its p99 is within 0.02 ms of Fastify's on this machine; the difference is CPU (+9 µs/request, −27 % capacity) |
 | Large modular code base, several teams (DI, modules, guards) | **NestJS + NodeAdapter** or **NestJS + Fastify** (within the threshold on Node.js) | The Express adapter is 8–13 % slower; NodeAdapter has fewer dependencies (112 vs. 150) | platform-node is a new adapter in NestJS 12; compatibility with the Express/Fastify middleware ecosystem was not tested; NestJS costs −18…−23 % and ≈ 240 ms of start time |
 | Bun service with Web-standard APIs | **Elysia** or **Hono** | −3 % and −9 % vs. Bun.serve; the best CPU per request among frameworks | Hono is portable (Node.js, Bun, edge) but on Node.js it is −21 % and has the write anomaly (§ 12.1); Elysia targets Bun |
-| Code that must run equally well on Node.js and Bun | **Fastify** (or Hono only if Bun or edge is the main target) | Fastify is stable on all three runtimes (0 to −2 % vs. node:http) | — |
+| Code that must run equally well on Node.js and Bun | **Fastify** (or Hono only if Bun or edge is the main target) | Fastify is stable on all three runtimes (−0.4 to −2.4 % throughput vs. node:http) | — |
 | Maximum throughput of a hot path, proxy, gateway | **uWebSockets.js** (Node.js) or **Bun.serve** (Bun) | +23–27 % / +15 % vs. node:http; the lowest CPU | Non-standard API, manual error handling, a 96 MiB native binary from GitHub; Bun.serve ties you to Bun |
 | Speeding up an existing Express app without a rewrite | **Not recommended without testing:** ultimate-express | +29 % capacity on Node.js 24, +15 % on Node.js 26 | Smaller gain on Node.js 26; worse tails and CPU at 70 % load than Express; API compatibility needs separate testing; running Express on Bun gives +30 % without code changes (if compatible) |
 | Serverless, scale-to-zero, frequent cold starts | **Bun + Bun.serve, Hono or h3** | 98–111 ms to the first 200 in a container; RSS 54–56 MiB | NestJS 184–260 ms |
 | Tight memory limits | **Bun** with a light framework | Idle 54–70 MiB vs. 79–100 MiB on Node.js; memory returned quickly | — |
 | Choosing the runtime for a new project | Bun gives +22…65 % capacity and −10…28 % CPU in this test | — | Bun's compatibility, stability and observability were not assessed. Node.js 26 is not a performance reason to migrate (+2…8 %, around the threshold), nor a regression |
 
-**Overall (interpretation).** On this hardware the framework matters when a service runs close to CPU saturation or when CPU cost matters. At moderate load the p99 difference is a fraction of a millisecond.
+**Overall (interpretation).** On this hardware the framework matters when a service runs close to CPU saturation or when CPU cost matters. At a moderate 5,000 req/s the p99 of every configuration on this machine lies within 0.48–0.88 ms; on the AMD guest the same load gave 1.08–2.60 ms, so this sub-millisecond spread is specific to the M4 Max.
 
-## 14. Recommendations for the AMD Ryzen 7 H 255 run
+## 14. Recommendations that were made for the AMD Ryzen 7 H 255 run
 
-1. **Orchestrator.** `run-study.ts` is macOS-specific (`caffeinate`, `pmset`, fixed `full-*.json` plan paths).
-2. **Topology.** Check `lscpu -e=CPU,CORE`; put the server on two physical cores with idle SMT siblings and the generator on four other cores.
-3. **Generator headroom.** On the M4 Max the generator ELU reached 0.81 on uWS health. Run a calibration first.
-4. **Frequency stability.** Record governor and boost; changing them is a host setting that requires the owner's consent; monitor temperature and frequency.
-5. **Native on Linux as a full environment** (21 configurations).
-6. **Repetitions.** 5 mixed repetitions instead of 3; a second session on another day if possible.
-7. **Environment reproducibility.** Same `pnpm-lock.yaml` and image tags; pin base images by digest; Node.js 26 in Docker only.
-8. **Targeted checks of the § 12 anomalies** (CPU profiles, `--trace-gc`) as a separate short plan.
-9. **Cross-machine comparison** by ranks and ratios only, never absolute req/s.
+Kept for the record; what was actually implemented and run is documented in [docs/amd-study-plan.md](../../docs/amd-study-plan.md) and the [AMD report](../2026-12-02-amd-ryzen/REPORT.md).
+
+1. **Orchestrator.** At that time `run-study.ts` was macOS-specific (`caffeinate`, `pmset`, fixed `full-*.json` plan paths). *Implemented:* profile-driven stages, a systemd launcher, Linux monitoring; plans in [bench/plans/amd/](../../bench/plans/amd/).
+2. **Topology.** Check `lscpu -e=CPU,CORE`; put the server on two physical cores with idle SMT siblings and the generator on four other cores. *As run:* the KVM guest exposes 14 vCPUs without SMT; host-level vCPU pinning could not be applied.
+3. **Generator headroom.** On the M4 Max the generator ELU reached 0.81 on uWS health. Run a calibration first. *As run:* closed-model ELU ≤ 0.68.
+4. **Frequency stability.** Record governor and boost; changing them is a host setting that requires the owner's consent; monitor temperature and frequency. *As run:* host settings unchanged and not observable from the guest.
+5. **Native on Linux as a full environment** (21 configurations). *Implemented.*
+6. **Repetitions.** 5 mixed repetitions instead of 3; a second session on another day if possible. *As run:* 4 in Docker, 3 natively (time budget); no second session.
+7. **Environment reproducibility.** Same `pnpm-lock.yaml` and image tags; pin base images by digest; Node.js 26 in Docker only. *Implemented* (`docker/base-images.json`, image lock).
+8. **Targeted checks of the § 12 anomalies** (CPU profiles, `--trace-gc`) as a separate short plan. *Implemented* (27 diagnostic experiments).
+9. **Cross-machine comparison** by ranks and ratios only, never absolute req/s. *Followed.*
 
 ## 15. Infrastructure changes during this stage
 
@@ -560,10 +566,10 @@ These recommendations are based on one environment only (Docker Desktop on Apple
 - **Fixed after the run:**
   - **Problem.** The supplementary run wrote to the same `docker/progress.json` and overwrote the record of the main Docker series.
   - **Fix.** One progress file per plan (`progress-<plan>.json`); atomic `study-state.json` writes (`rename`).
-  - The existing files were renamed accordingly; the `harness.docker` record in `study-state.json` was reconstructed from `logs/docker.log` (384 repetition lines) and `docker/runs`, and marked as reconstructed.
+  - The existing (local, unpublished) progress files were renamed accordingly; the `harness.docker` record in `study-state.json` was reconstructed from `logs/docker.log` (384 repetition lines) and `docker/runs`, and marked as reconstructed.
   - **Effect on the measurements:** none.
 - **Preparation for publication (after the study):**
-  - in `logs/report.log` the absolute repository path (it contained the home directory and the local user name) was replaced with `<repo>`; the original is kept outside Git; no other result file was changed;
+  - `logs/report.log` (it only lists the generated summaries and contained the absolute local repository path), `logs/static.log` (it repeats `docker/static/*.json`) and the harness progress files (their records are kept in `study-state.json`) are not published; no measured result file was changed;
   - the analyser prints relative paths;
   - the harness records only the number of unrelated running containers (`otherRunningContainerCount`), not their names or images; in this study's files the field `otherRunningContainers` is empty (`[]`);
   - generated tables and charts were regenerated in English from the unchanged raw data.
@@ -575,4 +581,4 @@ These recommendations are based on one environment only (Docker Desktop on Apple
 - **Harness summaries:** [docker/summary.md](docker/summary.md), [native/summary.md](native/summary.md), [ready-check/](ready-check/).
 - **Raw data:** [docker/runs/](docker/runs/), [native/runs/](native/runs/); contract `*/contract/`; equivalence `*/equivalence/`; cold starts `*/coldstart/`; static metrics [docker/static/](docker/static/).
 - **Course of the study:** [study-state.json](study-state.json), [logs/orchestrator.log](logs/orchestrator.log), [monitor.ndjson](monitor.ndjson).
-- **Method and contract:** [docs/methodology.md](../../docs/methodology.md), [docs/api-contract.md](../../docs/api-contract.md), [docs/backends.md](../../docs/backends.md), [docs/running-the-study.md](../../docs/running-the-study.md).
+- **Method and contract:** [docs/methodology.md](../../docs/methodology.md), [docs/api-contract.md](../../docs/api-contract.md), [docs/backends.md](../../docs/backends.md), [docs/running-the-study.md](../../docs/running-the-study.md), [docs/reproducibility.md](../../docs/reproducibility.md).

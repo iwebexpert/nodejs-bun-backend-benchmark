@@ -1,0 +1,214 @@
+{
+ "id": "cpuprof-orders-write-fastify@node24-native",
+ "kind": "cpu-prof",
+ "target": "fastify@node24-native",
+ "scenario": "orders-write",
+ "rate": 3000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "Where does the time of POST /orders go? Hono on Node.js was 2x slower than node:http on writes (not on Bun); h3 was slow on writes on every runtime.",
+ "finishedAt": "2026-12-02T06:02:26.485Z",
+ "throughput": 3000.05,
+ "errors": 0,
+ "latencyMs": {
+  "count": 60001,
+  "mean": 0.138,
+  "stdev": 0.188,
+  "min": 0.082,
+  "p50": 0.119,
+  "p90": 0.139,
+  "p95": 0.159,
+  "p99": 0.375,
+  "p999": 3.301,
+  "max": 5.999
+ },
+ "profile": {
+  "sampledMs": 31148,
+  "busyMs": 5871,
+  "idlePercentOfSampled": 81.2,
+  "byCategory": [
+   {
+    "name": "node-core",
+    "percentOfBusy": 34.1
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 28.2
+   },
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 13
+   },
+   {
+    "name": "fastify",
+    "percentOfBusy": 9.8
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 5.4
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 3.7
+   },
+   {
+    "name": "secure-json-parse",
+    "percentOfBusy": 3.4
+   },
+   {
+    "name": "find-my-way",
+    "percentOfBusy": 1.1
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 0.9
+   },
+   {
+    "name": "toad-cache",
+    "percentOfBusy": 0.3
+   },
+   {
+    "name": "ipaddr.js",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "semver",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "ret",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "@fastify/error",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "avvio",
+    "percentOfBusy": 0
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "writeUtf8String :0",
+    "percentOfBusy": 15.6
+   },
+   {
+    "fn": "Hmac node:internal/crypto/hash:215",
+    "percentOfBusy": 7.9
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 6.8
+   },
+   {
+    "fn": "digest node:internal/crypto/hash:234",
+    "percentOfBusy": 5.1
+   },
+   {
+    "fn": "serialize fastify/lib/reply.js:1086",
+    "percentOfBusy": 4.8
+   },
+   {
+    "fn": "decodeSegment shared/dist/auth.js:63",
+    "percentOfBusy": 4.6
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 3.8
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 3.7
+   },
+   {
+    "fn": "_parse secure-json-parse/index.js:17",
+    "percentOfBusy": 3.4
+   },
+   {
+    "fn": "inst._zod.run zod/v4/core/schemas.js:97",
+    "percentOfBusy": 2.1
+   },
+   {
+    "fn": "_addHeaderLine node:_http_incoming:453",
+    "percentOfBusy": 2.1
+   },
+   {
+    "fn": "#storeCreatedOrder shared/dist/service.js:235",
+    "percentOfBusy": 1.5
+   },
+   {
+    "fn": "base64urlWrite :0",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "parserOnIncoming node:_http_server:1167",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "verify shared/dist/auth.js:26",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "runChecks zod/v4/core/schemas.js:34",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "authenticate shared/dist/service.js:65",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "parserOnHeadersComplete node:_http_common:77",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "inst._zod.parse zod/v4/core/schemas.js:1199",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "_addListener node:events:545",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "checkInvalidHeaderChar node:_http_common:281",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "utf8Slice :0",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "update node:internal/crypto/hash:186",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "randomUUID node:internal/crypto/random:436",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "rawBody fastify/lib/content-type-parser.js:251",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "(anonymous) :0",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "FastBuffer node:internal/buffer:960",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "_storeHeader node:_http_outgoing:456",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "find find-my-way/index.js:627",
+    "percentOfBusy": 0.5
+   }
+  ]
+ }
+}

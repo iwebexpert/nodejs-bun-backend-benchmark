@@ -1,0 +1,19 @@
+
+===== 2026-12-02T05:50:42.535Z node bench/src/harness/run.ts --plan bench/plans/amd/load-curves.json --out results/2026-12-02-amd-ryzen/curves --resume --skip-build --image-lock results/2026-12-02-amd-ryzen/images/images.lock.json
+[  0m00s] plan "amd-load-curves": 4 target(s), 3 run type(s); estimated 10 min
+[  0m00s] results → results/2026-12-02-amd-ryzen/curves
+[  0m00s] images verified against results/2026-12-02-amd-ryzen/images/images.lock.json (5)
+[  0m53s] mixed-open-50pct       nestjs-node@node24-docker rep 1:   6128 req/s  p50 0.14 ms  p99 1.64 ms  cpu 103.8 µs/req  (0.64 cores)  rss 154 MiB  err 0.00%  genLag p99 20 µs
+[  1m47s] mixed-open-85pct       nestjs-node@node24-docker rep 1:  10417 req/s  p50 0.55 ms  p99 16.57 ms  cpu 90.7 µs/req  (0.94 cores)  rss 154 MiB  err 0.00%  genLag p99 33 µs
+[  2m40s] mixed-open-95pct       nestjs-node@node24-docker rep 1:  11643 req/s  p50 40.70 ms  p99 895.49 ms  cpu 86.7 µs/req  (1.01 cores)  rss 156 MiB  err 0.00%  genLag p99 32 µs
+[  3m33s] mixed-open-50pct       hono@node24-docker       rep 1:   6090 req/s  p50 0.13 ms  p99 2.33 ms  cpu 109.0 µs/req  (0.66 cores)  rss 150 MiB  err 0.00%  genLag p99 22 µs
+[  4m26s] mixed-open-85pct       hono@node24-docker       rep 1:  10353 req/s  p50 0.83 ms  p99 21.89 ms  cpu 94.6 µs/req  (0.98 cores)  rss 146 MiB  err 0.00%  genLag p99 31 µs
+[  5m20s] mixed-open-95pct       hono@node24-docker       rep 1:  11571 req/s  p50 725.50 ms  p99 1181.69 ms  cpu 91.1 µs/req  (1.05 cores)  rss 150 MiB  err 0.00%  genLag p99 50 µs
+[  6m12s] mixed-open-50pct       bun-serve@bun-docker     rep 1:  12467 req/s  p50 0.09 ms  p99 2.61 ms  cpu 52.8 µs/req  (0.66 cores)  rss 76 MiB  err 0.00%  genLag p99 37 µs
+[  7m05s] mixed-open-85pct       bun-serve@bun-docker     rep 1:  21194 req/s  p50 0.78 ms  p99 13.18 ms  cpu 44.9 µs/req  (0.95 cores)  rss 77 MiB  err 0.00%  genLag p99 239 µs
+[  7m59s] mixed-open-95pct       bun-serve@bun-docker     rep 1:  23688 req/s  p50 1267.71 ms  p99 1824.77 ms  cpu 42.9 µs/req  (1.02 cores)  rss 81 MiB  err 0.00%  genLag p99 0 µs
+[  8m52s] mixed-open-50pct       node-http@node24-docker  rep 1:   8392 req/s  p50 0.11 ms  p99 1.80 ms  cpu 80.0 µs/req  (0.67 cores)  rss 128 MiB  err 0.00%  genLag p99 27 µs
+[  9m45s] mixed-open-85pct       node-http@node24-docker  rep 1:  14267 req/s  p50 0.68 ms  p99 12.86 ms  cpu 66.4 µs/req  (0.95 cores)  rss 132 MiB  err 0.00%  genLag p99 66 µs
+[ 10m38s] mixed-open-95pct       node-http@node24-docker  rep 1:  15945 req/s  p50 888.83 ms  p99 1384.45 ms  cpu 63.3 µs/req  (1.01 cores)  rss 130 MiB  err 0.00%  genLag p99 0 µs
+[ 10m38s] done. summary → results/2026-12-02-amd-ryzen/curves/summary.md
+===== exit 0

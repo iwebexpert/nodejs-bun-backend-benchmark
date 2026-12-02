@@ -1,0 +1,186 @@
+{
+ "id": "cpuprof-health-ultimate-express@node26-docker",
+ "kind": "cpu-prof",
+ "target": "ultimate-express@node26-docker",
+ "scenario": "health",
+ "rate": 20000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "ultimate-express regressed on Node.js 26 (mixed x0.95, health -21 %) and had high CPU per request and tails at 70 % load: JS-side or native (uWS) cost?",
+ "finishedAt": "2026-12-02T06:11:28.235Z",
+ "throughput": 20000,
+ "errors": 0,
+ "latencyMs": {
+  "count": 400000,
+  "mean": 0.332,
+  "stdev": 0.899,
+  "min": 0.033,
+  "p50": 0.05,
+  "p90": 1.088,
+  "p95": 2.067,
+  "p99": 4.611,
+  "p999": 8.663,
+  "max": 12.919
+ },
+ "profile": {
+  "sampledMs": 31761,
+  "busyMs": 8448,
+  "idlePercentOfSampled": 73.4,
+  "byCategory": [
+   {
+    "name": "ultimate-express",
+    "percentOfBusy": 46.1
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 37.5
+   },
+   {
+    "name": "node-core",
+    "percentOfBusy": 8.1
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 6.5
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 1.3
+   },
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 0.2
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 0.1
+   },
+   {
+    "name": "mime-types",
+    "percentOfBusy": 0
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 37.5
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/response.js:290",
+    "percentOfBusy": 7.4
+   },
+   {
+    "fn": "Request ultimate-express/src/request.js:47",
+    "percentOfBusy": 6.3
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 6
+   },
+   {
+    "fn": "fn ultimate-express/src/router.js:310",
+    "percentOfBusy": 5.5
+   },
+   {
+    "fn": "writeHeaders ultimate-express/src/response.js:240",
+    "percentOfBusy": 4.3
+   },
+   {
+    "fn": "end ultimate-express/src/response.js:271",
+    "percentOfBusy": 3.8
+   },
+   {
+    "fn": "next ultimate-express/src/router.js:555",
+    "percentOfBusy": 3
+   },
+   {
+    "fn": "handleRequest ultimate-express/src/router.js:284",
+    "percentOfBusy": 2.4
+   },
+   {
+    "fn": "get headers ultimate-express/src/request.js:452",
+    "percentOfBusy": 2.2
+   },
+   {
+    "fn": "Response ultimate-express/src/response.js:92",
+    "percentOfBusy": 1.8
+   },
+   {
+    "fn": "validateHeader ultimate-express/src/response.js:51",
+    "percentOfBusy": 1.6
+   },
+   {
+    "fn": "stringify ultimate-express/src/utils.js:157",
+    "percentOfBusy": 1.6
+   },
+   {
+    "fn": "_routeRequest ultimate-express/src/router.js:501",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "requestId dist/middleware/request-id.js:2",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "getFullMountpath ultimate-express/src/router.js:110",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "addListener node:events:615",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "serializeUUID node:internal/crypto/random:424",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/request.js:52",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "_addListener node:events:545",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "Readable node:internal/streams/readable:344",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/router.js:552",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "(anonymous) node:events:332",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "send ultimate-express/src/response.js:340",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "emit node:events:489",
+    "percentOfBusy": 0.4
+   },
+   {
+    "fn": "randomFillSync node:internal/crypto/random:166",
+    "percentOfBusy": 0.4
+   },
+   {
+    "fn": "get ultimate-express/src/router.js:92",
+    "percentOfBusy": 0.3
+   },
+   {
+    "fn": "_preprocessRequest ultimate-express/src/router.js:419",
+    "percentOfBusy": 0.3
+   },
+   {
+    "fn": "json ultimate-express/src/response.js:752",
+    "percentOfBusy": 0.3
+   },
+   {
+    "fn": "WritableState node:internal/streams/writable:303",
+    "percentOfBusy": 0.2
+   }
+  ]
+ }
+}

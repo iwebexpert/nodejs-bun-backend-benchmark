@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="605" viewBox="0 0 900 605" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="p99 latency vs. load near saturation (AMD Ryzen 7 H 255 (KVM), Docker, mixed workload)">
+<title>p99 latency vs. load near saturation (AMD Ryzen 7 H 255 (KVM), Docker, mixed workload)</title>
+<style>.num{font-variant-numeric:tabular-nums}.bg{fill:#ffffff;stroke:rgba(11,11,11,0.14)}.band{fill:#f6f6f6}.ink{fill:#191919}.ink2{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.ring{stroke:#ffffff}.conn{stroke:#666666}.f-line1{fill:#257de0}.s-line1{stroke:#257de0}.f-line2{fill:#f47230}.s-line2{stroke:#f47230}.f-line3{fill:#00b894}.s-line3{stroke:#00b894}.f-line4{fill:#f2a600}.s-line4{stroke:#f2a600}@media (prefers-color-scheme:dark){.bg{fill:#191919;stroke:rgba(255,255,255,0.14)}.band{fill:#202020}.ink{fill:#efefef}.ink2{fill:#9c9c9c}.grid{stroke:#303030}.axis{stroke:#474747}.ring{stroke:#191919}.conn{stroke:#9c9c9c}.f-line1{fill:#338ced}.s-line1{stroke:#338ced}.f-line2{fill:#e76624}.s-line2{stroke:#e76624}.f-line3{fill:#00a888}.s-line3{stroke:#00a888}.f-line4{fill:#d28e05}.s-line4{stroke:#d28e05}}</style>
+<rect class="bg" x="0.5" y="0.5" width="899" height="604" rx="12" fill="#ffffff" stroke="rgba(11,11,11,0.14)"/>
+<text x="24" y="34" font-size="17" font-weight="600" class="ink" fill="#191919">p99 latency vs. load near saturation (AMD Ryzen 7 H 255 (KVM), Docker, mixed workload)</text>
+<text x="24" y="56" font-size="12.5" class="ink2" fill="#666666">Open model; offered load as a share of each configuration's own closed-model maximum; logarithmic latency axis; single repetitions. Where</text>
+<text x="24" y="73" font-size="12.5" class="ink2" fill="#666666">the knee lies is specific to this setup (one server process, 64 connections, this workload).</text>
+<line x1="24" y1="94" x2="46" y2="94" class="s-line1" stroke="#257de0" stroke-width="2"/>
+<circle cx="35" cy="94" r="4" class="f-line1 ring" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="54" y="98" font-size="12.5" class="ink" fill="#191919">node:http @ Node.js 24</text>
+<line x1="212.6" y1="94" x2="234.6" y2="94" class="s-line2" stroke="#f47230" stroke-width="2"/>
+<rect x="219.6" y="90" width="8" height="8" rx="2" class="f-line2 ring" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="242.6" y="98" font-size="12.5" class="ink" fill="#191919">Hono @ Node.js 24</text>
+<line x1="372" y1="94" x2="394" y2="94" class="s-line3" stroke="#00b894" stroke-width="2"/>
+<path d="M383,88.8L388.2,94L383,99.2L377.8,94Z" class="f-line3 ring" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<text x="402" y="98" font-size="12.5" class="ink" fill="#191919">Bun.serve @ Bun</text>
+<line x1="523.1" y1="94" x2="545.1" y2="94" class="s-line4" stroke="#f2a600" stroke-width="2"/>
+<path d="M534.1,88.8L539.3,97.9L528.9,97.9Z" class="f-line4 ring" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<text x="553.1" y="98" font-size="12.5" class="ink" fill="#191919">NestJS + NodeAdapter @ Node.js 24</text>
+<line x1="86" y1="128" x2="86" y2="518" class="grid" stroke="#e7e7e7"/>
+<text x="86" y="536" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">0 %</text>
+<line x1="241.6" y1="128" x2="241.6" y2="518" class="grid" stroke="#e7e7e7"/>
+<text x="241.6" y="536" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">20 %</text>
+<line x1="397.2" y1="128" x2="397.2" y2="518" class="grid" stroke="#e7e7e7"/>
+<text x="397.2" y="536" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">40 %</text>
+<line x1="552.8" y1="128" x2="552.8" y2="518" class="grid" stroke="#e7e7e7"/>
+<text x="552.8" y="536" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">60 %</text>
+<line x1="708.4" y1="128" x2="708.4" y2="518" class="grid" stroke="#e7e7e7"/>
+<text x="708.4" y="536" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">80 %</text>
+<line x1="864" y1="128" x2="864" y2="518" class="grid" stroke="#e7e7e7"/>
+<text x="864" y="536" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">100 %</text>
+<line x1="86" y1="518" x2="864" y2="518" class="grid" stroke="#e7e7e7"/>
+<text x="78" y="522" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">1</text>
+<line x1="86" y1="420.5" x2="864" y2="420.5" class="grid" stroke="#e7e7e7"/>
+<text x="78" y="424.5" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">10</text>
+<line x1="86" y1="323" x2="864" y2="323" class="grid" stroke="#e7e7e7"/>
+<text x="78" y="327" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">100</text>
+<line x1="86" y1="225.5" x2="864" y2="225.5" class="grid" stroke="#e7e7e7"/>
+<text x="78" y="229.5" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">1,000</text>
+<line x1="86" y1="128" x2="864" y2="128" class="grid" stroke="#e7e7e7"/>
+<text x="78" y="132" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">10,000</text>
+<polyline fill="none" class="s-line1" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="317.8,511.4 475,493.1 630.6,457 747.3,409.9 825.1,211.7"/>
+<polyline fill="none" class="s-line2" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="405.4,497.4 475,482.1 630.6,453.6 747.3,387.3 825.1,218.4"/>
+<polyline fill="none" class="s-line3" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="242,507.6 475,477.4 630.6,444.6 747.3,408.8 825.1,200"/>
+<polyline fill="none" class="s-line4" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="403.4,506.2 475,497 630.6,461.1 747.3,399.1 825.1,230.2"/>
+<circle cx="317.8" cy="511.4" r="4.5" class="f-line1 ring" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>node:http @ Node.js 24: 30 % of the maximum → p99 1.17 ms</title></circle>
+<circle cx="630.6" cy="457" r="4.5" class="f-line1 ring" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>node:http @ Node.js 24: 70 % of the maximum → p99 4.23 ms</title></circle>
+<circle cx="475" cy="493.1" r="4.5" class="f-line1 ring" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>node:http @ Node.js 24: 50 % of the maximum → p99 1.80 ms</title></circle>
+<circle cx="747.3" cy="409.9" r="4.5" class="f-line1 ring" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>node:http @ Node.js 24: 85 % of the maximum → p99 12.86 ms</title></circle>
+<circle cx="825.1" cy="211.7" r="4.5" class="f-line1 ring" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>node:http @ Node.js 24: 95 % of the maximum → p99 1,384.45 ms</title></circle>
+<rect x="400.9" y="492.9" width="9" height="9" rx="2" class="f-line2 ring" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Hono @ Node.js 24: 41 % of the maximum → p99 1.63 ms</title></rect>
+<rect x="626.1" y="449.1" width="9" height="9" rx="2" class="f-line2 ring" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Hono @ Node.js 24: 70 % of the maximum → p99 4.57 ms</title></rect>
+<rect x="470.5" y="477.6" width="9" height="9" rx="2" class="f-line2 ring" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Hono @ Node.js 24: 50 % of the maximum → p99 2.33 ms</title></rect>
+<rect x="742.8" y="382.8" width="9" height="9" rx="2" class="f-line2 ring" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Hono @ Node.js 24: 85 % of the maximum → p99 21.89 ms</title></rect>
+<rect x="820.6" y="213.9" width="9" height="9" rx="2" class="f-line2 ring" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Hono @ Node.js 24: 95 % of the maximum → p99 1,181.70 ms</title></rect>
+<path d="M242,501.8L247.9,507.6L242,513.5L236.2,507.6Z" class="f-line3 ring" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Bun.serve @ Bun: 20 % of the maximum → p99 1.28 ms</title></path>
+<path d="M630.6,438.8L636.4,444.6L630.6,450.5L624.7,444.6Z" class="f-line3 ring" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Bun.serve @ Bun: 70 % of the maximum → p99 5.65 ms</title></path>
+<path d="M475,471.6L480.9,477.4L475,483.3L469.2,477.4Z" class="f-line3 ring" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Bun.serve @ Bun: 50 % of the maximum → p99 2.61 ms</title></path>
+<path d="M747.3,402.9L753.2,408.8L747.3,414.6L741.4,408.8Z" class="f-line3 ring" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Bun.serve @ Bun: 85 % of the maximum → p99 13.18 ms</title></path>
+<path d="M825.1,194.2L831,200L825.1,205.9L819.2,200Z" class="f-line3 ring" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>Bun.serve @ Bun: 95 % of the maximum → p99 1,824.77 ms</title></path>
+<path d="M403.4,500.4L409.3,510.6L397.6,510.6Z" class="f-line4 ring" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>NestJS + NodeAdapter @ Node.js 24: 41 % of the maximum → p99 1.32 ms</title></path>
+<path d="M630.6,455.3L636.4,465.5L624.7,465.5Z" class="f-line4 ring" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>NestJS + NodeAdapter @ Node.js 24: 70 % of the maximum → p99 3.83 ms</title></path>
+<path d="M475,491.1L480.9,501.4L469.2,501.4Z" class="f-line4 ring" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>NestJS + NodeAdapter @ Node.js 24: 50 % of the maximum → p99 1.64 ms</title></path>
+<path d="M747.3,393.3L753.2,403.5L741.4,403.5Z" class="f-line4 ring" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>NestJS + NodeAdapter @ Node.js 24: 85 % of the maximum → p99 16.58 ms</title></path>
+<path d="M825.1,224.3L831,234.6L819.2,234.6Z" class="f-line4 ring" fill="#f2a600" stroke="#ffffff" stroke-width="2"><title>NestJS + NodeAdapter @ Node.js 24: 95 % of the maximum → p99 895.49 ms</title></path>
+<text x="475" y="560" font-size="12" text-anchor="middle" class="ink2" fill="#666666">offered load, % of the configuration's own maximum</text>
+<text x="24" y="323" font-size="12" text-anchor="middle" transform="rotate(-90 24 323)" class="ink2" fill="#666666">p99 latency, ms (log scale)</text>
+<text x="24" y="584" font-size="11" class="ink2" fill="#666666">Data: docker/summary.json and curves/summary.json of results/2026-12-02-amd-ryzen; chart generated by bench/src/report/compare.ts.</text>
+</svg>

@@ -1,14 +1,9 @@
 {
   "name": "amd-load-curves",
-  "description": "Latency, tail stability and CPU per request versus load (30/50/85/95 % of each target's own closed maximum from the main Docker series; 5 000 req/s and 70 % are part of the main series). Representative targets: baseline (node:http), mainstream (Express), Web-standard on Node.js and Bun (Hono), abstraction-heavy (NestJS) and the Bun baseline (Bun.serve).",
+  "description": "Latency, tail stability and CPU per request versus load (50/85/95 % of each target's own closed maximum from the main Docker series; 5 000 req/s and 70 % are part of the main series). Targets: node:http (baseline), Hono on Node.js (Web-standard anomaly), NestJS with the Node adapter (abstraction-heavy), Bun.serve (Bun baseline).",
   "targets": [
     {
       "backend": "node-http",
-      "runtime": "node24",
-      "env": "docker"
-    },
-    {
-      "backend": "express",
       "runtime": "node24",
       "env": "docker"
     },
@@ -20,11 +15,6 @@
     {
       "backend": "nestjs-node",
       "runtime": "node24",
-      "env": "docker"
-    },
-    {
-      "backend": "hono",
-      "runtime": "bun",
       "env": "docker"
     },
     {
@@ -53,17 +43,6 @@
   "shuffleSeed": 20261216,
   "rateBaseDir": "../docker",
   "runs": [
-    {
-      "key": "mixed-open-30pct",
-      "scenario": "mixed",
-      "model": "open",
-      "connections": 64,
-      "warmup": 15,
-      "duration": 30,
-      "rate": "30%",
-      "rateBase": "mixed-closed-c64",
-      "repetitions": 1
-    },
     {
       "key": "mixed-open-50pct",
       "scenario": "mixed",

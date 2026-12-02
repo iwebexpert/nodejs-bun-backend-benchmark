@@ -1,0 +1,202 @@
+{
+ "id": "cpuprof-health-ultimate-express@node24-docker",
+ "kind": "cpu-prof",
+ "target": "ultimate-express@node24-docker",
+ "scenario": "health",
+ "rate": 20000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "ultimate-express regressed on Node.js 26 (mixed x0.95, health -21 %) and had high CPU per request and tails at 70 % load: JS-side or native (uWS) cost?",
+ "finishedAt": "2026-12-02T06:10:23.670Z",
+ "throughput": 20000,
+ "errors": 0,
+ "latencyMs": {
+  "count": 400000,
+  "mean": 0.077,
+  "stdev": 0.218,
+  "min": 0.032,
+  "p50": 0.048,
+  "p90": 0.064,
+  "p95": 0.081,
+  "p99": 1.088,
+  "p999": 2.829,
+  "max": 10.895
+ },
+ "profile": {
+  "sampledMs": 31611,
+  "busyMs": 5641,
+  "idlePercentOfSampled": 82.2,
+  "byCategory": [
+   {
+    "name": "ultimate-express",
+    "percentOfBusy": 70.5
+   },
+   {
+    "name": "node-core",
+    "percentOfBusy": 10.7
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 10
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 6.1
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 2.1
+   },
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 0.3
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 0.1
+   },
+   {
+    "name": "mime-types",
+    "percentOfBusy": 0.1
+   },
+   {
+    "name": "acorn",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "fresh",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "ipaddr.js",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "has-symbols",
+    "percentOfBusy": 0
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "Request ultimate-express/src/request.js:47",
+    "percentOfBusy": 10.1
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/response.js:290",
+    "percentOfBusy": 9.7
+   },
+   {
+    "fn": "writeHeaders ultimate-express/src/response.js:240",
+    "percentOfBusy": 9
+   },
+   {
+    "fn": "fn ultimate-express/src/router.js:310",
+    "percentOfBusy": 8.8
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 8.6
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 6.1
+   },
+   {
+    "fn": "next ultimate-express/src/router.js:555",
+    "percentOfBusy": 5
+   },
+   {
+    "fn": "stringify ultimate-express/src/utils.js:157",
+    "percentOfBusy": 4.6
+   },
+   {
+    "fn": "get headers ultimate-express/src/request.js:452",
+    "percentOfBusy": 3.9
+   },
+   {
+    "fn": "_routeRequest ultimate-express/src/router.js:501",
+    "percentOfBusy": 3.5
+   },
+   {
+    "fn": "handleRequest ultimate-express/src/router.js:284",
+    "percentOfBusy": 3.5
+   },
+   {
+    "fn": "end ultimate-express/src/response.js:271",
+    "percentOfBusy": 3.1
+   },
+   {
+    "fn": "validateHeader ultimate-express/src/response.js:51",
+    "percentOfBusy": 2.6
+   },
+   {
+    "fn": "getBufferedUUID node:internal/crypto/random:418",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "randomUUID node:internal/crypto/random:436",
+    "percentOfBusy": 1.5
+   },
+   {
+    "fn": "requestId dist/middleware/request-id.js:2",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "Response ultimate-express/src/response.js:92",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "addListener node:events:615",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "getFullMountpath ultimate-express/src/router.js:110",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "send ultimate-express/src/response.js:340",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "_addListener node:events:545",
+    "percentOfBusy": 1
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/request.js:52",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "(anonymous) dist/app.js:16",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "emit node:events:489",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/router.js:552",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "randomFillSync node:internal/crypto/random:129",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "get ultimate-express/src/router.js:92",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "RegExp: ^[\\^_`a-zA-Z\\-0-9!#$%&'*+.|~]+$ :0",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "(anonymous) node:events:332",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "Writable node:internal/streams/writable:391",
+    "percentOfBusy": 0.5
+   }
+  ]
+ }
+}

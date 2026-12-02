@@ -1,0 +1,27 @@
+
+===== 2026-12-01T21:37:58.444Z pnpm test:unit
+$ node --test 'shared/test/*.test.ts'
+▶ roundHalfEven
+  ✔ hand-checked cases (1.250662ms)
+✔ roundHalfEven (1.950876ms)
+▶ calculatePricing (hand-computed golden vector)
+  ✔ volume + gold + percent coupon + express + surcharge + DE VAT (0.780423ms)
+  ✔ free standard shipping from 100.00 merchandise (0.136592ms)
+✔ calculatePricing (hand-computed golden vector) (1.087661ms)
+▶ TokenService
+  ✔ round trip (1.88773ms)
+  ✔ expiry, tampering and malformed tokens are rejected (0.274879ms)
+  ✔ bearer extraction (0.214988ms)
+✔ TokenService (2.583636ms)
+▶ dataset
+  ✔ is deterministic (digest pinned; must be identical on Node.js and Bun) (46.800089ms)
+✔ dataset (46.959253ms)
+ℹ tests 7
+ℹ suites 4
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.712488
+===== exit 0

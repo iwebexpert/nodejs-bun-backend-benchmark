@@ -1,0 +1,214 @@
+{
+ "id": "cpuprof-mixed-ultimate-express@node24-docker",
+ "kind": "cpu-prof",
+ "target": "ultimate-express@node24-docker",
+ "scenario": "mixed",
+ "rate": 5000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "ultimate-express regressed on Node.js 26 (mixed x0.95, health -21 %) and had high CPU per request and tails at 70 % load: JS-side or native (uWS) cost?",
+ "finishedAt": "2026-12-02T06:10:55.991Z",
+ "throughput": 5000,
+ "errors": 0,
+ "latencyMs": {
+  "count": 100000,
+  "mean": 0.239,
+  "stdev": 0.457,
+  "min": 0.052,
+  "p50": 0.121,
+  "p90": 0.475,
+  "p95": 1.07,
+  "p99": 1.827,
+  "p999": 6.775,
+  "max": 10.727
+ },
+ "profile": {
+  "sampledMs": 31856,
+  "busyMs": 10936,
+  "idlePercentOfSampled": 65.7,
+  "byCategory": [
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 35.4
+   },
+   {
+    "name": "ultimate-express",
+    "percentOfBusy": 30
+   },
+   {
+    "name": "node-core",
+    "percentOfBusy": 14.5
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 6.3
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 6.2
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 4.7
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 2.3
+   },
+   {
+    "name": "fast-querystring",
+    "percentOfBusy": 0.3
+   },
+   {
+    "name": "encodeurl",
+    "percentOfBusy": 0.1
+   },
+   {
+    "name": "mime-types",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "acorn",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "tseep",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "object-inspect",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "get-intrinsic",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "fresh",
+    "percentOfBusy": 0
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "getAdminStats shared/dist/service.js:204",
+    "percentOfBusy": 16.3
+   },
+   {
+    "fn": "stringify ultimate-express/src/utils.js:157",
+    "percentOfBusy": 8.9
+   },
+   {
+    "fn": "listProducts shared/dist/service.js:80",
+    "percentOfBusy": 7.8
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 6.3
+   },
+   {
+    "fn": "Hmac node:internal/crypto/hash:215",
+    "percentOfBusy": 4.8
+   },
+   {
+    "fn": "digest node:internal/crypto/hash:234",
+    "percentOfBusy": 3.5
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/response.js:290",
+    "percentOfBusy": 3.1
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 2.9
+   },
+   {
+    "fn": "decodeSegment shared/dist/auth.js:63",
+    "percentOfBusy": 2.9
+   },
+   {
+    "fn": "next ultimate-express/src/router.js:555",
+    "percentOfBusy": 2.7
+   },
+   {
+    "fn": "listOrders shared/dist/service.js:109",
+    "percentOfBusy": 2
+   },
+   {
+    "fn": "_routeRequest ultimate-express/src/router.js:501",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "AppError shared/dist/errors.js:9",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "Request ultimate-express/src/request.js:47",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "writeHeaders ultimate-express/src/response.js:240",
+    "percentOfBusy": 1.6
+   },
+   {
+    "fn": "end ultimate-express/src/response.js:271",
+    "percentOfBusy": 1.4
+   },
+   {
+    "fn": "bind node:async_hooks:251",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "(anonymous) ultimate-express/src/application.js:195",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "(anonymous) shared/dist/service.js:220",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "get headers ultimate-express/src/request.js:452",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "inst._zod.run zod/v4/core/schemas.js:97",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "(anonymous) dist/routes/products.js:5",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "handleRequest ultimate-express/src/router.js:284",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "inst._zod.parse zod/v4/core/schemas.js:1199",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "_extractParams ultimate-express/src/router.js:401",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "base64urlWrite :0",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "update node:internal/crypto/hash:186",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "authenticate shared/dist/service.js:65",
+    "percentOfBusy": 0.7
+   }
+  ]
+ }
+}

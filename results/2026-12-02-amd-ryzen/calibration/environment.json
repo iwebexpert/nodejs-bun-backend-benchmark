@@ -1,0 +1,137 @@
+{
+ "capturedAt": "2026-12-01T21:44:25.388Z",
+ "host": {
+  "os": "Linux 6.8.0-151-generic",
+  "macos": null,
+  "arch": "x64",
+  "cpuModel": "AMD Ryzen 7 H 255 w/ Radeon 780M Graphics",
+  "logicalCpus": 14,
+  "performanceCores": null,
+  "efficiencyCores": null,
+  "memoryBytes": 33582145536,
+  "powerSource": null,
+  "lowPowerMode": null,
+  "linux": {
+   "distro": "Ubuntu 24.04.5 LTS",
+   "virtualization": "kvm",
+   "threadsPerCore": 1,
+   "cpuFlags": [
+    "aes",
+    "hypervisor",
+    "avx2",
+    "avx512f",
+    "sha_ni",
+    "avx512bw"
+   ],
+   "scalingGovernor": null,
+   "transparentHugePages": "always [madvise] never",
+   "clocksource": "kvm-clock",
+   "mitigations": {
+    "spec_rstack_overflow": "Mitigation: Safe RET",
+    "spec_store_bypass": "Mitigation: Speculative Store Bypass disabled via prctl",
+    "": "Mitigation: Enhanced / Automatic IBRS; IBPB: conditional; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Not affected",
+    "tsa": "Mitigation: Clear CPU buffers"
+   }
+  }
+ },
+ "native": {
+  "node": "v24.22.3",
+  "bun": "1.4.5+a7733435c"
+ },
+ "docker": {
+  "serverVersion": "29.10.1",
+  "operatingSystem": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.8.0-151-generic",
+  "vmCpus": 14,
+  "vmMemoryBytes": 33582145536,
+  "cgroupVersion": "2",
+  "loadgenImage": "sha256:6ffd898de2a6233b131571f3d33e9417e8d3f255c6a0e39a793ed81b8c516681",
+  "images": {
+   "nbb/uwebsockets:node24": {
+    "id": "sha256:67ebedfcfee86c001a4a25affef034a724e62f940b542d161afa1f781c26f3ea",
+    "sizeBytes": 472061596,
+    "base": "node:24.22.3-trixie-slim",
+    "baseDigest": "node@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4"
+   },
+   "nbb/bun-serve:bun": {
+    "id": "sha256:c596cd8ecad51cc8e83c9c0f8026dd20cf0e363594ed7c36e2ad2983b20dd2bc",
+    "sizeBytes": 292644945,
+    "base": "oven/bun:1.4.5-slim",
+    "baseDigest": "oven/bun@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643"
+   }
+  },
+  "otherRunningContainerCount": 0
+ },
+ "git": {
+  "commit": null,
+  "dirty": false
+ },
+ "backends": [
+  "uwebsockets",
+  "bun-serve"
+ ],
+ "plan": {
+  "name": "amd-calibration",
+  "description": "Generator headroom on the fastest servers (health, the lightest endpoint) in Docker and natively. Generator event-loop utilisation > 0.85 marks results as lower bounds; the generator configuration itself stays constant for the whole study.",
+  "targets": [
+   {
+    "backend": "uwebsockets",
+    "runtime": "node24",
+    "env": "docker"
+   },
+   {
+    "backend": "bun-serve",
+    "runtime": "bun",
+    "env": "docker"
+   },
+   {
+    "backend": "uwebsockets",
+    "runtime": "node24",
+    "env": "native"
+   },
+   {
+    "backend": "bun-serve",
+    "runtime": "bun",
+    "env": "native"
+   }
+  ],
+  "contractTests": false,
+  "coldStarts": 0,
+  "idleSettleSeconds": 2,
+  "postLoadSettleSeconds": 3,
+  "loadgen": {
+   "workers": 4,
+   "timeoutSeconds": 30
+  },
+  "docker": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11",
+   "serverMemory": "1g"
+  },
+  "native": {
+   "serverCpus": "2-3",
+   "loadgenCpus": "6-11"
+  },
+  "shuffleSeed": 20261214,
+  "runs": [
+   {
+    "key": "health-closed-c64",
+    "scenario": "health",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 10,
+    "duration": 15,
+    "repetitions": 1
+   },
+   {
+    "key": "mixed-closed-c64",
+    "scenario": "mixed",
+    "model": "closed",
+    "connections": 64,
+    "warmup": 10,
+    "duration": 15,
+    "repetitions": 1
+   }
+  ]
+ }
+}

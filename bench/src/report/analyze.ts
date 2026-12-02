@@ -8,8 +8,9 @@
  * All numbers are computed here; the narrative report only interprets them.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { basename, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { LABEL as FULL_NAME, RT as RUNTIME_NAME, RUNTIME_LEGEND, rankedBars, signedPct, tickPercent, type RankedItem } from './lib.ts';
 
 const { values } = parseArgs({ options: { study: { type: 'string' } } });
 if (values.study === undefined) throw new Error('usage: analyze.ts --study results/<id>');
@@ -145,91 +146,7 @@ function table(headers: string[], rows: string[][]): void {
   md.push(`| ${headers.join(' | ')} |`, `|${headers.map(() => '---').join('|')}|`, ...rows.map((row) => `| ${row.join(' | ')} |`), '');
 }
 
-/* ------------------------------------------------------------------ SVG charts (static, light surface) */
-
-const SERIES_COLORS: Record<string, string> = { node24: '#257de0', node26: '#f47230', bun: '#00b894' };
-const TEXT = '#191919';
-const MUTED = '#666666';
-const GRID = '#e6e6e6';
-const escapeXml = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-interface BarChart {
-  file: string;
-  title: string;
-  subtitle: string;
-  unit: string;
-  series: string[];
-  categories: string[];
-  value: (category: string, series: string) => { value: number; note?: string } | undefined;
-  digits?: number;
-  signed?: boolean;
-}
-
-/** Grouped horizontal bars: one group per category, one bar per series; values labelled at the bar end. */
-function barChart(chart: BarChart): void {
-  const barHeight = 11;
-  const barGap = 2;
-  const groupGap = 12;
-  const left = 150;
-  const right = 90;
-  const width = 900;
-  const top = 78;
-  const groupHeight = chart.series.length * (barHeight + barGap) - barGap;
-  const height = top + chart.categories.length * (groupHeight + groupGap) + 30;
-  const all = chart.categories.flatMap((category) => chart.series.map((series) => chart.value(category, series)?.value ?? 0));
-  // "Nice" round ticks covering the data; the domain is the tick range.
-  const rawMin = chart.signed ? Math.min(0, ...all) : 0;
-  const rawMax = Math.max(0, ...all);
-  const rough = (rawMax - rawMin || 1) / 5;
-  const magnitude = 10 ** Math.floor(Math.log10(rough));
-  const step = [1, 2, 2.5, 5, 10].map((factor) => factor * magnitude).find((candidate) => candidate >= rough) ?? 10 * magnitude;
-  const minValue = Math.floor(rawMin / step) * step;
-  const maxValue = Math.ceil(rawMax / step) * step;
-  // Signed charts reserve room left of the plot for the labels of negative bars.
-  const plotLeft = left + (chart.signed && minValue < 0 ? 44 : 0);
-  const plotWidth = width - plotLeft - right;
-  const x = (value: number): number => plotLeft + ((value - minValue) / (maxValue - minValue || 1)) * plotWidth;
-  const parts: string[] = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">`,
-    `<rect width="100%" height="100%" fill="#ffffff"/>`,
-    `<text x="16" y="26" font-size="16" font-weight="600" fill="${TEXT}">${escapeXml(chart.title)}</text>`,
-    `<text x="16" y="46" font-size="12" fill="${MUTED}">${escapeXml(chart.subtitle)}</text>`,
-  ];
-  // legend (always present for >= 2 series)
-  let lx = 16;
-  for (const series of chart.series) {
-    parts.push(`<rect x="${lx}" y="58" width="10" height="10" rx="2" fill="${SERIES_COLORS[series] ?? '#888'}"/>`);
-    parts.push(`<text x="${lx + 14}" y="67" font-size="12" fill="${TEXT}">${escapeXml(RUNTIME_LABEL[series] ?? series)}</text>`);
-    lx += 90;
-  }
-  // recessive grid with round ticks
-  for (let value = minValue; value <= maxValue + step / 1e6; value += step) {
-    const gx = x(value);
-    parts.push(`<line x1="${gx}" y1="${top - 6}" x2="${gx}" y2="${height - 26}" stroke="${GRID}" stroke-width="1"/>`);
-    parts.push(`<text x="${gx}" y="${height - 10}" font-size="10" fill="${MUTED}" text-anchor="middle">${escapeXml(fmt(value, Number.isInteger(value) ? 0 : 1))}</text>`);
-  }
-  if (chart.signed) parts.push(`<line x1="${x(0)}" y1="${top - 6}" x2="${x(0)}" y2="${height - 26}" stroke="${MUTED}" stroke-width="1"/>`);
-  chart.categories.forEach((category, groupIndex) => {
-    const gy = top + groupIndex * (groupHeight + groupGap);
-    parts.push(`<text x="${left - 8}" y="${gy + groupHeight / 2 + 4}" font-size="12" fill="${TEXT}" text-anchor="end">${escapeXml(LABEL[category] ?? category)}</text>`);
-    chart.series.forEach((series, seriesIndex) => {
-      const by = gy + seriesIndex * (barHeight + barGap);
-      const point = chart.value(category, series);
-      if (point === undefined) {
-        parts.push(`<text x="${x(0) + 4}" y="${by + barHeight - 2}" font-size="10" fill="${MUTED}">n/a</text>`);
-        return;
-      }
-      const x0 = x(Math.min(0, point.value));
-      const x1 = x(Math.max(0, point.value));
-      parts.push(`<rect x="${x0}" y="${by}" width="${Math.max(1, x1 - x0)}" height="${barHeight}" rx="2" fill="${SERIES_COLORS[series] ?? '#888'}"/>`);
-      const label = `${chart.signed && point.value > 0 ? '+' : ''}${fmt(point.value, chart.digits ?? 1)}${point.note ?? ''}`;
-      const labelX = point.value < 0 ? x0 - 4 : x1 + 4;
-      parts.push(`<text x="${labelX}" y="${by + barHeight - 2}" font-size="10" fill="${MUTED}" text-anchor="${point.value < 0 ? 'end' : 'start'}">${escapeXml(label)}</text>`);
-    });
-  });
-  parts.push(`<text x="${width - 16}" y="${height - 10}" font-size="10" fill="${MUTED}" text-anchor="end">${escapeXml(chart.unit)}</text>`, '</svg>');
-  writeFileSync(join(outDir, 'charts', chart.file), parts.join('\n'));
-}
+/* Charts are drawn by bench/src/report/lib.ts (one visual system for every generated chart). */
 
 /* ------------------------------------------------------------------ analysis */
 
@@ -479,7 +396,7 @@ function nestSection(summary: Summary | null): void {
 function dockerVsNative(): void {
   if (docker === null || native === null) return;
   md.push('### Docker and native on the same machine (indicative; environments are not compared directly)', '');
-  md.push(NATIVE_IS_LINUX ? 'Native Linux and Docker run in the same Linux system on the same vCPUs: the ratio reflects the container environment (veth/bridge network path, memory limit, cgroup accounting, generator placement), not the framework.' : 'Native macOS is bounded by the OS loopback path (≈ 47k req/s for a trivial server); Docker is Linux in a VM with pinned vCPUs. The ratio shows the effect of the environment, not of the framework.', '');
+  md.push(NATIVE_IS_LINUX ? 'Native Linux and Docker run in the same Linux system on the same vCPUs: the ratio reflects the container environment (veth/bridge network path, memory limit, cgroup accounting, generator placement), not the framework.' : 'Native macOS is the secondary environment: in the calibration of the methodology pilot a trivial server reached only ≈ 47k req/s natively on this machine with neither the server nor the load generator CPU-bound (the observed limit of that setup, not a general limit of macOS); Docker is Linux in a VM with pinned vCPUs. The ratio shows the effect of the environment, not of the framework.', '');
   const rows: string[][] = [];
   for (const backend of present(native, NATIVE_RUNTIMES)) {
     for (const runtime of NATIVE_RUNTIMES) {
@@ -557,67 +474,78 @@ function totals(): Record<string, unknown> {
 /* ------------------------------------------------------------------ charts */
 
 function charts(): void {
+  const write = (file: string, svg: string): void => writeFileSync(join(outDir, 'charts', file), `${svg}\n`);
+  const source = (env: string): string => `Data: results/${basename(study)}/${env}/summary.json; chart generated by bench/src/report/analyze.ts.`;
+  const markNote = 'Suffixes: ≥ lower bound (load generator or server not saturated), ~ in-run drift above 5 %, ✗ invalid run (see analysis/tables.md).';
+  const items = (summary: Summary, runKey: string, runtimes: string[], pick: (row: Row) => number, withMarks: boolean, include: (backend: string) => boolean = () => true): RankedItem[] => {
+    const out: RankedItem[] = [];
+    for (const backend of BACKENDS) {
+      if (!include(backend)) continue;
+      for (const runtime of runtimes) {
+        const row = find(summary, runKey, backend, runtime);
+        if (row !== undefined) out.push({ label: FULL_NAME[backend] ?? backend, detail: RUNTIME_NAME[runtime] ?? runtime, key: runtime, value: pick(row), suffix: withMarks ? mark(row) : '' });
+      }
+    }
+    return out;
+  };
+  const notes = (list: RankedItem[], env: string): string[] => [...(list.some((item) => (item.suffix ?? '') !== '') ? [markNote] : []), source(env)];
+  const ranked = (file: string, env: string, list: RankedItem[], spec: Omit<Parameters<typeof rankedBars>[0], 'items' | 'legend' | 'notes'>): void =>
+    write(file, rankedBars({ ...spec, items: list, legend: RUNTIME_LEGEND, notes: notes(list, env) }));
+
   if (docker !== null) {
-    const order = present(docker, DOCKER_RUNTIMES);
-    const metric = (key: string, pick: (row: Row) => number, note = true) => (category: string, series: string) => {
-      const row = find(docker, key, category, series);
-      return row === undefined ? undefined : { value: pick(row), note: note ? mark(row) : '' };
-    };
-    barChart({
-      file: 'docker-mixed-throughput.svg', title: 'Throughput, mixed workload (Docker)',
-      subtitle: 'mixed, closed model, 64 connections; median of repetitions; server: 1 process, 2 vCPU, 1 GiB', unit: 'requests/s',
-      series: DOCKER_RUNTIMES, categories: order, value: metric('mixed-closed-c64', (row) => row.throughput.median), digits: 0,
+    const summary = docker;
+    ranked('docker-mixed-throughput.svg', 'docker', items(summary, 'mixed-closed-c64', DOCKER_RUNTIMES, (row) => row.throughput.median, true), {
+      title: 'Throughput, mixed workload (Docker)',
+      subtitle: 'Closed model, 64 connections; one server process with 2 vCPUs and 1 GiB; median of the repetitions. Higher is better: the fastest configuration is at the top.',
+      axisLabel: 'requests per second', better: 'higher', format: fmtInt,
     });
-    barChart({
-      file: 'docker-cpu-per-request-5k.svg', title: 'Server CPU per request at an equal load of 5,000 req/s (Docker)',
-      subtitle: 'mixed, open model; user+system CPU of all process threads / requests; lower is better', unit: 'CPU µs per request',
-      series: DOCKER_RUNTIMES, categories: order, value: metric('mixed-open-5k', (row) => row.cpuPerRequestUs), digits: 1,
+    ranked('docker-cpu-per-request-5k.svg', 'docker', items(summary, 'mixed-open-5k', DOCKER_RUNTIMES, (row) => row.cpuPerRequestUs, true), {
+      title: 'Server CPU per request at an equal load of 5,000 req/s (Docker)',
+      subtitle: 'Mixed workload, open model; user + system CPU time of all server threads divided by the completed requests. Lower is better: the cheapest configuration is at the top.',
+      axisLabel: 'CPU µs per request', better: 'lower', format: (value) => fmt(value, 1),
     });
-    barChart({
-      file: 'docker-p99-5k.svg', title: 'p99 latency at 5,000 req/s (Docker)',
-      subtitle: 'mixed, open model, from the intended send time; lower is better', unit: 'ms',
-      series: DOCKER_RUNTIMES, categories: order, value: metric('mixed-open-5k', (row) => row.latencyMs.p99), digits: 2,
+    ranked('docker-p99-5k.svg', 'docker', items(summary, 'mixed-open-5k', DOCKER_RUNTIMES, (row) => row.latencyMs.p99, true), {
+      title: 'p99 latency at an equal load of 5,000 req/s (Docker)',
+      subtitle: 'Mixed workload, open model; latency measured from the intended send time (coordinated omission corrected). Lower is better.',
+      axisLabel: 'p99 latency, ms', better: 'lower', format: (value) => fmt(value, 2),
     });
-    barChart({
-      file: 'docker-p99-70pct.svg', title: 'p99 latency at 70 % of the own maximum (Docker)',
-      subtitle: 'mixed, open model; lower is better', unit: 'ms',
-      series: DOCKER_RUNTIMES, categories: order, value: metric('mixed-open-70pct', (row) => row.latencyMs.p99), digits: 2,
+    ranked('docker-p99-70pct.svg', 'docker', items(summary, 'mixed-open-70pct', DOCKER_RUNTIMES, (row) => row.latencyMs.p99, true), {
+      title: 'p99 latency at 70 % of each configuration\'s own maximum (Docker)',
+      subtitle: 'Mixed workload, open model; the offered rate differs between configurations (70 % of each one\'s closed-model maximum). Tail latency this close to saturation is noisy: compare only large differences. Lower is better.',
+      axisLabel: 'p99 latency, ms', better: 'lower', format: (value) => fmt(value, 2),
     });
-    barChart({
-      file: 'docker-rss-peak.svg', title: 'Peak RSS under the mixed workload (Docker)',
-      subtitle: 'maximum over the mixed repetitions (closed model); container limit 1 GiB; lower is better', unit: 'MiB',
-      series: DOCKER_RUNTIMES, categories: order, value: metric('mixed-closed-c64', (row) => row.rssPeakMiB, false), digits: 0,
+    ranked('docker-rss-peak.svg', 'docker', items(summary, 'mixed-closed-c64', DOCKER_RUNTIMES, (row) => row.rssPeakMiB, false), {
+      title: 'Peak RSS under the mixed workload (Docker)',
+      subtitle: 'Maximum resident set size over the mixed repetitions (closed model); container memory limit 1 GiB. Lower is better.',
+      axisLabel: 'MiB', better: 'lower', format: (value) => fmt(value, 0),
     });
-    barChart({
-      file: 'docker-cold-start.svg', title: 'Cold start (Docker): docker start → first 200',
-      subtitle: 'median of 5 starts; includes container start; lower is better', unit: 'ms',
-      series: DOCKER_RUNTIMES, categories: order,
-      value: (category, series) => {
-        const cold = docker.coldStarts.find((item) => item.target === `${category}@${series}-docker`);
-        return cold === undefined ? undefined : { value: cold.startupWallMsMedian };
-      },
-      digits: 0,
+    const cold: RankedItem[] = [];
+    for (const backend of BACKENDS) for (const runtime of DOCKER_RUNTIMES) {
+      const item = summary.coldStarts.find((entry) => entry.target === `${backend}@${runtime}-docker`);
+      if (item !== undefined) cold.push({ label: FULL_NAME[backend] ?? backend, detail: RUNTIME_NAME[runtime] ?? runtime, key: runtime, value: item.startupWallMsMedian });
+    }
+    ranked('docker-cold-start.svg', 'docker', cold, {
+      title: 'Cold start in Docker: docker start → first 200 response',
+      subtitle: 'Median of 5 starts per configuration, including the start of the container. Lower is better.',
+      axisLabel: 'ms', better: 'lower', format: fmtInt,
     });
-    barChart({
-      file: 'docker-overhead-vs-node-http.svg', title: 'Throughput relative to node:http on the same runtime (Docker)',
-      subtitle: 'mixed, closed model; 0 % = node:http; negative values = framework overhead', unit: '% vs. node:http',
-      series: DOCKER_RUNTIMES, categories: order.filter((backend) => backend !== 'node-http'), signed: true, digits: 0,
-      value: (category, series) => {
-        const row = find(docker, 'mixed-closed-c64', category, series);
-        const base = find(docker, 'mixed-closed-c64', 'node-http', series);
-        return row === undefined || base === undefined ? undefined : { value: (row.throughput.median / base.throughput.median - 1) * 100 };
-      },
+    const overhead = items(summary, 'mixed-closed-c64', DOCKER_RUNTIMES, (row) => {
+      const base = find(summary, 'mixed-closed-c64', 'node-http', row.runtime);
+      return base === undefined ? Number.NaN : (row.throughput.median / base.throughput.median - 1) * 100;
+    }, false, (backend) => backend !== 'node-http');
+    ranked('docker-overhead-vs-node-http.svg', 'docker', overhead, {
+      title: 'Throughput relative to node:http on the same runtime (Docker)',
+      subtitle: 'Mixed workload, closed model; 0 % = the minimal hand-written node:http implementation on the same runtime, negative values are the cost of the framework. Higher is better.',
+      axisLabel: 'throughput change vs. node:http, %', better: 'higher', baseline: 0, baselineLabel: 'node:http = 0 %', format: (value) => signedPct(value), tickFormat: tickPercent,
     });
   }
   if (native !== null) {
-    barChart({
-      file: 'native-mixed-throughput.svg', title: `Throughput, mixed workload (${NATIVE_LABEL})`,
-      subtitle: NATIVE_IS_LINUX ? 'native Linux processes on the same vCPUs as Docker; mixed, 64 connections, median of repetitions' : 'secondary environment: the macOS loopback path caps ≈ 47k req/s; mixed, 64 connections, median of 3 repetitions', unit: 'requests/s',
-      series: NATIVE_RUNTIMES, categories: present(native, NATIVE_RUNTIMES), digits: 0,
-      value: (category, series) => {
-        const row = find(native, 'mixed-closed-c64', category, series);
-        return row === undefined ? undefined : { value: row.throughput.median, note: mark(row) };
-      },
+    ranked('native-mixed-throughput.svg', 'native', items(native, 'mixed-closed-c64', NATIVE_RUNTIMES, (row) => row.throughput.median, true), {
+      title: `Throughput, mixed workload (${NATIVE_LABEL})`,
+      subtitle: NATIVE_IS_LINUX
+        ? 'Native Linux processes pinned to the same vCPUs as the Docker runs; closed model, 64 connections, median of the repetitions. Higher is better.'
+        : 'Secondary environment: native macOS processes without CPU pinning. In the calibration of the methodology pilot a trivial server reached only ≈ 47k req/s natively on this machine, so differences between implementations are compressed. Closed model, 64 connections, median of 3 repetitions. Higher is better.',
+      axisLabel: 'requests per second', better: 'higher', format: fmtInt,
     });
   }
 }

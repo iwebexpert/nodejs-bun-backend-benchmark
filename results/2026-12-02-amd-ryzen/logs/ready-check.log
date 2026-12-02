@@ -1,0 +1,42 @@
+
+===== 2026-12-01T21:40:20.140Z node bench/src/harness/run.ts --plan bench/plans/amd/ready-check.json --out results/2026-12-02-amd-ryzen/ready-check --resume --skip-build --image-lock results/2026-12-02-amd-ryzen/images/images.lock.json
+[  0m00s] plan "amd-ready-check": 7 target(s), 2 run type(s); estimated 5 min
+[  0m00s] results → results/2026-12-02-amd-ryzen/ready-check
+[  0m00s] images verified against results/2026-12-02-amd-ryzen/images/images.lock.json (4)
+[  0m02s] contract express@node24-docker: PASS 74/74 in 969 ms
+[  0m05s] equivalence express@node24-docker: PASS 4038/4038 responses identical
+[  0m07s] contract uwebsockets@node26-docker: PASS 74/74 in 957 ms
+[  0m08s] equivalence uwebsockets@node26-docker: PASS 4038/4038 responses identical
+[  0m10s] contract bun-serve@bun-docker: PASS 74/74 in 981 ms
+[  0m12s] equivalence bun-serve@bun-docker: PASS 4038/4038 responses identical
+[  0m13s] contract elysia@node24-native: PASS 74/74 in 954 ms
+[  0m14s] equivalence elysia@node24-native: PASS 4038/4038 responses identical
+[  0m16s] contract ultimate-express@node24-native: PASS 74/74 in 964 ms
+[  0m17s] equivalence ultimate-express@node24-native: PASS 4038/4038 responses identical
+[  0m18s] contract h3@bun-native: PASS 74/74 in 966 ms
+[  0m19s] equivalence h3@bun-native: PASS 4038/4038 responses identical
+[  0m20s] contract nestjs-node@bun-native: PASS 74/74 in 965 ms
+[  0m22s] equivalence nestjs-node@bun-native: PASS 4038/4038 responses identical
+[  0m24s] coldstart express@node24-docker: wall 319 ms, in-process 156 ms, idle RSS 96.6 MiB
+[  0m27s] coldstart uwebsockets@node26-docker: wall 243 ms, in-process 87 ms, idle RSS 79.0 MiB
+[  0m30s] coldstart bun-serve@bun-docker: wall 197 ms, in-process 51 ms, idle RSS 51.7 MiB
+[  0m32s] coldstart elysia@node24-native: wall 197 ms, in-process 184 ms, idle RSS 99.5 MiB
+[  0m34s] coldstart ultimate-express@node24-native: wall 143 ms, in-process 136 ms, idle RSS 104.4 MiB
+[  0m36s] coldstart h3@bun-native: wall 65 ms, in-process 57 ms, idle RSS 54.4 MiB
+[  0m38s] coldstart nestjs-node@bun-native: wall 201 ms, in-process 182 ms, idle RSS 83.7 MiB
+[  0m53s] mixed-closed-c64       elysia@node24-native     rep 1:  13542 req/s  p50 4.47 ms  p99 9.38 ms  cpu 77.9 µs/req  (1.05 cores)  rss 220 MiB  err 0.00%  genELU 0.16
+[  1m07s] mixed-closed-c64       nestjs-node@bun-native   rep 1:  16710 req/s  p50 3.63 ms  p99 7.95 ms  cpu 63.2 µs/req  (1.06 cores)  rss 149 MiB  err 0.00%  genELU 0.17
+[  1m21s] mixed-closed-c64       h3@bun-native            rep 1:  19302 req/s  p50 3.19 ms  p99 7.18 ms  cpu 54.3 µs/req  (1.05 cores)  rss 85 MiB  err 0.00%  genELU 0.17
+[  1m37s] mixed-closed-c64       uwebsockets@node26-docker rep 1:  24226 req/s  p50 2.45 ms  p99 6.54 ms  cpu 42.2 µs/req  (1.02 cores)  rss 101 MiB  err 0.00%  genELU 0.22
+[  1m52s] mixed-closed-c64       express@node24-docker    rep 1:  12222 req/s  p50 4.82 ms  p99 11.10 ms  cpu 84.4 µs/req  (1.03 cores)  rss 136 MiB  err 0.00%  genELU 0.17
+[  2m06s] mixed-closed-c64       ultimate-express@node24-native rep 1:  15557 req/s  p50 3.67 ms  p99 14.04 ms  cpu 70.7 µs/req  (1.10 cores)  rss 270 MiB  err 0.00%  genELU 0.16
+[  2m22s] mixed-closed-c64       bun-serve@bun-docker     rep 1:  24273 req/s  p50 2.42 ms  p99 6.71 ms  cpu 42.2 µs/req  (1.02 cores)  rss 78 MiB  err 0.00%  genELU 0.22
+[  2m36s] mixed-open-5k          elysia@node24-native     rep 1:   5000 req/s  p50 0.13 ms  p99 1.91 ms  cpu 106.8 µs/req  (0.53 cores)  rss 161 MiB  err 0.00%  genLag p99 49 µs
+[  2m50s] mixed-open-5k          nestjs-node@bun-native   rep 1:   5000 req/s  p50 0.11 ms  p99 1.43 ms  cpu 101.6 µs/req  (0.51 cores)  rss 120 MiB  err 0.00%  genLag p99 49 µs
+[  3m04s] mixed-open-5k          h3@bun-native            rep 1:   5000 req/s  p50 0.11 ms  p99 1.27 ms  cpu 87.6 µs/req  (0.44 cores)  rss 76 MiB  err 0.00%  genLag p99 36 µs
+[  3m20s] mixed-open-5k          uwebsockets@node26-docker rep 1:   5000 req/s  p50 0.11 ms  p99 1.76 ms  cpu 74.8 µs/req  (0.37 cores)  rss 95 MiB  err 0.00%  genLag p99 45 µs
+[  3m35s] mixed-open-5k          express@node24-docker    rep 1:   5000 req/s  p50 0.14 ms  p99 1.73 ms  cpu 112.5 µs/req  (0.56 cores)  rss 128 MiB  err 0.00%  genLag p99 52 µs
+[  3m49s] mixed-open-5k          ultimate-express@node24-native rep 1:   5000 req/s  p50 0.13 ms  p99 9.96 ms  cpu 103.5 µs/req  (0.52 cores)  rss 270 MiB  err 0.00%  genLag p99 55 µs
+[  4m05s] mixed-open-5k          bun-serve@bun-docker     rep 1:   5000 req/s  p50 0.10 ms  p99 1.45 ms  cpu 71.6 µs/req  (0.36 cores)  rss 73 MiB  err 0.00%  genLag p99 43 µs
+[  4m05s] done. summary → results/2026-12-02-amd-ryzen/ready-check/summary.md
+===== exit 0

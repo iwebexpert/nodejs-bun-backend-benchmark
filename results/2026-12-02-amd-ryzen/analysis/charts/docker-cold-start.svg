@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="958" viewBox="0 0 900 958" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Cold start in Docker: docker start → first 200 response">
+<title>Cold start in Docker: docker start → first 200 response</title>
+<style>.num{font-variant-numeric:tabular-nums}.bg{fill:#ffffff;stroke:rgba(11,11,11,0.14)}.band{fill:#f6f6f6}.ink{fill:#191919}.ink2{fill:#666666}.grid{stroke:#e7e7e7}.axis{stroke:#c2c2c2}.ring{stroke:#ffffff}.conn{stroke:#666666}.f-bun{fill:#00b894}.s-bun{stroke:#00b894}.f-node26{fill:#f47230}.s-node26{stroke:#f47230}.f-node24{fill:#257de0}.s-node24{stroke:#257de0}@media (prefers-color-scheme:dark){.bg{fill:#191919;stroke:rgba(255,255,255,0.14)}.band{fill:#202020}.ink{fill:#efefef}.ink2{fill:#9c9c9c}.grid{stroke:#303030}.axis{stroke:#474747}.ring{stroke:#191919}.conn{stroke:#9c9c9c}.f-bun{fill:#00a888}.s-bun{stroke:#00a888}.f-node26{fill:#e76624}.s-node26{stroke:#e76624}.f-node24{fill:#338ced}.s-node24{stroke:#338ced}}</style>
+<rect class="bg" x="0.5" y="0.5" width="899" height="957" rx="12" fill="#ffffff" stroke="rgba(11,11,11,0.14)"/>
+<text x="24" y="34" font-size="17" font-weight="600" class="ink" fill="#191919">Cold start in Docker: docker start → first 200 response</text>
+<text x="24" y="56" font-size="12.5" class="ink2" fill="#666666">Median of 5 starts per configuration, including the start of the container. Lower is better.</text>
+<rect x="24" y="72" width="10" height="10" rx="2" class="f-node24" fill="#257de0"/>
+<text x="39" y="81" font-size="12.5" class="ink" fill="#191919">Node.js 24</text>
+<rect x="121.8" y="72" width="10" height="10" rx="2" class="f-node26" fill="#f47230"/>
+<text x="136.8" y="81" font-size="12.5" class="ink" fill="#191919">Node.js 26</text>
+<rect x="219.5" y="72" width="10" height="10" rx="2" class="f-bun" fill="#00b894"/>
+<text x="234.5" y="81" font-size="12.5" class="ink" fill="#191919">Bun</text>
+<line x1="276.5" y1="103" x2="276.5" y2="877" class="grid" stroke="#e7e7e7"/>
+<text x="276.5" y="893" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">0</text>
+<line x1="483" y1="103" x2="483" y2="877" class="grid" stroke="#e7e7e7"/>
+<text x="483" y="893" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">200</text>
+<line x1="689.5" y1="103" x2="689.5" y2="877" class="grid" stroke="#e7e7e7"/>
+<text x="689.5" y="893" font-size="11" text-anchor="middle" class="ink2 num" fill="#666666">400</text>
+<line x1="276.5" y1="103" x2="276.5" y2="877" class="axis" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="42" y="123" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">1</text>
+<text x="52" y="123.5" font-size="12.5" class="ink" fill="#191919">Hono<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,112H496.4A4,4 0 0 1 500.4,116V122A4,4 0 0 1 496.4,126H276.5Z" class="f-bun" fill="#00b894"><title>Hono · Bun: 217</title></path>
+<text x="506.4" y="123" font-size="12" class="ink num" fill="#191919">217</text>
+<text x="42" y="147" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">2</text>
+<text x="52" y="147.5" font-size="12.5" class="ink" fill="#191919">Bun.serve<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,136H496.6A4,4 0 0 1 500.6,140V146A4,4 0 0 1 496.6,150H276.5Z" class="f-bun" fill="#00b894"><title>Bun.serve · Bun: 217</title></path>
+<text x="506.6" y="147" font-size="12" class="ink num" fill="#191919">217</text>
+<text x="42" y="171" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">3</text>
+<text x="52" y="171.5" font-size="12.5" class="ink" fill="#191919">node:http<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,160H508.4A4,4 0 0 1 512.4,164V170A4,4 0 0 1 508.4,174H276.5Z" class="f-bun" fill="#00b894"><title>node:http · Bun: 228</title></path>
+<text x="518.4" y="171" font-size="12" class="ink num" fill="#191919">228</text>
+<text x="42" y="195" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">4</text>
+<text x="52" y="195.5" font-size="12.5" class="ink" fill="#191919">h3<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,184H513.5A4,4 0 0 1 517.5,188V194A4,4 0 0 1 513.5,198H276.5Z" class="f-bun" fill="#00b894"><title>h3 · Bun: 233</title></path>
+<text x="523.5" y="195" font-size="12" class="ink num" fill="#191919">233</text>
+<text x="42" y="219" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">5</text>
+<text x="52" y="219.5" font-size="12.5" class="ink" fill="#191919">Elysia<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,208H538A4,4 0 0 1 542,212V218A4,4 0 0 1 538,222H276.5Z" class="f-bun" fill="#00b894"><title>Elysia · Bun: 257</title></path>
+<text x="548" y="219" font-size="12" class="ink num" fill="#191919">257</text>
+<text x="42" y="243" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">6</text>
+<text x="52" y="243.5" font-size="12.5" class="ink" fill="#191919">uWebSockets.js<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,232H540.8A4,4 0 0 1 544.8,236V242A4,4 0 0 1 540.8,246H276.5Z" class="f-node26" fill="#f47230"><title>uWebSockets.js · Node.js 26: 260</title></path>
+<text x="550.8" y="243" font-size="12" class="ink num" fill="#191919">260</text>
+<text x="42" y="267" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">7</text>
+<text x="52" y="267.5" font-size="12.5" class="ink" fill="#191919">uWebSockets.js<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,256H541.3A4,4 0 0 1 545.3,260V266A4,4 0 0 1 541.3,270H276.5Z" class="f-node24" fill="#257de0"><title>uWebSockets.js · Node.js 24: 260</title></path>
+<text x="551.3" y="267" font-size="12" class="ink num" fill="#191919">260</text>
+<text x="42" y="291" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">8</text>
+<text x="52" y="291.5" font-size="12.5" class="ink" fill="#191919">node:http<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,280H553.4A4,4 0 0 1 557.4,284V290A4,4 0 0 1 553.4,294H276.5Z" class="f-node26" fill="#f47230"><title>node:http · Node.js 26: 272</title></path>
+<text x="563.4" y="291" font-size="12" class="ink num" fill="#191919">272</text>
+<text x="42" y="315" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">9</text>
+<text x="52" y="315.5" font-size="12.5" class="ink" fill="#191919">node:http<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,304H559.7A4,4 0 0 1 563.7,308V314A4,4 0 0 1 559.7,318H276.5Z" class="f-node24" fill="#257de0"><title>node:http · Node.js 24: 278</title></path>
+<text x="569.7" y="315" font-size="12" class="ink num" fill="#191919">278</text>
+<text x="42" y="339" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">10</text>
+<text x="52" y="339.5" font-size="12.5" class="ink" fill="#191919">Express<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,328H562.4A4,4 0 0 1 566.4,332V338A4,4 0 0 1 562.4,342H276.5Z" class="f-bun" fill="#00b894"><title>Express · Bun: 281</title></path>
+<text x="572.4" y="339" font-size="12" class="ink num" fill="#191919">281</text>
+<text x="42" y="363" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">11</text>
+<text x="52" y="363.5" font-size="12.5" class="ink" fill="#191919">h3<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,352H570.3A4,4 0 0 1 574.3,356V362A4,4 0 0 1 570.3,366H276.5Z" class="f-node24" fill="#257de0"><title>h3 · Node.js 24: 288</title></path>
+<text x="580.3" y="363" font-size="12" class="ink num" fill="#191919">288</text>
+<text x="42" y="387" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">12</text>
+<text x="52" y="387.5" font-size="12.5" class="ink" fill="#191919">h3<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,376H575A4,4 0 0 1 579,380V386A4,4 0 0 1 575,390H276.5Z" class="f-node26" fill="#f47230"><title>h3 · Node.js 26: 293</title></path>
+<text x="585" y="387" font-size="12" class="ink num" fill="#191919">293</text>
+<text x="42" y="411" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">13</text>
+<text x="52" y="411.5" font-size="12.5" class="ink" fill="#191919">Hono<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,400H582.3A4,4 0 0 1 586.3,404V410A4,4 0 0 1 582.3,414H276.5Z" class="f-node26" fill="#f47230"><title>Hono · Node.js 26: 300</title></path>
+<text x="592.3" y="411" font-size="12" class="ink num" fill="#191919">300</text>
+<text x="42" y="435" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">14</text>
+<text x="52" y="435.5" font-size="12.5" class="ink" fill="#191919">Hono<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,424H583.3A4,4 0 0 1 587.3,428V434A4,4 0 0 1 583.3,438H276.5Z" class="f-node24" fill="#257de0"><title>Hono · Node.js 24: 301</title></path>
+<text x="593.3" y="435" font-size="12" class="ink num" fill="#191919">301</text>
+<text x="42" y="459" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">15</text>
+<text x="52" y="459.5" font-size="12.5" class="ink" fill="#191919">ultimate-express<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,448H594.6A4,4 0 0 1 598.6,452V458A4,4 0 0 1 594.6,462H276.5Z" class="f-node26" fill="#f47230"><title>ultimate-express · Node.js 26: 312</title></path>
+<text x="604.6" y="459" font-size="12" class="ink num" fill="#191919">312</text>
+<text x="42" y="483" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">16</text>
+<text x="52" y="483.5" font-size="12.5" class="ink" fill="#191919">ultimate-express<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,472H595.1A4,4 0 0 1 599.1,476V482A4,4 0 0 1 595.1,486H276.5Z" class="f-node24" fill="#257de0"><title>ultimate-express · Node.js 24: 312</title></path>
+<text x="605.1" y="483" font-size="12" class="ink num" fill="#191919">312</text>
+<text x="42" y="507" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">17</text>
+<text x="52" y="507.5" font-size="12.5" class="ink" fill="#191919">Express<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,496H601.7A4,4 0 0 1 605.7,500V506A4,4 0 0 1 601.7,510H276.5Z" class="f-node26" fill="#f47230"><title>Express · Node.js 26: 319</title></path>
+<text x="611.7" y="507" font-size="12" class="ink num" fill="#191919">319</text>
+<text x="42" y="531" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">18</text>
+<text x="52" y="531.5" font-size="12.5" class="ink" fill="#191919">Fastify<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,520H607.6A4,4 0 0 1 611.6,524V530A4,4 0 0 1 607.6,534H276.5Z" class="f-bun" fill="#00b894"><title>Fastify · Bun: 325</title></path>
+<text x="617.6" y="531" font-size="12" class="ink num" fill="#191919">325</text>
+<text x="42" y="555" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">19</text>
+<text x="52" y="555.5" font-size="12.5" class="ink" fill="#191919">Express<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,544H618.1A4,4 0 0 1 622.1,548V554A4,4 0 0 1 618.1,558H276.5Z" class="f-node24" fill="#257de0"><title>Express · Node.js 24: 335</title></path>
+<text x="628.1" y="555" font-size="12" class="ink num" fill="#191919">335</text>
+<text x="42" y="579" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">20</text>
+<text x="52" y="579.5" font-size="12.5" class="ink" fill="#191919">Fastify<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,568H631.6A4,4 0 0 1 635.6,572V578A4,4 0 0 1 631.6,582H276.5Z" class="f-node26" fill="#f47230"><title>Fastify · Node.js 26: 348</title></path>
+<text x="641.6" y="579" font-size="12" class="ink num" fill="#191919">348</text>
+<text x="42" y="603" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">21</text>
+<text x="52" y="603.5" font-size="12.5" class="ink" fill="#191919">Fastify<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,592H637.4A4,4 0 0 1 641.4,596V602A4,4 0 0 1 637.4,606H276.5Z" class="f-node24" fill="#257de0"><title>Fastify · Node.js 24: 353</title></path>
+<text x="647.4" y="603" font-size="12" class="ink num" fill="#191919">353</text>
+<text x="42" y="627" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">22</text>
+<text x="52" y="627.5" font-size="12.5" class="ink" fill="#191919">Elysia<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,616H653.9A4,4 0 0 1 657.9,620V626A4,4 0 0 1 653.9,630H276.5Z" class="f-node24" fill="#257de0"><title>Elysia · Node.js 24: 369</title></path>
+<text x="663.9" y="627" font-size="12" class="ink num" fill="#191919">369</text>
+<text x="42" y="651" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">23</text>
+<text x="52" y="651.5" font-size="12.5" class="ink" fill="#191919">Elysia<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,640H662.2A4,4 0 0 1 666.2,644V650A4,4 0 0 1 662.2,654H276.5Z" class="f-node26" fill="#f47230"><title>Elysia · Node.js 26: 377</title></path>
+<text x="672.2" y="651" font-size="12" class="ink num" fill="#191919">377</text>
+<text x="42" y="675" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">24</text>
+<text x="52" y="675.5" font-size="12.5" class="ink" fill="#191919">NestJS + NodeAdapter<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,664H664A4,4 0 0 1 668,668V674A4,4 0 0 1 664,678H276.5Z" class="f-bun" fill="#00b894"><title>NestJS + NodeAdapter · Bun: 379</title></path>
+<text x="674" y="675" font-size="12" class="ink num" fill="#191919">379</text>
+<text x="42" y="699" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">25</text>
+<text x="52" y="699.5" font-size="12.5" class="ink" fill="#191919">NestJS + Express<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,688H665.6A4,4 0 0 1 669.6,692V698A4,4 0 0 1 665.6,702H276.5Z" class="f-bun" fill="#00b894"><title>NestJS + Express · Bun: 381</title></path>
+<text x="675.6" y="699" font-size="12" class="ink num" fill="#191919">381</text>
+<text x="42" y="723" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">26</text>
+<text x="52" y="723.5" font-size="12.5" class="ink" fill="#191919">NestJS + Fastify<tspan class="ink2" fill="#666666"> · Bun</tspan></text>
+<path d="M276.5,712H705.5A4,4 0 0 1 709.5,716V722A4,4 0 0 1 705.5,726H276.5Z" class="f-bun" fill="#00b894"><title>NestJS + Fastify · Bun: 419</title></path>
+<text x="715.5" y="723" font-size="12" class="ink num" fill="#191919">419</text>
+<text x="42" y="747" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">27</text>
+<text x="52" y="747.5" font-size="12.5" class="ink" fill="#191919">NestJS + NodeAdapter<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,736H794.3A4,4 0 0 1 798.3,740V746A4,4 0 0 1 794.3,750H276.5Z" class="f-node26" fill="#f47230"><title>NestJS + NodeAdapter · Node.js 26: 505</title></path>
+<text x="804.3" y="747" font-size="12" class="ink num" fill="#191919">505</text>
+<text x="42" y="771" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">28</text>
+<text x="52" y="771.5" font-size="12.5" class="ink" fill="#191919">NestJS + Express<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,760H805.1A4,4 0 0 1 809.1,764V770A4,4 0 0 1 805.1,774H276.5Z" class="f-node26" fill="#f47230"><title>NestJS + Express · Node.js 26: 516</title></path>
+<text x="815.1" y="771" font-size="12" class="ink num" fill="#191919">516</text>
+<text x="42" y="795" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">29</text>
+<text x="52" y="795.5" font-size="12.5" class="ink" fill="#191919">NestJS + Express<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,784H806.7A4,4 0 0 1 810.7,788V794A4,4 0 0 1 806.7,798H276.5Z" class="f-node24" fill="#257de0"><title>NestJS + Express · Node.js 24: 517</title></path>
+<text x="816.7" y="795" font-size="12" class="ink num" fill="#191919">517</text>
+<text x="42" y="819" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">30</text>
+<text x="52" y="819.5" font-size="12.5" class="ink" fill="#191919">NestJS + NodeAdapter<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,808H808.8A4,4 0 0 1 812.8,812V818A4,4 0 0 1 808.8,822H276.5Z" class="f-node24" fill="#257de0"><title>NestJS + NodeAdapter · Node.js 24: 519</title></path>
+<text x="818.8" y="819" font-size="12" class="ink num" fill="#191919">519</text>
+<text x="42" y="843" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">31</text>
+<text x="52" y="843.5" font-size="12.5" class="ink" fill="#191919">NestJS + Fastify<tspan class="ink2" fill="#666666"> · Node.js 26</tspan></text>
+<path d="M276.5,832H819.8A4,4 0 0 1 823.8,836V842A4,4 0 0 1 819.8,846H276.5Z" class="f-node26" fill="#f47230"><title>NestJS + Fastify · Node.js 26: 530</title></path>
+<text x="829.8" y="843" font-size="12" class="ink num" fill="#191919">530</text>
+<text x="42" y="867" font-size="11" text-anchor="end" class="ink2 num" fill="#666666">32</text>
+<text x="52" y="867.5" font-size="12.5" class="ink" fill="#191919">NestJS + Fastify<tspan class="ink2" fill="#666666"> · Node.js 24</tspan></text>
+<path d="M276.5,856H830.3A4,4 0 0 1 834.3,860V866A4,4 0 0 1 830.3,870H276.5Z" class="f-node24" fill="#257de0"><title>NestJS + Fastify · Node.js 24: 540</title></path>
+<text x="840.3" y="867" font-size="12" class="ink num" fill="#191919">540</text>
+<text x="561" y="913" font-size="11.5" text-anchor="middle" class="ink2" fill="#666666">ms</text>
+<text x="24" y="937" font-size="11" class="ink2" fill="#666666">Data: results/2026-12-02-amd-ryzen/docker/summary.json; chart generated by bench/src/report/analyze.ts.</text>
+</svg>

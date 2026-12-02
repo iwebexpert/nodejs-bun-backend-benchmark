@@ -1,0 +1,307 @@
+{
+ "id": "2026-12-02-amd-ryzen",
+ "status": "completed",
+ "stage": null,
+ "startedAt": "2026-12-01T21:35:57.627Z",
+ "updatedAt": "2026-12-02T06:20:57.616Z",
+ "budgetHours": 10.5,
+ "deadline": "2026-12-02T08:05:57.627Z",
+ "stages": {
+  "preflight": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-01T21:35:57.631Z",
+   "finishedAt": "2026-12-01T21:37:57.936Z",
+   "durationMinutes": 2
+  },
+  "build": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-01T21:37:57.937Z",
+   "finishedAt": "2026-12-01T21:37:58.725Z",
+   "durationMinutes": 0
+  },
+  "images": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-01T21:37:58.725Z",
+   "finishedAt": "2026-12-01T21:40:20.139Z",
+   "durationMinutes": 2.4
+  },
+  "ready-check": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-01T21:40:20.140Z",
+   "finishedAt": "2026-12-01T21:44:24.968Z",
+   "durationMinutes": 4.1
+  },
+  "calibration": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-01T21:44:24.969Z",
+   "finishedAt": "2026-12-01T21:48:40.324Z",
+   "durationMinutes": 4.3
+  },
+  "sentinel-start": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-01T21:48:40.324Z",
+   "finishedAt": "2026-12-01T21:50:56.177Z",
+   "durationMinutes": 2.3
+  },
+  "docker": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-01T21:50:56.177Z",
+   "finishedAt": "2026-12-02T03:42:11.764Z",
+   "durationMinutes": 351.3
+  },
+  "sentinel-mid": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T03:42:11.764Z",
+   "finishedAt": "2026-12-02T03:44:27.599Z",
+   "durationMinutes": 2.3
+  },
+  "native": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T03:44:27.599Z",
+   "finishedAt": "2026-12-02T05:46:00.894Z",
+   "durationMinutes": 121.6
+  },
+  "supplement": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T05:46:00.894Z",
+   "finishedAt": "2026-12-02T05:50:42.534Z",
+   "durationMinutes": 4.7
+  },
+  "load-curves": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T05:50:42.535Z",
+   "finishedAt": "2026-12-02T06:01:20.986Z",
+   "durationMinutes": 10.6
+  },
+  "diagnostics": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T06:01:20.986Z",
+   "finishedAt": "2026-12-02T06:18:17.874Z",
+   "durationMinutes": 16.9
+  },
+  "sentinel-end": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T06:18:17.874Z",
+   "finishedAt": "2026-12-02T06:20:33.760Z",
+   "durationMinutes": 2.3
+  },
+  "static": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T06:20:33.760Z",
+   "finishedAt": "2026-12-02T06:20:56.892Z",
+   "durationMinutes": 0.4
+  },
+  "report": {
+   "status": "completed",
+   "attempts": 1,
+   "startedAt": "2026-12-02T06:20:56.892Z",
+   "finishedAt": "2026-12-02T06:20:57.615Z",
+   "durationMinutes": 0
+  }
+ },
+ "plans": {
+  "images": "bench/plans/amd/full-docker.json",
+  "ready-check": "bench/plans/amd/ready-check.json",
+  "calibration": "bench/plans/amd/calibration.json",
+  "sentinel-start": "bench/plans/amd/sentinel-start.json",
+  "docker": "bench/plans/amd/full-docker.json",
+  "sentinel-mid": "bench/plans/amd/sentinel-mid.json",
+  "native": "bench/plans/amd/full-native.json",
+  "load-curves": "bench/plans/amd/load-curves.json",
+  "sentinel-end": "bench/plans/amd/sentinel-end.json"
+ },
+ "harness": {
+  "ready-check": {
+   "plan": "amd-ready-check",
+   "planFile": "bench/plans/amd/ready-check.json",
+   "status": "completed",
+   "startedAt": "2026-12-01T21:40:20.264Z",
+   "updatedAt": "2026-12-01T21:44:24.958Z",
+   "outDir": "results/2026-12-02-amd-ryzen/ready-check",
+   "targets": 7,
+   "runsPlanned": 14,
+   "runsMeasured": 14,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "bun-serve@bun-docker mixed-open-5k rep 1",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/ready-check.json --out results/2026-12-02-amd-ryzen/ready-check --resume"
+  },
+  "calibration": {
+   "plan": "amd-calibration",
+   "planFile": "bench/plans/amd/calibration.json",
+   "status": "completed",
+   "startedAt": "2026-12-01T21:44:25.098Z",
+   "updatedAt": "2026-12-01T21:48:40.315Z",
+   "outDir": "results/2026-12-02-amd-ryzen/calibration",
+   "targets": 4,
+   "runsPlanned": 8,
+   "runsMeasured": 8,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "bun-serve@bun-docker mixed-closed-c64 rep 1",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/calibration.json --out results/2026-12-02-amd-ryzen/calibration --resume"
+  },
+  "sentinel-start": {
+   "plan": "amd-sentinel-start",
+   "planFile": "bench/plans/amd/sentinel-start.json",
+   "status": "completed",
+   "startedAt": "2026-12-01T21:48:40.453Z",
+   "updatedAt": "2026-12-01T21:50:56.168Z",
+   "outDir": "results/2026-12-02-amd-ryzen/sentinel",
+   "targets": 2,
+   "runsPlanned": 2,
+   "runsMeasured": 2,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "node-http@node24-docker mixed-closed-c64 rep 1",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/sentinel-start.json --out results/2026-12-02-amd-ryzen/sentinel --resume"
+  },
+  "docker": {
+   "plan": "amd-full-docker",
+   "planFile": "bench/plans/amd/full-docker.json",
+   "status": "completed",
+   "startedAt": "2026-12-01T21:50:56.303Z",
+   "updatedAt": "2026-12-02T03:42:11.748Z",
+   "outDir": "results/2026-12-02-amd-ryzen/docker",
+   "targets": 32,
+   "runsPlanned": 384,
+   "runsMeasured": 384,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "h3@bun-docker mixed-open-70pct rep 2",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/full-docker.json --out results/2026-12-02-amd-ryzen/docker --resume"
+  },
+  "sentinel-mid": {
+   "plan": "amd-sentinel-mid",
+   "planFile": "bench/plans/amd/sentinel-mid.json",
+   "status": "completed",
+   "startedAt": "2026-12-02T03:42:11.890Z",
+   "updatedAt": "2026-12-02T03:44:27.591Z",
+   "outDir": "results/2026-12-02-amd-ryzen/sentinel",
+   "targets": 2,
+   "runsPlanned": 2,
+   "runsMeasured": 2,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "node-http@node24-docker mixed-closed-c64 rep 2",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/sentinel-mid.json --out results/2026-12-02-amd-ryzen/sentinel --resume"
+  },
+  "native": {
+   "plan": "amd-full-native",
+   "planFile": "bench/plans/amd/full-native.json",
+   "status": "completed",
+   "startedAt": "2026-12-02T03:44:27.727Z",
+   "updatedAt": "2026-12-02T05:46:00.876Z",
+   "outDir": "results/2026-12-02-amd-ryzen/native",
+   "targets": 21,
+   "runsPlanned": 126,
+   "runsMeasured": 126,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "h3@bun-native mixed-open-5k rep 1",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/full-native.json --out results/2026-12-02-amd-ryzen/native --resume"
+  },
+  "supplement-docker": {
+   "plan": "supplement-docker",
+   "planFile": "results/2026-12-02-amd-ryzen/plans/supplement-docker.json",
+   "status": "completed",
+   "startedAt": "2026-12-02T05:46:11.201Z",
+   "updatedAt": "2026-12-02T05:50:42.519Z",
+   "outDir": "results/2026-12-02-amd-ryzen/docker",
+   "targets": 2,
+   "runsPlanned": 4,
+   "runsMeasured": 4,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "ultimate-express@node24-docker mixed-closed-c64 rep 6",
+   "resumeCommand": "node bench/src/harness/run.ts --plan results/2026-12-02-amd-ryzen/plans/supplement-docker.json --out results/2026-12-02-amd-ryzen/docker --resume"
+  },
+  "load-curves": {
+   "plan": "amd-load-curves",
+   "planFile": "bench/plans/amd/load-curves.json",
+   "status": "completed",
+   "startedAt": "2026-12-02T05:50:42.662Z",
+   "updatedAt": "2026-12-02T06:01:20.976Z",
+   "outDir": "results/2026-12-02-amd-ryzen/curves",
+   "targets": 4,
+   "runsPlanned": 12,
+   "runsMeasured": 12,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "node-http@node24-docker mixed-open-95pct rep 1",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/load-curves.json --out results/2026-12-02-amd-ryzen/curves --resume"
+  },
+  "sentinel-end": {
+   "plan": "amd-sentinel-end",
+   "planFile": "bench/plans/amd/sentinel-end.json",
+   "status": "completed",
+   "startedAt": "2026-12-02T06:18:17.999Z",
+   "updatedAt": "2026-12-02T06:20:33.751Z",
+   "outDir": "results/2026-12-02-amd-ryzen/sentinel",
+   "targets": 2,
+   "runsPlanned": 2,
+   "runsMeasured": 2,
+   "runsResumed": 0,
+   "runsFailed": [],
+   "runsDisturbed": 0,
+   "excludedTargets": [],
+   "current": null,
+   "lastCheckpoint": "node-http@node24-docker mixed-closed-c64 rep 3",
+   "resumeCommand": "node bench/src/harness/run.ts --plan bench/plans/amd/sentinel-end.json --out results/2026-12-02-amd-ryzen/sentinel --resume"
+  }
+ },
+ "issues": [
+  "2026-12-02T05:46:01.068Z supplement-docker: harness exited with 1 (attempt 1/2)"
+ ],
+ "resumeCommand": "node bench/src/study/run-study.ts --id 2026-12-02-amd-ryzen --profile bench/study-profiles/amd-ryzen.json",
+ "results": {
+  "ready-check": "results/2026-12-02-amd-ryzen/ready-check",
+  "calibration": "results/2026-12-02-amd-ryzen/calibration",
+  "sentinel-start": "results/2026-12-02-amd-ryzen/sentinel",
+  "docker": "results/2026-12-02-amd-ryzen/docker",
+  "sentinel-mid": "results/2026-12-02-amd-ryzen/sentinel",
+  "native": "results/2026-12-02-amd-ryzen/native",
+  "load-curves": "results/2026-12-02-amd-ryzen/curves",
+  "sentinel-end": "results/2026-12-02-amd-ryzen/sentinel",
+  "logs": "results/2026-12-02-amd-ryzen/logs",
+  "monitor": "results/2026-12-02-amd-ryzen/monitor.ndjson"
+ }
+}

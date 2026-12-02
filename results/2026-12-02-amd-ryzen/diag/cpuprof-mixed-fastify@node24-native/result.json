@@ -1,0 +1,210 @@
+{
+ "id": "cpuprof-mixed-fastify@node24-native",
+ "kind": "cpu-prof",
+ "target": "fastify@node24-native",
+ "scenario": "mixed",
+ "rate": 5000,
+ "warmup": 10,
+ "duration": 20,
+ "question": "Framework self time on the realistic mix at equal load: why is Fastify as fast as node:http, Elysia as fast as Bun.serve, what does the NestJS layer and the Web-standard Request/Response conversion on Node.js cost?",
+ "finishedAt": "2026-12-02T06:07:43.717Z",
+ "throughput": 5000,
+ "errors": 0,
+ "latencyMs": {
+  "count": 100000,
+  "mean": 0.15,
+  "stdev": 0.194,
+  "min": 0.049,
+  "p50": 0.1,
+  "p90": 0.174,
+  "p95": 0.523,
+  "p99": 1.03,
+  "p999": 1.785,
+  "max": 3.485
+ },
+ "profile": {
+  "sampledMs": 31324,
+  "busyMs": 10630,
+  "idlePercentOfSampled": 66.1,
+  "byCategory": [
+   {
+    "name": "@nbb/shared",
+    "percentOfBusy": 25.5
+   },
+   {
+    "name": "runtime/native",
+    "percentOfBusy": 25.2
+   },
+   {
+    "name": "node-core",
+    "percentOfBusy": 21.5
+   },
+   {
+    "name": "fastify",
+    "percentOfBusy": 14.5
+   },
+   {
+    "name": "backend",
+    "percentOfBusy": 5.1
+   },
+   {
+    "name": "zod",
+    "percentOfBusy": 4.4
+   },
+   {
+    "name": "find-my-way",
+    "percentOfBusy": 1.2
+   },
+   {
+    "name": "gc",
+    "percentOfBusy": 1.2
+   },
+   {
+    "name": "secure-json-parse",
+    "percentOfBusy": 0.8
+   },
+   {
+    "name": "fast-querystring",
+    "percentOfBusy": 0.4
+   },
+   {
+    "name": "toad-cache",
+    "percentOfBusy": 0.2
+   },
+   {
+    "name": "ajv",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "avvio",
+    "percentOfBusy": 0
+   },
+   {
+    "name": "semver",
+    "percentOfBusy": 0
+   }
+  ],
+  "topSelf": [
+   {
+    "fn": "writeUtf8String :0",
+    "percentOfBusy": 16.9
+   },
+   {
+    "fn": "getAdminStats shared/dist/service.js:204",
+    "percentOfBusy": 11.5
+   },
+   {
+    "fn": "serialize fastify/lib/reply.js:1086",
+    "percentOfBusy": 9.6
+   },
+   {
+    "fn": "(program) :0",
+    "percentOfBusy": 4.1
+   },
+   {
+    "fn": "Hmac node:internal/crypto/hash:215",
+    "percentOfBusy": 4.1
+   },
+   {
+    "fn": "(anonymous) backend-fastify/dist/routes/products.js:5",
+    "percentOfBusy": 3.7
+   },
+   {
+    "fn": "listProducts shared/dist/service.js:80",
+    "percentOfBusy": 3
+   },
+   {
+    "fn": "decodeSegment shared/dist/auth.js:63",
+    "percentOfBusy": 2.5
+   },
+   {
+    "fn": "digest node:internal/crypto/hash:234",
+    "percentOfBusy": 2.4
+   },
+   {
+    "fn": "listOrders shared/dist/service.js:109",
+    "percentOfBusy": 1.7
+   },
+   {
+    "fn": "AppError shared/dist/errors.js:9",
+    "percentOfBusy": 1.6
+   },
+   {
+    "fn": "(garbage collector) :0",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "_addHeaderLine node:_http_incoming:453",
+    "percentOfBusy": 1.2
+   },
+   {
+    "fn": "inst._zod.run zod/v4/core/schemas.js:97",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "(anonymous) shared/dist/service.js:220",
+    "percentOfBusy": 1.1
+   },
+   {
+    "fn": "createOrder shared/dist/service.js:138",
+    "percentOfBusy": 0.9
+   },
+   {
+    "fn": "parserOnIncoming node:_http_server:1167",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "parserOnHeadersComplete node:_http_common:77",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "_storeHeader node:_http_outgoing:456",
+    "percentOfBusy": 0.8
+   },
+   {
+    "fn": "resOnFinish node:_http_server:1096",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "_parse secure-json-parse/index.js:17",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "base64urlWrite :0",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "verify shared/dist/auth.js:26",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "(anonymous) :3",
+    "percentOfBusy": 0.7
+   },
+   {
+    "fn": "routeHandler fastify/lib/route.js:465",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "checkInvalidHeaderChar node:_http_common:281",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "preHandlerCallbackInner fastify/lib/handle-request.js:171",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "Reply.send fastify/lib/reply.js:156",
+    "percentOfBusy": 0.6
+   },
+   {
+    "fn": "find find-my-way/index.js:627",
+    "percentOfBusy": 0.5
+   },
+   {
+    "fn": "inst._zod.parse zod/v4/core/schemas.js:1199",
+    "percentOfBusy": 0.5
+   }
+  ]
+ }
+}
